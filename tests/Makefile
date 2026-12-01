@@ -41,7 +41,7 @@ real: $(OBJDIR)/kd_cli
 	python3 -I test_real.py $(OBJDIR)/kd_cli ../data/dl $(REAL) $(DATE)
 
 perf: $(OBJDIR)/perf
-	$(OBJDIR)/perf $(REAL) $(DATE)
+	$(OBJDIR)/perf $(REAL)/kd-core-$(DATE).db
 
 fuzz: $(OBJDIR)/fuzz_db $(OBJDIR)/fixtures/kd-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./fuzz_db $(or $(SECONDS),120)
@@ -65,8 +65,8 @@ $(OBJDIR)/test_tsan: $(TESTS) $(CORE) $(HEADERS) $(OBJDIR)/sqlite_tsan.o
 $(OBJDIR)/kd_cli: kd_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 kd_cli.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
 
-$(OBJDIR)/perf: perf.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
-	$(CC) $(CFLAGS) -O2 perf.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
+$(OBJDIR)/perf: perf.c ../sdtest/source/bench.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
+	$(CC) $(CFLAGS) -O2 -I../sdtest/source perf.c ../sdtest/source/bench.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
 
 $(OBJDIR)/fuzz_db: fuzz_db.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_san.o
 	$(CC) $(CFLAGS) $(SAN) fuzz_db.c $(CORE) $(OBJDIR)/sqlite_san.o -o $@ $(LIBS)
