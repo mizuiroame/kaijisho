@@ -25,7 +25,7 @@ never run.
 
     docker build -t kaijisho-host -f tests/Dockerfile.host .
     sh tools/run.sh python3 -I tools/build_db.py data/dl data/out
-    sh tools/run.sh python3 -I tools/check_db.py data/dl data/out/kd-core-DATE.db
+    sh tools/run.sh python3 -I tools/check_db.py data/dl data/out/kd2-core-DATE.db
     sh tools/run.sh python3 -I tools/make_release.py data/out DATE data/dl KaiJisho.nro release
 
 The same sources give the same files. A mark, entity or element the converter doesn't know stops it. `check_db.py`
@@ -33,11 +33,14 @@ shares no code with the converter: it reads the XML again and compares every ent
 
 ## The files
 
+`kd2-` is the format (2); 0.1.0's files, of the first one, have no number, so both can be in a folder: each version takes
+the newest that it can use.
+
 SQLite, 4 KB pages, `application_id` "KDIC", `user_version` the format (the app refuses a greater one). Opened only to
 read, as immutable. `meta` has the package, the JMdict's date, the license, the SHA-256 of the sources and zstd's
 dictionaries.
 
-`kd-core-DATE.db`
+`kd2-core-DATE.db`
 - `tag(id, kind, code, name)`: JMdict's entities.
 - `entry(id, rank, body)`: a word; body is a packed record (`tools/kdb/codec.py`) in zstd with a shared dictionary.
 - `form(norm, entry, kind, flags, rank)`: each way of writing it, by its key (`tools/kdb/norm.py`: NFKC, hiragana, the
@@ -47,10 +50,10 @@ dictionaries.
   come from the best to the worst and reading nothing else.
 - `kanji`, `kanji_reading`, `kanji_word`, `component`, `strokes` (KanjiVG's curves, in hundredths of its unit).
 
-`kd-examples-DATE.db`: `example` (Japanese, English and Spanish, each with its Tatoeba number and author) and
+`kd2-examples-DATE.db`: `example` (Japanese, English and Spanish, each with its Tatoeba number and author) and
 `example_entry` (which word and sense). A sentence without a known author is left out.
 
-`kd-spanish-DATE.db`: Spanish glosses of JMdict and meanings of KANJIDIC2. **Not for distribution** (docs/legal.md).
+`kd2-spanish-DATE.db`: Spanish glosses of JMdict and meanings of KANJIDIC2. **Not for distribution** (docs/legal.md).
 
 ## What isn't used
 

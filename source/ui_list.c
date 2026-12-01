@@ -127,7 +127,7 @@ static const char *noDataText(const App *app, char *text, size_t size)
     const char *file = app->files[KD_PACKAGE_CORE];
     switch (app->status[KD_PACKAGE_CORE]) {
         case KD_DB_MISSING:
-            snprintf(text, size, T("Copy kd-core-DATE.db to this folder: %s"), app->data_folder);
+            snprintf(text, size, T("Copy kd2-core-DATE.db to this folder: %s"), app->data_folder);
             return T("The dictionary isn't on the SD card yet.");
         case KD_DB_OLDER:
             snprintf(text, size, T("%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s"), file,

@@ -76,7 +76,7 @@ PAIRS = {
     "Clock": "Reloj",
     "common": "común",
     "Components": "Componentes",
-    "Copy kd-core-DATE.db to this folder: %s": "Copia kd-core-FECHA.db a esta carpeta: %s",
+    "Copy kd2-core-DATE.db to this folder: %s": "Copia kd2-core-FECHA.db a esta carpeta: %s",
     "Credits and licenses": "Créditos y licencias",
     "Cyan": "Cian",
     "Damaged": "Dañado",

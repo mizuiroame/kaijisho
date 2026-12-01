@@ -9,7 +9,7 @@
 
 #include "bench.h"
 
-#define DATABASE "kd-core-20261201.db"
+#define DATABASE "kd2-core-20261201.db"
 #define RESULTS "results.txt"
 #define FALLBACK_FOLDER "sdmc:/switch/kaijisho-sd-test"
 #define PATH_SIZE 512

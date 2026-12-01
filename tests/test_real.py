@@ -28,7 +28,7 @@ GOLDEN_TOP = 5
 
 class Checker:
     def __init__(self, cli: Path, out: Path, date: str) -> None:
-        self.command = [str(cli), str(out / f"kd-core-{date}.db"), str(out / f"kd-spanish-{date}.db")]
+        self.command = [str(cli), str(out / f"kd2-core-{date}.db"), str(out / f"kd2-spanish-{date}.db")]
         self.bad = 0
 
     def ask(self, name: str, texts: list[str]) -> list[str]:

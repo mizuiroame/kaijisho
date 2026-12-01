@@ -238,7 +238,7 @@ def test_manifest_never_has_spanish(sources: Path, tmp_path: Path) -> None:
     assert all(p["sha256"] == make_manifest.sha256((tmp_path / "release" / p["file"]).read_bytes())
                for p in manifest["packages"])
     with pytest.raises(ValueError):
-        make_manifest.package(tmp_path / "kd-spanish-20261201.db", tmp_path)
+        make_manifest.package(tmp_path / "kd2-spanish-20261201.db", tmp_path)
 
 
 def test_rule_tables_are_what_the_tool_writes(capsys: pytest.CaptureFixture) -> None:

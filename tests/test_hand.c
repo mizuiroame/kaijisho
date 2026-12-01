@@ -42,7 +42,7 @@ void testHand(void)
     KdDbStatus status;
     KdHandHit hits[KD_HAND_HITS];
     testInk();
-    KdDb *core = kdDbOpen(FIXTURES "/kd-core-20261201.db", KD_PACKAGE_CORE, &status);
+    KdDb *core = kdDbOpen(FIXTURES "/kd2-core-20261201.db", KD_PACKAGE_CORE, &status);
     int count = 0;
     KdKanjiInfo *infos = kdKanjiInfos(core, &count);
     KdHand *hand = kdHandNew(core, infos, count);

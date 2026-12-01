@@ -12,6 +12,7 @@
 #include "buttons.h"
 #include "font.h"
 #include "gfx.h"
+#include "lang.h"
 #include "languages.h"
 #include "ui.h"
 #include "ui_hit.h"
@@ -23,7 +24,7 @@
 extern const char *g_preview_typed;
 
 static uint32_t g_pixels[GFX_FB_WIDTH * GFX_FB_HEIGHT];
-static int g_problems, g_targets, g_checks;
+static int g_problems, g_targets, g_checks, g_arrows;
 static const char *g_dir, *g_prefix = "";
 static uint64_t g_now = 1000000000ull;
 
@@ -124,12 +125,45 @@ static void checkTouch(const App *app, const char *name)
     }
 }
 
+static const HitRegion *stepTarget(int arg)
+{
+    for (int i = uiHitCount() - 1; i >= 0; i--)
+        if (uiHitAt(i)->kind == HIT_ROW_STEP && uiHitAt(i)->arg == arg)
+            return uiHitAt(i);
+    return NULL;
+}
+
+// A stepped row's arrows are drawn at both sides of its value: a tap on each must step that way.
+static void checkArrows(App *app, const char *name)
+{
+    PanelRow rows[PANEL_ROWS_MAX];
+    int n = app->panel == PANEL_SETTINGS ? appSettingsRows(app, rows) : 0;
+    for (int i = 0; i < n; i++) {
+        if (rows[i].kind != ROW_STEP)
+            continue;
+        const HitRegion *plus = stepTarget(i * 2 + 1), *less = NULL, *more = NULL;
+        if (plus) {
+            int right = plus->x + plus->w - 20, y = plus->y + plus->h / 2;
+            const char *shown = rows[i].value_is_name ? T(rows[i].value) : rows[i].value;
+            less = uiHitFind(right - 37 - fontTextWidth(FONT_BOLD, 20, shown), y);
+            more = uiHitFind(right - 5, y);
+        }
+        g_arrows += 2;
+        if (!less || less->kind != HIT_ROW_STEP || less->arg != i * 2)
+            problem("its left arrow doesn't step back", rows[i].label);
+        if (!more || more->kind != HIT_ROW_STEP || more->arg != i * 2 + 1)
+            problem("its right arrow doesn't step forward", rows[i].label);
+    }
+    (void)name;
+}
+
 static void shot(App *app, const char *name)
 {
     char path[512];
     app->notices = (Notices){0};
     draw(app);
     checkTouch(app, name);
+    checkArrows(app, name);
     snprintf(path, sizeof(path), "%s/%s%s.ppm", g_dir, g_prefix, name);
     writePpm(path);
 }
@@ -672,7 +706,7 @@ static void otherVersion(const char *data, int format, const char *name)
     mkdir("home/other", 0777);
     mkdir("home/other/config", 0777);
     mkdir("home/other/data", 0777);
-    static const char *const FILES[] = {"kd-core-20261201.db", "kd-examples-20261201.db"};
+    static const char *const FILES[] = {"kd2-core-20261201.db", "kd2-examples-20261201.db"};
     for (size_t i = 0; i < 2; i++) {
         snprintf(from, sizeof(from), "%s/%s", data, FILES[i]);
         snprintf(path, sizeof(path), "home/other/data/%s", FILES[i]);
@@ -720,7 +754,7 @@ static void readmePictures(const char *data)
     mkdir("home/readme", 0777);
     mkdir("home/readme/config", 0777);
     mkdir("home/readme/data", 0777);
-    static const char *const FILES[] = {"kd-core-20261201.db", "kd-examples-20261201.db"};
+    static const char *const FILES[] = {"kd2-core-20261201.db", "kd2-examples-20261201.db"};
     for (size_t i = 0; i < 2; i++) {
         char to[128];
         snprintf(from, sizeof(from), "%s/%s", data, FILES[i]);
@@ -772,6 +806,13 @@ int main(int argc, char **argv)
     app.sys = (SysInfo){true, 21, 47, true, 80, false};
     settle(&app);
     expect(app.status[0] == KD_DB_OK && app.status[1] == KD_DB_OK && app.status[2] == KD_DB_OK, "the databases open");
+    if (getenv("PREVIEW_ONLY")) {  // Only Settings: quick.
+        settingsScreens(&app);
+        appFree(&app);
+        fontExit();
+        printf("%d checks, %d arrows, %d problems\n", g_checks, g_arrows, g_problems);
+        return g_problems ? 1 : 0;
+    }
     run(&app, "en");
     g_prefix = "es-";
     run(&app, "es");
@@ -784,6 +825,6 @@ int main(int argc, char **argv)
     otherVersion(argv[2], KD_FORMAT + 1, "newer-data");
     readmePictures(argv[2]);
     fontExit();
-    printf("%d checks, %d targets, %d problems\n", g_checks, g_targets, g_problems);
+    printf("%d checks, %d targets, %d arrows, %d problems\n", g_checks, g_targets, g_arrows, g_problems);
     return g_problems ? 1 : 0;
 }

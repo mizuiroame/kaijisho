@@ -9,9 +9,9 @@
 #include "kd_text.h"
 #include "kd_worker.h"
 
-#define CORE FIXTURES "/kd-core-20261201.db"
-#define EXAMPLES FIXTURES "/kd-examples-20261201.db"
-#define SPANISH FIXTURES "/kd-spanish-20261201.db"
+#define CORE FIXTURES "/kd2-core-20261201.db"
+#define EXAMPLES FIXTURES "/kd2-examples-20261201.db"
+#define SPANISH FIXTURES "/kd2-spanish-20261201.db"
 #define TEMPORARY FIXTURES "/changed.db"
 
 static KdDb *openDb(const char *path, KdPackage package)
@@ -392,7 +392,7 @@ static void testWorkerKanji(KdWorker *w)
 
 void testWorker(void)
 {
-    const char *const FILES[KD_PACKAGES] = {"kd-core-20261201.db", "kd-examples-20261201.db", "kd-spanish-20261201.db"};
+    const char *const FILES[KD_PACKAGES] = {"kd2-core-20261201.db", "kd2-examples-20261201.db", "kd2-spanish-20261201.db"};
     const char *const NONE[KD_PACKAGES] = {"missing.db", NULL, ""};
     KdDbStatus status[KD_PACKAGES];
     KdWorker *w = kdWorkerNew(FIXTURES, FILES);

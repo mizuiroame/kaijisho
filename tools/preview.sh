@@ -5,4 +5,4 @@ root=$(cd "$(dirname "$0")/.." && (pwd -W 2>/dev/null || pwd))
 export MSYS_NO_PATHCONV=1
 exec docker run --rm --network none -m ${MEM:-3g} --memory-swap ${MEM:-3g} --cpus 3 --security-opt seccomp=unconfined \
   -v "$root:/src" -v "C:/Windows/Fonts/BIZ-UDGothicR.ttc:/fonts/jp.ttc:ro" -e KAIJISHO_CJK_FONT=/fonts/jp.ttc \
-  -e PYTHONDONTWRITEBYTECODE=1 -e LANG_PREVIEW="${LANG_PREVIEW:-}" -w /src kaijisho-host timeout 900 make -C tests/preview
+  -e PYTHONDONTWRITEBYTECODE=1 ${PREVIEW_ONLY:+-e PREVIEW_ONLY=1} -w /src kaijisho-host timeout 900 make -C tests/preview

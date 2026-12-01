@@ -162,7 +162,7 @@ static void drawValue(const PanelRow *r, bool on, int x, int ry, int w, int i)
         gfxFillTriangleRight(right - 10, (int)mid - 8, 10, 16, COLOR_DIM);
         fontDrawMiddle(FONT_BOLD, 20, right - 22 - vw, mid, shown, COLOR_ACCENT);
         gfxFillTriangleLeft(right - 42 - vw, (int)mid - 8, 10, 16, COLOR_DIM);
-        int half = (w - 28) / 2;
+        int half = right - 22 - vw / 2 - (x + 14);  // The middle of the value: an arrow at each side.
         uiHitAdd(x + 14, ry, half, ROW_STEP_H - 4, HIT_ROW_STEP, i * 2);
         uiHitAdd(x + 14 + half, ry, w - 28 - half, ROW_STEP_H - 4, HIT_ROW_STEP, i * 2 + 1);
         return;

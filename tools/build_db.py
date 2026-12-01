@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder out.
 
-from kdb import packages  # noqa: E402
+from kdb import database, packages  # noqa: E402
 
 CONVERTER_VERSION = 2
 LICENSE = ("CC BY-SA 4.0. Contains JMdict, KANJIDIC2 and RADKFILE/KRADFILE, property of the Electronic Dictionary "
@@ -59,7 +59,7 @@ def data_date(sources: Path, package: str) -> str:
 
 def build(package: str, sources: Path, out: Path, hashes: str) -> dict:
     function, notice = PACKAGES[package]
-    path = out / f"kd-{package}-{data_date(sources, package)}.db"
+    path = out / f"kd{database.FORMAT}-{package}-{data_date(sources, package)}.db"
     started = time.monotonic()
     logging.info("%s:", path.name)
     meta = {"converter": CONVERTER_VERSION, "license": notice, "sources": hashes}

@@ -13,6 +13,10 @@ from pathlib import Path
 
 import zstandard
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kdb.database import FORMAT  # noqa: E402
+
 PUBLISHED = ("core", "examples")
 LEVEL = 19
 
@@ -44,7 +48,7 @@ def package(source: Path, out: Path) -> dict:
 
 def make(folder: Path, date: str, out: Path) -> dict:
     out.mkdir(parents=True, exist_ok=True)
-    manifest = {"manifest": 1, "packages": [package(folder / f"kd-{p}-{date}.db", out) for p in PUBLISHED]}
+    manifest = {"manifest": 1, "packages": [package(folder / f"kd{FORMAT}-{p}-{date}.db", out) for p in PUBLISHED]}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8", newline="\n")
     return manifest
 

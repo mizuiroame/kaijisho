@@ -90,18 +90,62 @@ static void testPrefs(void)
     CHECK(!prefsSave(&p, FOLDER "/no/such/settings.txt"));
 }
 
+#define DATA FOLDER "/data"
+static const char *const LEFT[] = {DATA "/kd-core-20270101.db", DATA "/kd2-core-20261201.db", DATA "/kd3-core-20280101.db",
+                                   DATA "/kd2-core-20270601.db", DATA "/kd2-core-20270201.db", DATA "/kd-core-20270301.db"};
+
+// The fixture's database with another format in its header, cut at size (all of it: -1).
+static void copyDb(const char *to, int format, long size)
+{
+    FILE *in = fopen(FIXTURES "/kd2-core-20261201.db", "rb"), *out = fopen(to, "wb");
+    CHECK(in && out);
+    for (long at = 0; in && out && (size < 0 || at < size); at++) {
+        int c = fgetc(in);
+        if (c == EOF)
+            break;
+        fputc(at == 63 ? format : c, out);
+    }
+    if (in)
+        fclose(in);
+    if (out)
+        fclose(out);
+}
+
+static bool found(char names[KD_PACKAGES][KD_FILE_NAME_MAX], const char *wanted)
+{
+    bool good = kdFilesFind(DATA, names) && strcmp(names[KD_PACKAGE_CORE], wanted) == 0;
+    if (!good)
+        fprintf(stderr, "found %s, not %s\n", names[KD_PACKAGE_CORE], wanted);
+    return good;
+}
+
 static void testFiles(void)
 {
     char names[KD_PACKAGES][KD_FILE_NAME_MAX];
-    CHECK(kdFilesFind(FIXTURES, names) && strcmp(names[KD_PACKAGE_CORE], "kd-core-20261201.db") == 0);
-    CHECK(strcmp(names[KD_PACKAGE_SPANISH], "kd-spanish-20261201.db") == 0);
+    CHECK(kdFilesFind(FIXTURES, names) && strcmp(names[KD_PACKAGE_CORE], "kd2-core-20261201.db") == 0);
+    CHECK(strcmp(names[KD_PACKAGE_SPANISH], "kd2-spanish-20261201.db") == 0);
     CHECK(!kdFilesFind("no-such-folder", names) && names[KD_PACKAGE_CORE][0] == 0);
-    writeText(FOLDER "/kd-core-20260101.db", "");
-    writeText(FOLDER "/kd-core-20270101.db", "");
-    writeText(FOLDER "/kd-core-20280101.db.part", "");
-    writeText(FOLDER "/kd-core-99999999.dbx", "");
-    writeText(FOLDER "/kd-core-999999999.db", "");
-    CHECK(kdFilesFind(FOLDER, names) && strcmp(names[KD_PACKAGE_CORE], "kd-core-20270101.db") == 0);
+    mkdir(DATA, 0777);
+    for (size_t i = 0; i < sizeof(LEFT) / sizeof(LEFT[0]); i++)  // Of the last time.
+        remove(LEFT[i]);
+    writeText(DATA "/kd-core-20280101.db.part", "");
+    writeText(DATA "/kd-core-99999999.dbx", "");
+    writeText(DATA "/kd2-core-999999999.db", "");
+    writeText(DATA "/kdx-core-20290101.db", "");
+    CHECK(kdFilesFind(DATA, names) && names[KD_PACKAGE_CORE][0] == 0);
+    copyDb(DATA "/kd-core-20270101.db", 1, -1);  // 0.1.0's, newer by its date.
+    CHECK(found(names, "kd-core-20270101.db"));  // Only that one: it's said to be older.
+    copyDb(DATA "/kd2-core-20261201.db", 2, -1);
+    CHECK(found(names, "kd2-core-20261201.db"));  // The one that can be used.
+    CHECK(access(DATA "/kd-core-20270101.db", F_OK) == 0);  // And the other is left there.
+    copyDb(DATA "/kd3-core-20280101.db", 3, -1);
+    CHECK(found(names, "kd2-core-20261201.db"));
+    copyDb(DATA "/kd2-core-20270601.db", 2, 5000);  // Newer, but cut: not whole.
+    CHECK(found(names, "kd2-core-20261201.db"));
+    copyDb(DATA "/kd2-core-20270201.db", 2, -1);
+    CHECK(found(names, "kd2-core-20270201.db"));
+    copyDb(DATA "/kd-core-20270301.db", 2, -1);  // The format counts, not the name.
+    CHECK(found(names, "kd-core-20270301.db"));
     CHECK(names[KD_PACKAGE_EXAMPLES][0] == 0);
 }
 

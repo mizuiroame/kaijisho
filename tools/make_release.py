@@ -12,6 +12,10 @@ import sys
 import zipfile
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kdb.database import FORMAT  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 PUBLISHED = ("core", "examples")
 TOP = "kaijisho"
@@ -65,13 +69,13 @@ def write_zip(out: Path, files: list[tuple[str, Path]], about: str) -> None:
 
 def make(databases: Path, date: str, sources: Path, nro: Path, out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
-    paths = {p: databases / f"kd-{p}-{date}.db" for p in PUBLISHED}
+    paths = {p: databases / f"kd{FORMAT}-{p}-{date}.db" for p in PUBLISHED}
     licenses = {p: license_of(path, p) for p, path in paths.items()}
     about = ABOUT.format(date=f"{date[:4]}-{date[4:6]}-{date[6:]}", core=paths["core"].name, core_license=licenses["core"],
                          examples=paths["examples"].name, examples_license=licenses["examples"])
     files = [(f"{TOP}/data/{path.name}", path) for path in paths.values()]
     files += [(f"{TOP}/licenses/data/{name}", sources / source) for source, name in DATA_LICENSES.items()]
-    archive = out / f"kaijisho-data-{date}.zip"
+    archive = out / f"kaijisho-data{FORMAT}-{date}.zip"
     write_zip(archive, files + app_licenses(), about)
     shutil.copyfile(nro, out / nro.name)
     made = [out / nro.name, archive]

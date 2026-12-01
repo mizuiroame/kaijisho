@@ -35,28 +35,28 @@ copycheck: copycheck.c $(OBJDIR)/sqlite_fast.o
 	$(OBJDIR)/copycheck $(COPY) $(NRO)
 
 hand: $(OBJDIR)/hand_cli
-	python3 -I test_hand.py $(OBJDIR)/hand_cli $(REAL)/kd-core-$(DATE).db ../data/dl $(or $(KIND),synthetic) $(SEED)
+	python3 -I test_hand.py $(OBJDIR)/hand_cli $(REAL)/kd2-core-$(DATE).db ../data/dl $(or $(KIND),synthetic) $(SEED)
 
-run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/kd-core-20261201.db
+run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/kd2-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./test_main
 	cd $(OBJDIR) && gcovr -r ../.. --object-directory . --filter '../../source/' --txt 2>/dev/null | tail -20
 
-tsan: $(OBJDIR)/test_tsan $(OBJDIR)/fixtures/kd-core-20261201.db
+tsan: $(OBJDIR)/test_tsan $(OBJDIR)/fixtures/kd2-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./test_tsan
 
-pytest: $(OBJDIR)/fixtures/kd-core-20261201.db
+pytest: $(OBJDIR)/fixtures/kd2-core-20261201.db
 	cd .. && python3 -I -m pytest -q -p no:cacheprovider tests --cov=tools --cov-report=term | tail -30
 
 real: $(OBJDIR)/kd_cli
 	python3 -I test_real.py $(OBJDIR)/kd_cli ../data/dl $(REAL) $(DATE)
 
 perf: $(OBJDIR)/perf
-	$(OBJDIR)/perf $(REAL)/kd-core-$(DATE).db
+	$(OBJDIR)/perf $(REAL)/kd2-core-$(DATE).db
 
-fuzz: $(OBJDIR)/fuzz_db $(OBJDIR)/fixtures/kd-core-20261201.db
+fuzz: $(OBJDIR)/fuzz_db $(OBJDIR)/fixtures/kd2-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./fuzz_db $(or $(SECONDS),120)
 
-$(OBJDIR)/fixtures/kd-core-20261201.db: make_fixture.py ../tools/build_db.py $(wildcard ../tools/kdb/*.py)
+$(OBJDIR)/fixtures/kd2-core-20261201.db: make_fixture.py ../tools/build_db.py $(wildcard ../tools/kdb/*.py)
 	@mkdir -p $(OBJDIR)/fixtures
 	python3 -I make_fixture.py $(OBJDIR)/fixtures > $(OBJDIR)/fixtures/log.txt
 

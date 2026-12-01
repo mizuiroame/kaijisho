@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Compares a built database with the XML it came from, sharing no code with the converter:
 
-    python3 -I tools/check_db.py data/dl data/out/kd-PACKAGE-DATE.db
+    python3 -I tools/check_db.py data/dl data/out/kd2-PACKAGE-DATE.db
 
 Core: every entry, form, gloss, kanji and stroke, and the English index for a sample of words.
 Spanish: every gloss. Examples: every sentence, author and link."""

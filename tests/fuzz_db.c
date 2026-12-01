@@ -14,8 +14,8 @@
 #define COPY "fixtures/fuzzed.db"
 #define FILE_MAX (4 << 20)
 
-static const char *const FILES[KD_PACKAGES] = {FIXTURES "/kd-core-20261201.db", FIXTURES "/kd-examples-20261201.db",
-                                               FIXTURES "/kd-spanish-20261201.db"};
+static const char *const FILES[KD_PACKAGES] = {FIXTURES "/kd2-core-20261201.db", FIXTURES "/kd2-examples-20261201.db",
+                                               FIXTURES "/kd2-spanish-20261201.db"};
 static uint8_t g_bytes[FILE_MAX], g_changed[FILE_MAX];
 static uint64_t g_random;
 static int g_opened, g_rounds;

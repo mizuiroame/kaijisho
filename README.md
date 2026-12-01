@@ -38,7 +38,7 @@ From the [latest release](https://github.com/mizuiroame/kaijisho/releases/latest
 
 1. Copy `KaiJisho.nro` to `sdmc:/switch/kaijisho/`.
 2. Unzip `kaijisho-data-DATE.zip` into `sdmc:/switch/`, so that the files are in `sdmc:/switch/kaijisho/data/`:
-   `kd-core-DATE.db` (the dictionary) and `kd-examples-DATE.db` (the example sentences; it works without it).
+   `kd2-core-DATE.db` (the dictionary) and `kd2-examples-DATE.db` (the example sentences; it works without it).
 3. Open KaiJisho from hbmenu. Y opens the keyboard.
 
 The `data` folder is always next to `config`, in the app's own folder: with the `.nro` in `sdmc:/brewstore/apps/kaijisho/`
