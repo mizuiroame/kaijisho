@@ -20,7 +20,7 @@ CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -pthread -lm
 CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
                                kd_search.c kd_gloss.c kd_hand.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c)
-TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c
+TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c test_hand.c
 WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R

@@ -144,7 +144,7 @@ static void normalize(Shape *shape, const Box *b)
 static void addSegment(float features[FEATURES], KdPoint a, KdPoint b)
 {
     float dx = b.x - a.x, dy = b.y - a.y, length = hypotf(dx, dy);
-    if (length <= 0)
+    if (!(length > 0) || length > 1e6f)  // Nothing, or not a number.
         return;
     float angle = atan2f(dy, dx) / (float)M_PI * DIRECTIONS;  // Either way along it is the same.
     angle = angle < 0 ? angle + DIRECTIONS : angle;

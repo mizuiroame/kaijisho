@@ -26,25 +26,25 @@ static bool canDraw(uint32_t cp)
     return fontCanDraw(FONT_REGULAR, text);
 }
 
-static void setFound(App *app, const uint32_t *found, int count)
+void appKanjiSetFound(App *app, const uint32_t *found, int count, bool sorted)
 {
-    if (found != app->found)
+    if (count > 0 && found != app->found)
         memcpy(app->found, found, (size_t)count * sizeof(*found));
     app->found_count = 0;
     for (int i = 0; i < count; i++)
         if (canDraw(app->found[i]))
             app->found[app->found_count++] = app->found[i];
     app->found_list = (List){0, 0};
-    if (app->index)
+    if (sorted && app->index)
         kdKanjiSort(app->index->kanji, app->index->kanji_count, app->found, app->found_count);
 }
 
 static void findByComponents(App *app)
 {
-    if (!app->index)
+    if (!app->index || app->drawing)
         return;
     uint32_t found[KD_KANJI_HITS_MAX];
-    setFound(app, found, kdKanjiByComponents(&app->index->components, app->chosen, found, app->possible));
+    appKanjiSetFound(app, found, kdKanjiByComponents(&app->index->components, app->chosen, found, app->possible), true);
 }
 
 void appKanjiTake(App *app)
@@ -59,7 +59,7 @@ void appKanjiTake(App *app)
     }
     KdKanjiFound *found = kdWorkerTakeReading(app->worker);
     if (found && found->ticket == app->reading_ticket && app->reading[0]) {
-        setFound(app, found->found, found->count);
+        appKanjiSetFound(app, found->found, found->count, true);
         app->pane = found->count ? PANE_FOUND : PANE_COMPONENTS;
         if (!found->count)
             appNotice(app, NOTICE_INFO, T("No kanji is read so."));
@@ -140,6 +140,8 @@ static void moveTo(App *app, Grid g, int cursor)
 
 static void move(App *app, uint64_t pressed)
 {
+    if (app->drawing && app->pane != PANE_FOUND)
+        return;
     Grid g = gridOf(app, app->pane);
     int at = g.list->cursor, column = g.columns ? at % g.columns : 0;
     if (pressed & (HidNpadButton_Left | HidNpadButton_StickLLeft)) {
@@ -163,6 +165,8 @@ static void move(App *app, uint64_t pressed)
 
 void appKanjiButtons(App *app, uint64_t pressed)
 {
+    if (appDrawButtons(app, pressed))
+        return;
     if (pressed & HidNpadButton_A) {
         if (app->pane == PANE_COMPONENTS)
             appKanjiToggle(app, app->grid.cursor);

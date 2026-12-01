@@ -6,6 +6,7 @@
 #include <time.h>
 
 #include "check.h"
+#include "kd_hand.h"
 #include "kd_kana.h"
 #include "kd_kanji.h"
 #include "kd_search.h"
@@ -62,6 +63,16 @@ static void useCore(KdDb *db, KdSearch *s)
         kdComponentsFree(&c);
     }
     kdKanjiByReading(db, "しょく", found);
+    KdHand *hand = kdHandNew(db, NULL, 0);
+    if (hand) {
+        static KdInk ink;
+        KdHandHit hits_of[KD_HAND_HITS];
+        ink.count = 0;
+        kdInkBegin(&ink, 1, 2);
+        kdInkAdd(&ink, 50, 60, 1);
+        kdHandRecognize(hand, &ink, hits_of);
+        kdHandFree(hand);
+    }
 }
 
 static void use(KdDb *db, KdPackage package, KdSearch *s)

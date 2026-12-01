@@ -16,8 +16,9 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
 - **Conjugated words** lead to their dictionary form, with the steps between: 食べさせられた is 食べる, causative, passive, past.
 - **Words**: every form and reading with its marks, the meanings with their parts of speech, fields and notes, references
   to other words, and example sentences, each with its author.
-- **Kanji** by their components or by a reading, with meanings, readings, school grade and frequency, their strokes drawn
+- **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading, with meanings, readings, school grade and frequency, their strokes drawn
   one by one, and the words written with them.
+- **JLPT levels** (N5 to N1) of words and kanji, as estimates: there have been no official lists since 2010.
 - **Favorites and history**, kept on the SD card.
 - English and Spanish (the app; meanings are in English), by buttons and by touch, 1080p and sharper on a 4K TV.
 
@@ -26,7 +27,7 @@ It's an app of its own, without network: nothing you look up leaves the console.
 ## What it doesn't do (yet)
 
 - Download or update its data by itself: the files are copied by hand.
-- Find a kanji by drawing it, show JLPT levels, names of people and places, or pitch accents.
+- Names of people and places, or pitch accents.
 - Make flashcards.
 - Meanings in other languages than English: the Spanish ones of JMdict have their own owners, and it isn't clear they can be
   used here.

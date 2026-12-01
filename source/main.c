@@ -54,6 +54,8 @@ static void runLoop(App *app)
         uint64_t now = nowNs();
         uint64_t pressed = inputRepeatUpdate(&repeat, padGetButtonsDown(&pad), padGetButtons(&pad), now);
         appHandleButtons(app, pressed, now);
+        HidAnalogStickState stick = padGetStickPos(&pad, 0);
+        appDrawPen(app, padGetButtons(&pad) & HidNpadButton_A, (float)stick.x / JOYSTICK_MAX, -(float)stick.y / JOYSTICK_MAX, now);
         readTouch(app, now);
         appUpdate(app, now);
         sysinfoGet(&app->sys, now);

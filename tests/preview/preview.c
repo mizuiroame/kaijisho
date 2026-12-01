@@ -74,7 +74,8 @@ static bool isBackground(const HitRegion *r)
 static bool isAnswered(const App *app, const HitRegion *r)
 {
     static const HitKind HOME[] = {HIT_EXIT, HIT_MENU_BUTTON, HIT_TAB, HIT_SEARCH, HIT_ASK, HIT_ROW_WORD, HIT_ROW_STAR,
-                                   HIT_ROW_REMOVE, HIT_COMPONENT, HIT_FOUND, HIT_KANJI_TYPE, HIT_KANJI_CLEAR, HIT_RETRY};
+                                   HIT_ROW_REMOVE, HIT_COMPONENT, HIT_FOUND, HIT_KANJI_TYPE, HIT_KANJI_CLEAR, HIT_RETRY,
+                                   HIT_DRAW, HIT_DRAW_UNDO, HIT_DRAW_CLEAR};
     static const HitKind PAGE[] = {HIT_BACK, HIT_FAVORITE, HIT_STEP, HIT_LINK, HIT_STROKES, HIT_SEARCH, HIT_ROW_WORD};
     static const HitKind PANEL_KINDS[] = {HIT_MENU_ITEM, HIT_EXIT_ITEM, HIT_CONFIRM_ITEM, HIT_ROW, HIT_ROW_STEP,
                                           HIT_PANEL_BACK, HIT_PICK};
@@ -386,6 +387,76 @@ static void kanjiScreens(App *app)
     }
 }
 
+static void finger(App *app, int x0, int y0, int x1, int y1)
+{
+    for (int i = 0; i <= 20; i++) {
+        g_now += 16000000ull;
+        appHandleTouch(app, true, x0 + (x1 - x0) * i / 20, y0 + (y1 - y0) * i / 20, g_now);
+    }
+    g_now += 16000000ull;
+    appHandleTouch(app, false, x1, y1, g_now);
+}
+
+static void waitHand(App *app)
+{
+    for (int i = 0; i < WAIT_TURNS && app->hand_waiting; i++)
+        turn(app);
+    expect(!app->hand_waiting, "what's written is recognized");
+}
+
+static void drawScreens(App *app)
+{
+    tap(app, HIT_TAB, TAB_KANJI);
+    appKanjiClear(app);
+    press(app, HidNpadButton_Minus);
+    expect(app->drawing && app->ink.count == 0, "- opens the paper");
+    shot(app, "25-write-empty");
+    finger(app, 100, 350, 460, 345);
+    finger(app, 280, 170, 283, 590);
+    waitHand(app);
+    expect(app->ink.count == 2 && app->found_count > 5 && app->found[0] == 0x5341, "a finger writes 十");
+    shot(app, "26-write-ten");
+    finger(app, 200, 600, 360, 598);
+    waitHand(app);
+    expect(app->found[0] == 0x571F || app->found[0] == 0x58EB, "one stroke more is 土 or 士");
+    press(app, HidNpadButton_X);
+    waitHand(app);
+    expect(app->ink.count == 2 && app->found[0] == 0x5341, "X takes the last stroke off");
+    tap(app, HIT_DRAW_UNDO, -2);
+    waitHand(app);
+    expect(app->ink.count == 1, "Undo by touch");
+    tap(app, HIT_DRAW_CLEAR, -2);
+    expect(app->ink.count == 0 && app->found_count == 0, "Clear by touch");
+    appDrawPen(app, false, 0, 0, g_now);
+    for (int i = 0; i < 60; i++) {  // The stick: to the left, then A held to the right.
+        g_now += 16000000ull;
+        appDrawPen(app, i > 25, i < 25 ? -1.0f : 1.0f, 0, g_now);
+    }
+    expect(app->pen_down && app->ink.count == 1, "the stick writes while A is held");
+    shot(app, "27-write-stick");
+    g_now += 16000000ull;
+    appDrawPen(app, false, 0, 0, g_now);
+    waitHand(app);
+    expect(app->found_count > 0 && (app->found[0] == 0x4E00 || app->found[0] == 0x30FC), "and it's 一 or ー");
+    press(app, HidNpadButton_R);
+    expect(app->pane == PANE_FOUND, "R goes to what's found");
+    press(app, HidNpadButton_X);
+    expect(app->view == VIEW_HOME && app->tab == TAB_SEARCH && app->query[0], "X looks for words with it");
+    tap(app, HIT_TAB, TAB_KANJI);
+    expect(app->drawing && app->ink.count == 1, "what's written stays");
+    finger(app, 280, 170, 283, 590);
+    waitHand(app);
+    tap(app, HIT_FOUND, 0);
+    expect(app->view != VIEW_HOME || app->query[0], "a tap opens one found");
+    press(app, HidNpadButton_B);
+    tap(app, HIT_TAB, TAB_KANJI);
+    tap(app, HIT_DRAW, -2);
+    expect(!app->drawing && app->found_count == 0, "back to the components by touch");
+    tap(app, HIT_DRAW, -2);
+    press(app, HidNpadButton_B);
+    expect(!app->drawing, "B leaves the paper");
+}
+
 static void listScreens(App *app)
 {
     tap(app, HIT_TAB, TAB_FAVORITES);
@@ -529,6 +600,7 @@ static void monkey(App *app, int rounds)
                 appHandleTouch(app, true, x, y + rand() % 300 - 150, g_now + 16000000);
             appHandleTouch(app, false, x, y, g_now + 60000000);
         }
+        appDrawPen(app, rand() % 2, (float)(rand() % 201 - 100) / 100.0f, (float)(rand() % 201 - 100) / 100.0f, g_now);
         turn(app);
         if (i % 3 == 0)
             draw(app);
@@ -549,6 +621,7 @@ static void run(App *app, const char *language)
     wordScreens(app);
     longWordScreens(app);
     kanjiScreens(app);
+    drawScreens(app);
     listScreens(app);
     settingsScreens(app);
     textSizes(app);

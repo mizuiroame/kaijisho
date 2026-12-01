@@ -46,6 +46,8 @@ void appOpenData(App *app)
     app->view = VIEW_HOME;
     app->nav_count = 0;
     app->query[0] = 0;
+    app->drawing = app->pen_down = app->touch_drawing = app->hand_waiting = false;
+    app->ink.count = app->found_count = 0;
     const char *files[KD_PACKAGES];
     kdFilesFind(app->data_folder, app->files);
     for (int i = 0; i < KD_PACKAGES; i++)
@@ -126,6 +128,7 @@ void appUpdate(App *app, uint64_t now_ns)
     appTakeResults(app);
     appTakePages(app);
     appKanjiTake(app);
+    appDrawTake(app);
     int step = kineticStep(&app->kinetic, now_ns);
     if (step && app->panel == PANEL_NONE)
         scrollBy(app, step, NULL);
@@ -301,10 +304,13 @@ static void tapHome(App *app, const HitRegion *r)
         case HIT_FOUND:
             app->pane = PANE_FOUND;
             app->found_list.cursor = r->arg;
-            appOpenKanji(app, app->found[r->arg]);
+            appDrawOpen(app, r->arg, false);
             break;
         case HIT_KANJI_TYPE: appKanjiType(app); break;
         case HIT_KANJI_CLEAR: appKanjiClear(app); break;
+        case HIT_DRAW: appDrawEnter(app, !app->drawing); break;
+        case HIT_DRAW_UNDO: appDrawUndo(app); break;
+        case HIT_DRAW_CLEAR: appDrawClear(app); break;
         case HIT_RETRY: appOpenData(app); break;
         case HIT_ROW_STAR:
             appList(app, app->tab)->cursor = r->arg;
@@ -363,6 +369,8 @@ static const HitRegion *dragArea(const HitRegion *r)
 void appHandleTouch(App *app, bool touching, int x, int y, uint64_t now_ns)
 {
     app->now_ns = now_ns;
+    if (appDrawTouch(app, touching, x, y))
+        return;
     TouchEvent e = touchUpdate(&app->touch, touching, x, y, now_ns);
     const HitRegion *r = e.type == TOUCH_NONE ? NULL : uiHitFind(e.start_x, e.start_y);
     switch (e.type) {

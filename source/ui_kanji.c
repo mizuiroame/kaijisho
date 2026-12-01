@@ -13,7 +13,8 @@
 #define STROKE_GAP_NS 130000000ull  // and before the next.
 #define CURVE_STEPS 10
 #define STROKE_WIDTH 8.0f
-#define FOUND_X 540
+#define FOUND_X 560
+#define INK_WIDTH 11.0f
 
 // --- Strokes ---
 
@@ -222,7 +223,7 @@ static void drawFound(App *app)
     uiHitAdd(FOUND_X - 20, top, gfxLayoutWidth() - FOUND_X + 20, bottom - top, HIT_GRID, PANE_FOUND);
     uiHitClip(top, bottom);
     for (int i = 0; i < app->found_count; i++) {
-        int x = FOUND_X + i % FOUND_COLUMNS * (pitch + 12), y = top + i / FOUND_COLUMNS * pitch - app->found_list.scroll;
+        int x = FOUND_X + i % FOUND_COLUMNS * (pitch + 10), y = top + i / FOUND_COLUMNS * pitch - app->found_list.scroll;
         if (y + pitch <= top || y >= bottom)
             continue;
         bool on = i == app->found_list.cursor && app->pane == PANE_FOUND && app->panel == PANEL_NONE;
@@ -243,31 +244,87 @@ static void drawFound(App *app)
                     (app->found_count + FOUND_COLUMNS - 1) / FOUND_COLUMNS * pitch);
 }
 
+static int drawPillLeft(int right, const char *key, const char *label, HitKind kind)
+{
+    int w = uiPillWidth(key, label);
+    uiDrawPill(right - w, 76, w, 40, key, label, false, kind, 0);
+    return right - w - 10;
+}
+
 static void drawKanjiBar(App *app)
 {
     char text[128];
-    if (app->reading[0])
+    int right = gfxLayoutWidth() - MARGIN;
+    if (app->drawing)
+        snprintf(text, sizeof(text), "%s", T("Write a kanji or a kana"));
+    else if (app->reading[0])
         snprintf(text, sizeof(text), T("Read %s: %d"), app->reading, app->found_count);
     else if (app->chosen_count)
         snprintf(text, sizeof(text), T("With these components: %d"), app->found_count);
     else
         snprintf(text, sizeof(text), "%s", T("Choose the components of a kanji"));
     fontDrawMiddle(FONT_BOLD, 21, MARGIN, 96.0f, text, COLOR_TEXT);
-    int w = uiPillWidth("Y", T("By reading")), x = gfxLayoutWidth() - MARGIN - w;
-    uiDrawPill(x, 76, w, 40, "Y", T("By reading"), false, HIT_KANJI_TYPE, 0);
-    if (app->chosen_count || app->reading[0]) {
-        w = uiPillWidth("X", T("Clear"));
-        uiDrawPill(x - w - 10, 76, w, 40, "X", T("Clear"), false, HIT_KANJI_CLEAR, 0);
+    right = drawPillLeft(right, "-", app->drawing ? T("Components") : T("Write"), HIT_DRAW);
+    if (app->drawing) {
+        right = drawPillLeft(right, "Y", T("Clear"), HIT_DRAW_CLEAR);
+        drawPillLeft(right, app->pane == PANE_FOUND ? NULL : "X", T("Undo"), HIT_DRAW_UNDO);
+        return;
     }
+    right = drawPillLeft(right, "Y", T("By reading"), HIT_KANJI_TYPE);
+    if (app->chosen_count || app->reading[0])
+        drawPillLeft(right, "X", T("Clear"), HIT_KANJI_CLEAR);
+}
+
+static void drawInk(const App *app)
+{
+    for (int s = 0; s < app->ink.count; s++) {
+        const KdInkStroke *stroke = &app->ink.strokes[s];
+        const KdPoint *p = stroke->points;
+        for (int i = 0; i < stroke->count; i++) {  // A stroke of one point is a dot.
+            const KdPoint *from = &p[i ? i - 1 : 0];
+            gfxLine(PAPER_X + from->x, PAPER_Y + from->y, PAPER_X + p[i].x, PAPER_Y + p[i].y, INK_WIDTH, COLOR_INK);
+        }
+    }
+}
+
+static void drawWriting(App *app, uint64_t now_ns)
+{
+    drawPaper(PAPER_X, PAPER_Y, PAPER_SIZE);
+    drawInk(app);
+    if (app->pane == PANE_COMPONENTS && !app->touch_drawing && app->panel == PANEL_NONE) {  // The stick's pen.
+        float x = PAPER_X + app->pen_x, y = PAPER_Y + app->pen_y, r = app->pen_down ? 8.0f : 12.0f;
+        gfxArc(x, y, r, 3.0f, 0.0f, 6.2832f, COLOR_ACCENT);
+    }
+    if (app->found_count)
+        drawFound(app);
+    else if (app->hand_waiting)
+        uiDrawSpinner(900.0f, 360.0f, 22.0f, now_ns, COLOR_ACCENT);
+    else
+        fontDrawCentered(FONT_REGULAR, 19, 900.0f, 360.0f, T("With a finger, or with the left stick while holding A"), COLOR_DIM);
+}
+
+static const char *kanjiHelp(const App *app)
+{
+    if (app->drawing && app->pane == PANE_FOUND)
+        return T("[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs");
+    if (app->drawing)
+        return T("[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs");
+    if (app->pane == PANE_FOUND)
+        return T("[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu");
+    return T("[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu");
 }
 
 void uiDrawKanjiTab(App *app, uint64_t now_ns)
 {
     bool ready = app->index && app->index->components.count;
     if (ready) {
-        drawComponents(app);
-        if (app->found_count)
-            drawFound(app);
+        if (app->drawing) {
+            drawWriting(app, now_ns);
+        } else {
+            drawComponents(app);
+            if (app->found_count)
+                drawFound(app);
+        }
         gfxFillRect(0, HEADER_H, gfxLayoutWidth(), GRID_TOP - HEADER_H, COLOR_BG);
         gfxFillRect(0, appListBottom(), gfxLayoutWidth(), FOOTER_H, COLOR_BG);
         drawKanjiBar(app);
@@ -276,7 +333,5 @@ void uiDrawKanjiTab(App *app, uint64_t now_ns)
     } else {
         uiDrawSpinner((float)gfxLayoutWidth() / 2.0f, 340.0f, 22.0f, now_ns, COLOR_ACCENT);
     }
-    uiDrawFooter(app->pane == PANE_FOUND
-                     ? T("[A] Open  [L] Components  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu")
-                     : T("[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu"));
+    uiDrawFooter(kanjiHelp(app));
 }

@@ -31,6 +31,9 @@
 #define FOUND_COLUMNS 8        // and of the kanji found.
 #define FOUND_CELL 76
 #define GRID_TOP 124
+#define PAPER_X 32             // What's written on, in the Kanji tab.
+#define PAPER_Y GRID_TOP
+#define PAPER_SIZE 500
 #define KANJI_WORDS_TOP 356    // The words of a kanji's page.
 
 typedef enum { VIEW_HOME, VIEW_WORD, VIEW_KANJI } View;
@@ -130,7 +133,13 @@ typedef struct App {
     uint32_t reading_ticket;
     uint32_t found[KD_KANJI_HITS_MAX];
     int found_count;
-    Pane pane;
+    Pane pane;           // PANE_COMPONENTS: the paper, while drawing.
+    bool drawing;        // Writing the kanji, not choosing components.
+    KdInk ink;           // In the paper's pixels.
+    bool pen_down, pen_armed, touch_drawing, hand_waiting;
+    float pen_x, pen_y;
+    uint64_t pen_ns;
+    uint32_t hand_ticket;
     List grid, found_list;  // The cursor is a cell.
 
     WordList favorites, history;
@@ -207,6 +216,21 @@ void appKanjiToggle(App *app, int component);
 void appKanjiClear(App *app);
 void appKanjiType(App *app);
 void appKanjiScroll(App *app, Pane pane, int by);
+
+// What a list of kanji found has; sorted: the commonest first.
+void appKanjiSetFound(App *app, const uint32_t *found, int count, bool sorted);
+
+// app_draw.c: writing in the Kanji tab.
+void appDrawEnter(App *app, bool drawing);
+void appDrawUndo(App *app);
+void appDrawClear(App *app);
+// A finger at x, y; whether it's writing (and nothing else).
+bool appDrawTouch(App *app, bool touching, int x, int y);
+// Each frame: whether A is held, and the left stick (-1 to 1, y down).
+void appDrawPen(App *app, bool held, float stick_x, float stick_y, uint64_t now_ns);
+void appDrawTake(App *app);
+void appDrawOpen(App *app, int index, bool search);
+bool appDrawButtons(App *app, uint64_t pressed);
 
 // app_panels.c: the + menu, Settings and their questions.
 int appMenuRows(const App *app, MenuItem *out);

@@ -25,6 +25,9 @@ typedef enum {
     HIT_KANJI_TYPE,    // Kanji by reading.
     HIT_KANJI_CLEAR,
     HIT_GRID,          // arg: a pane's whole area, for drags.
+    HIT_DRAW,          // Writing kanji, or choosing components again.
+    HIT_DRAW_UNDO,     // The last stroke.
+    HIT_DRAW_CLEAR,
     HIT_RETRY,         // Look for the data again.
     HIT_ROW_STAR,      // arg: a row: in or out of the favorites.
     HIT_ROW_REMOVE,    // arg: a row of the history.

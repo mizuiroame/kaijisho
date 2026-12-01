@@ -333,6 +333,23 @@ static void testWorkerRequests(KdWorker *w)
     CHECK(kdWorkerTakeResults(w) == NULL);
 }
 
+static void testWorkerHand(KdWorker *w)
+{
+    static KdInk ink;
+    KdHandFound *f = NULL;
+    ink.count = 0;
+    kdInkBegin(&ink, 0, 0);
+    kdInkAdd(&ink, 30, 30, 1);
+    for (int i = 0; i < 20; i++)  // Only the last one is answered.
+        kdWorkerHand(w, &ink);
+    uint32_t ticket = kdWorkerHand(w, &ink);
+    for (int i = 0; i < 5000 && !(f = kdWorkerTakeHand(w)); i++)
+        pause1ms();
+    CHECK(f && f->ticket == ticket && f->count == 1 && f->found[0] == 0x98DF);
+    kdHandFoundFree(f);
+    kdWorkerHand(w, &ink);  // Left pending.
+}
+
 static void testWorkerKanji(KdWorker *w)
 {
     uint32_t ticket = kdWorkerKanji(w, 0x98DF);
@@ -385,6 +402,7 @@ void testWorker(void)
     CHECK(status[0] == KD_DB_OK && status[1] == KD_DB_OK && status[2] == KD_DB_OK && kdWorkerDb(w, KD_PACKAGE_CORE) != NULL);
     testWorkerRequests(w);
     testWorkerKanji(w);
+    testWorkerHand(w);
     kdWorkerIndex(w);
     kdWorkerSearch(w, KD_ASK_ENGLISH, "eat");
     kdWorkerFree(w);  // With work pending.

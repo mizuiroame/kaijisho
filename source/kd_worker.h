@@ -3,6 +3,7 @@
 #pragma once
 
 #include "kd_entry.h"
+#include "kd_hand.h"
 #include "kd_kanji.h"
 #include "kd_search.h"
 
@@ -64,6 +65,12 @@ typedef struct {
     int count;
 } KdKanjiFound;
 
+typedef struct {
+    uint32_t ticket;
+    uint32_t found[KD_HAND_HITS];
+    int count;
+} KdHandFound;
+
 typedef struct KdWorker KdWorker;
 
 // folder: where the databases are; file: names of each package in it (NULL or "" without it).
@@ -80,12 +87,16 @@ uint32_t kdWorkerDetail(KdWorker *worker, int entry);
 uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp);
 uint32_t kdWorkerIndex(KdWorker *worker);
 uint32_t kdWorkerReading(KdWorker *worker, const char *text);  // Kanji by a reading in kana or romaji.
+// What was written, copied. The first one takes longer: the drawings are read.
+uint32_t kdWorkerHand(KdWorker *worker, const KdInk *ink);
 // The answer to the last request of that kind, once; NULL while there's none.
 KdResults *kdWorkerTakeResults(KdWorker *worker);
 KdDetail *kdWorkerTakeDetail(KdWorker *worker);
 KdKanjiPage *kdWorkerTakeKanji(KdWorker *worker);
 KdKanjiIndex *kdWorkerTakeIndex(KdWorker *worker);
 KdKanjiFound *kdWorkerTakeReading(KdWorker *worker);
+KdHandFound *kdWorkerTakeHand(KdWorker *worker);
+void kdHandFoundFree(KdHandFound *found);
 void kdResultsFree(KdResults *results);
 void kdDetailFree(KdDetail *detail);
 void kdKanjiPageFree(KdKanjiPage *page);

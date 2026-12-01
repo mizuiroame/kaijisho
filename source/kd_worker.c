@@ -14,7 +14,7 @@
 #define KANJI_WORDS 60
 
 // In the order they're served when several wait.
-typedef enum { JOB_DETAIL, JOB_KANJI, JOB_READING, JOB_SEARCH, JOB_INDEX, JOBS } Job;
+typedef enum { JOB_DETAIL, JOB_KANJI, JOB_READING, JOB_HAND, JOB_SEARCH, JOB_INDEX, JOBS } Job;
 
 typedef struct {
     Job job;
@@ -22,6 +22,7 @@ typedef struct {
     KdAsk ask;
     int number;  // An entry, or a kanji.
     char text[KD_QUERY_MAX];
+    KdInk *ink;  // JOB_HAND: the request's own.
 } Request;
 
 struct KdWorker {
@@ -29,6 +30,7 @@ struct KdWorker {
     KdDb *dbs[KD_PACKAGES];
     KdSearch *search;
     KdHits hits;
+    KdHand *hand;  // Made when it's first needed.
     uint32_t running;  // The search under way.
     char paths[KD_PACKAGES][KD_PATH_MAX];
 
@@ -89,12 +91,18 @@ void kdKanjiFoundFree(KdKanjiFound *found)
     free(found);
 }
 
+void kdHandFoundFree(KdHandFound *found)
+{
+    free(found);
+}
+
 static void freeAnswer(Job job, void *answer)
 {
     switch (job) {
         case JOB_DETAIL: kdDetailFree(answer); break;
         case JOB_KANJI: kdKanjiPageFree(answer); break;
         case JOB_READING: kdKanjiFoundFree(answer); break;
+        case JOB_HAND: kdHandFoundFree(answer); break;
         case JOB_SEARCH: kdResultsFree(answer); break;
         case JOB_INDEX: kdKanjiIndexFree(answer); break;
         case JOBS: break;
@@ -290,12 +298,33 @@ static KdKanjiFound *doReading(KdWorker *w, const Request *q)
     return f;
 }
 
+static KdHandFound *doHand(KdWorker *w, const Request *q)
+{
+    KdDb *core = w->dbs[KD_PACKAGE_CORE];
+    KdHandFound *f = calloc(1, sizeof(*f));
+    if (!f)
+        return NULL;
+    f->ticket = q->ticket;
+    if (!w->hand && core) {
+        int count = 0;
+        KdKanjiInfo *infos = kdKanjiInfos(core, &count);
+        w->hand = kdHandNew(core, infos, count);
+        free(infos);
+    }
+    KdHandHit hits[KD_HAND_HITS];
+    f->count = w->hand && q->ink ? kdHandRecognize(w->hand, q->ink, hits) : 0;
+    for (int i = 0; i < f->count; i++)
+        f->found[i] = hits[i].cp;
+    return f;
+}
+
 static void *work(KdWorker *w, const Request *q)
 {
     switch (q->job) {
         case JOB_DETAIL: return doDetail(w, q);
         case JOB_KANJI: return doKanji(w, q);
         case JOB_READING: return doReading(w, q);
+        case JOB_HAND: return doHand(w, q);
         case JOB_SEARCH: return doSearch(w, q);
         case JOB_INDEX: return doIndex(w, q);
         case JOBS: break;
@@ -319,6 +348,7 @@ static bool takeRequest(KdWorker *w, Request *out)
     if (go) {
         w->waiting[job] = false;
         *out = w->requests[job];
+        w->requests[job].ink = NULL;  // It's out's now.
     }
     pthread_mutex_unlock(&w->lock);
     return go;
@@ -341,8 +371,11 @@ static void *workerMain(void *data)
     KdWorker *w = data;
     Request request;
     openAll(w);
-    while (takeRequest(w, &request))
+    while (takeRequest(w, &request)) {
         giveAnswer(w, &request, work(w, &request));
+        free(request.ink);
+    }
+    kdHandFree(w->hand);
     for (int i = 0; i < KD_PACKAGES; i++)
         kdDbClose(w->dbs[i]);
     return NULL;
@@ -393,8 +426,10 @@ void kdWorkerFree(KdWorker *worker)
     pthread_join(worker->thread, NULL);
     pthread_cond_destroy(&worker->wake);
     pthread_mutex_destroy(&worker->lock);
-    for (int job = 0; job < JOBS; job++)
+    for (int job = 0; job < JOBS; job++) {
         freeAnswer((Job)job, worker->answers[job]);
+        free(worker->requests[job].ink);
+    }
     kdSearchFree(worker->search);
     free(worker);
 }
@@ -416,10 +451,12 @@ const KdDb *kdWorkerDb(KdWorker *worker, KdPackage package)
     return db;
 }
 
-static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char *text)
+static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char *text, KdInk *ink)
 {
     pthread_mutex_lock(&w->lock);
     Request *q = &w->requests[job];
+    KdInk *old_ink = q->ink;
+    q->ink = ink;
     q->job = job;
     q->ticket = ++w->tickets;
     q->ask = ask;
@@ -434,32 +471,41 @@ static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char 
     pthread_cond_signal(&w->wake);
     pthread_mutex_unlock(&w->lock);
     freeAnswer(job, old);
+    free(old_ink);
     return ticket;
 }
 
 uint32_t kdWorkerSearch(KdWorker *worker, KdAsk ask, const char *text)
 {
-    return request(worker, JOB_SEARCH, ask, 0, text);
+    return request(worker, JOB_SEARCH, ask, 0, text, NULL);
 }
 
 uint32_t kdWorkerDetail(KdWorker *worker, int entry)
 {
-    return request(worker, JOB_DETAIL, KD_ASK_JAPANESE, entry, "");
+    return request(worker, JOB_DETAIL, KD_ASK_JAPANESE, entry, "", NULL);
 }
 
 uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp)
 {
-    return request(worker, JOB_KANJI, KD_ASK_JAPANESE, (int)cp, "");
+    return request(worker, JOB_KANJI, KD_ASK_JAPANESE, (int)cp, "", NULL);
 }
 
 uint32_t kdWorkerIndex(KdWorker *worker)
 {
-    return request(worker, JOB_INDEX, KD_ASK_JAPANESE, 0, "");
+    return request(worker, JOB_INDEX, KD_ASK_JAPANESE, 0, "", NULL);
 }
 
 uint32_t kdWorkerReading(KdWorker *worker, const char *text)
 {
-    return request(worker, JOB_READING, KD_ASK_JAPANESE, 0, text);
+    return request(worker, JOB_READING, KD_ASK_JAPANESE, 0, text, NULL);
+}
+
+uint32_t kdWorkerHand(KdWorker *worker, const KdInk *ink)
+{
+    KdInk *copy = malloc(sizeof(*copy));
+    if (copy)
+        *copy = *ink;
+    return request(worker, JOB_HAND, KD_ASK_JAPANESE, 0, "", copy);
 }
 
 static void *take(KdWorker *w, Job job)
@@ -494,4 +540,9 @@ KdKanjiIndex *kdWorkerTakeIndex(KdWorker *worker)
 KdKanjiFound *kdWorkerTakeReading(KdWorker *worker)
 {
     return take(worker, JOB_READING);
+}
+
+KdHandFound *kdWorkerTakeHand(KdWorker *worker)
+{
+    return take(worker, JOB_HAND);
 }

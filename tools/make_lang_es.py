@@ -12,6 +12,18 @@ sys.path.insert(0, str(ROOT / "tools"))
 import tag_texts  # noqa: E402
 
 PAIRS = {
+    "[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs":
+        "[A] Abrir  [X] Palabras con él  [L] Papel  [Y] Limpiar  [-] Componentes  [ZL][ZR] Pestañas",
+    "[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs":
+        "[A] Mantener para escribir  [X] Deshacer  [Y] Limpiar  [R] Encontrados  [-] Componentes  [ZL][ZR] Pestañas",
+    "Write a kanji or a kana": "Escribe un kanji o un kana",
+    "Write": "Escribir",
+    "Undo": "Deshacer",
+    "With a finger, or with the left stick while holding A": "Con el dedo, o con el stick izquierdo manteniendo A",
     "%d strokes": "%d trazos",
     "12-hour": "12 horas",
     "24-hour": "24 horas",
@@ -23,11 +35,7 @@ PAIRS = {
     "[A] Choose  [B] Back": "[A] Elegir  [B] Atrás",
     "[A] Choose  [B] Close": "[A] Elegir  [B] Cerrar",
     "[A] Choose  [B] Close  [+] Exit": "[A] Elegir  [B] Cerrar  [+] Salir",
-    "[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu":
-        "[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú",
     "[A] Open  [B] Close": "[A] Abrir  [B] Cerrar",
-    "[A] Open  [L] Components  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu":
-        "[A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú",
     "[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu":
         "[A] Abrir  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
     "[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu": "[A] Abrir  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",

@@ -28,20 +28,26 @@ language = Español (Latinoamérica)
 [A] Choose  [B] Close  [+] Exit
 [A] Elegir  [B] Cerrar  [+] Salir
 
-[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu
-[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú
+[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú
+
+[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
+[A] Mantener para escribir  [X] Deshacer  [Y] Limpiar  [R] Encontrados  [-] Componentes  [ZL][ZR] Pestañas
 
 [A] Open  [B] Close
 [A] Abrir  [B] Cerrar
 
-[A] Open  [L] Components  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu
-[A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú
+[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú
 
 [A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] Abrir  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
 
 [A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] Abrir  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] Abrir  [X] Palabras con él  [L] Papel  [Y] Limpiar  [-] Componentes  [ZL][ZR] Pestañas
 
 [A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
 [A] Abrir  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú
@@ -1153,6 +1159,9 @@ sin clasificar
 unclassified name
 nombre sin clasificar
 
+Undo
+Deshacer
+
 used in names
 se usa en nombres
 
@@ -1195,6 +1204,9 @@ De dónde viene el diccionario.
 Where the files are looked for.
 Dónde se buscan los archivos.
 
+With a finger, or with the left stick while holding A
+Con el dedo, o con el stick izquierdo manteniendo A
+
 With these components: %d
 Con estos componentes: %d
 
@@ -1203,6 +1215,12 @@ lenguaje femenino
 
 work
 obra
+
+Write
+Escribir
+
+Write a kanji or a kana
+Escribe un kanji o un kana
 
 Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.
 Escribe en japonés, en romaji (taberu, kōhī) o en inglés. También se encuentran las palabras conjugadas.
