@@ -64,6 +64,8 @@ void kdKanjiFree(KdKanji *kanji);
 bool kdKanjiLoadSpanish(KdDb *spanish, uint32_t cp, KdEntry *out);
 
 bool kdDrawingLoad(KdDb *core, uint32_t cp, KdDrawing *out);
+// The drawing in a column of a row.
+bool kdDrawingRead(KdDb *core, sqlite3_stmt *row, int column, KdDrawing *out);
 void kdDrawingFree(KdDrawing *drawing);
 
 // The kanji with a reading (a key, kdNormalize): how many of them in out.

@@ -107,23 +107,38 @@ static void readStroke(KdReader *r, KdStroke *stroke, int64_t at[2])
     stroke->curve_count = points ? curves : 0;
 }
 
+static bool readDrawing(KdReader *r, KdDrawing *out)
+{
+    int count = kdReadCount(r);
+    KdStroke *strokes = kdReadArray(r, count, sizeof(*strokes));
+    int64_t at[2] = {0, 0};
+    for (int i = 0; strokes && i < count && !r->bad; i++)
+        readStroke(r, &strokes[i], at);
+    out->strokes = strokes;
+    out->count = strokes ? count : 0;
+    if (kdReadFinished(r))
+        return true;
+    kdDrawingFree(out);
+    return false;
+}
+
 bool kdDrawingLoad(KdDb *core, uint32_t cp, KdDrawing *out)
 {
     memset(out, 0, sizeof(*out));
     KdReader r;
-    if (!openRecord(core, KD_SQL_STROKES, KD_RECORD_STROKES, cp, &out->arena, &r))
+    return openRecord(core, KD_SQL_STROKES, KD_RECORD_STROKES, cp, &out->arena, &r) && readDrawing(&r, out);
+}
+
+bool kdDrawingRead(KdDb *core, sqlite3_stmt *row, int column, KdDrawing *out)
+{
+    const uint8_t *bytes;
+    size_t size;
+    memset(out, 0, sizeof(*out));
+    if (!kdDbUnpack(core, KD_RECORD_STROKES, row, column, &bytes, &size))
         return false;
-    int count = kdReadCount(&r);
-    KdStroke *strokes = kdReadArray(&r, count, sizeof(*strokes));
-    int64_t at[2] = {0, 0};
-    for (int i = 0; strokes && i < count && !r.bad; i++)
-        readStroke(&r, &strokes[i], at);
-    out->strokes = strokes;
-    out->count = strokes ? count : 0;
-    if (kdReadFinished(&r))
-        return true;
-    kdDrawingFree(out);
-    return false;
+    out->arena = kdArenaNew();
+    KdReader r = {.at = bytes, .end = bytes + size, .arena = out->arena, .bad = !out->arena};
+    return readDrawing(&r, out);
 }
 
 void kdDrawingFree(KdDrawing *drawing)

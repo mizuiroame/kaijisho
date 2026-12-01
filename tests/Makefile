@@ -5,6 +5,7 @@
 #   real      against the real databases of ../data/out
 #   perf      times and reads of the real databases
 #   fuzz      damaged databases
+#   hand      how well writing is recognized (KIND=synthetic or tomoe)
 CC      ?= gcc
 SRC     := ../source
 TP      := ../third_party
@@ -18,7 +19,7 @@ WARN    := -std=gnu11 -Wall -Wextra -Wshadow -pthread -fwrapv
 CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -pthread -lm
 CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
-                               kd_search.c kd_gloss.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c)
+                               kd_search.c kd_gloss.c kd_hand.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c)
 TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c
 WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
@@ -26,7 +27,10 @@ NOASLR  := setarch $$(uname -m) -R
 DATE    ?= 20261201
 REAL    := ../data/out
 
-.PHONY: run tsan pytest real perf fuzz
+.PHONY: run tsan pytest real perf fuzz hand
+
+hand: $(OBJDIR)/hand_cli
+	python3 -I test_hand.py $(OBJDIR)/hand_cli $(REAL)/kd-core-$(DATE).db ../data/dl $(or $(KIND),synthetic) $(SEED)
 
 run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/kd-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./test_main
@@ -68,6 +72,9 @@ $(OBJDIR)/kd_cli: kd_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 
 $(OBJDIR)/perf: perf.c ../sdtest/source/bench.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 -I../sdtest/source perf.c ../sdtest/source/bench.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
+
+$(OBJDIR)/hand_cli: hand_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
+	$(CC) $(CFLAGS) -O2 hand_cli.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
 
 $(OBJDIR)/fuzz_db: fuzz_db.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_san.o
 	$(CC) $(CFLAGS) $(SAN) fuzz_db.c $(CORE) $(OBJDIR)/sqlite_san.o -o $@ $(LIBS)
