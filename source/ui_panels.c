@@ -108,6 +108,8 @@ static int drawSources(int x, int y, int w, bool draw)
           "Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html"),
         T("Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net"),
         T("Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org"),
+        T("JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. "
+          "Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT."),
         T("The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, "
           "(c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3)."),
         T("Every license: github.com/mizuiroame/kaijisho, docs/legal.md"),

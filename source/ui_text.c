@@ -126,6 +126,17 @@ void uiFlowLink(Flow *f, int px, const char *text, bool on, int link)
     f->x += w + GAP;
 }
 
+int uiDrawJlpt(int right, float cy, int level)
+{
+    if (level < 1 || level > 5)
+        return 0;
+    char text[4] = {'N', (char)('0' + level), 0};
+    int w = fontTextWidth(FONT_BOLD, 14, text) + 14;
+    gfxFillRoundRect(right - w, (int)cy - 11, w, 22, 7, COLOR_SURFACE_HI);
+    fontDrawMiddle(FONT_BOLD, 14, right - w + 7, cy, text, COLOR_COMMON);
+    return w;
+}
+
 static void starPoint(float cx, float cy, float radius, int i, float *x, float *y)
 {
     float r = i % 2 ? radius * 0.42f : radius;

@@ -156,6 +156,8 @@ static KdDbStatus check(KdDb *db)
         return KD_DB_NEWER;
     if (format < 1)
         return KD_DB_DAMAGED;
+    if (format < KD_FORMAT)
+        return KD_DB_OLDER;
     if (!withMeta(db, "package", usePackage, db->package))
         return KD_DB_OTHER;
     if (!withMeta(db, "jmdict_date", useDate, 0))

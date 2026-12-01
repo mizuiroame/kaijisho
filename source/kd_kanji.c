@@ -54,6 +54,8 @@ bool kdKanjiLoad(KdDb *core, uint32_t cp, KdKanji *out)
     out->names = readTexts(&r);
     out->meanings = readTexts(&r);
     out->parts = kdReadText(&r);
+    out->jlpt = (int)kdReadNumber(&r);
+    out->jlpt = out->jlpt > 5 ? 0 : out->jlpt;
     if (kdReadFinished(&r))
         return true;
     kdKanjiFree(out);

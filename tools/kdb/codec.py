@@ -68,7 +68,7 @@ def _pack_sense(p: Packer, sense: dict, tag_id: TagIds) -> None:
     pack_glosses(p, sense["gloss"])
 
 
-def pack_entry(entry: dict, tag_id: TagIds) -> bytes:
+def pack_entry(entry: dict, tag_id: TagIds, jlpt: int) -> bytes:
     p = Packer()
     p.num(len(entry["kanji"]))
     for k in entry["kanji"]:
@@ -84,6 +84,7 @@ def pack_entry(entry: dict, tag_id: TagIds) -> bytes:
     p.num(len(entry["senses"]))
     for sense in entry["senses"]:
         _pack_sense(p, sense, tag_id)
+    p.num(jlpt)
     return p.getvalue()
 
 

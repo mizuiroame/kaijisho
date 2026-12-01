@@ -51,6 +51,8 @@ void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favo
             uiHitAdd(end - STAR_W + 8, y, STAR_W, h, HIT_ROW_STAR, index);
         end -= STAR_W;
     }
+    int level = uiDrawJlpt(end, mid, word->jlpt);
+    end -= level ? level + 14 : 0;
     if (right && right[0]) {
         end -= fontTextWidth(FONT_REGULAR, 16, right);
         fontDrawMiddle(FONT_REGULAR, 16, end, (float)y + 22.0f, right, COLOR_FAINT);
@@ -82,6 +84,7 @@ static void drawRows(App *app, HomeTab tab)
         char when[32] = "";
         if (!appListWord(app, tab, i, &word))
             break;
+        word.jlpt = app->prefs.show_jlpt ? word.jlpt : 0;
         if (tab == TAB_HISTORY) {
             time_t at = (time_t)word.when;
             struct tm local;

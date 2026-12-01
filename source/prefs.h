@@ -13,6 +13,7 @@ typedef struct {
     bool start_english;      // A new search looks for meanings, not Japanese.
     bool keep_history;
     bool show_examples;
+    bool show_jlpt;
     bool show_spanish;       // With the Spanish package.
     bool favorites_by_reading;
 } Prefs;

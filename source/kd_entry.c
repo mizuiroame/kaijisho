@@ -8,6 +8,7 @@
 #include "kd_text.h"
 
 #define SUMMARY_SENSES 3
+#define KD_JLPT_MAX 5
 #define FORM_COMMON 1u
 #define FORM_NO_KANJI 2u
 #define LOAN_WASEI 1u
@@ -115,6 +116,14 @@ static void readSense(KdReader *r, const KdEntry *entry, KdSense *sense)
     readGlosses(r, sense);
 }
 
+static int readJlpt(KdReader *r)
+{
+    uint32_t level = kdReadNumber(r);
+    if (level > KD_JLPT_MAX)
+        r->bad = true;
+    return (int)level;
+}
+
 static void readEntry(KdReader *r, KdEntry *entry)
 {
     readKanjiForms(r, entry);
@@ -125,6 +134,7 @@ static void readEntry(KdReader *r, KdEntry *entry)
         readSense(r, entry, &senses[i]);
     entry->senses = senses;
     entry->sense_count = senses ? count : 0;
+    entry->jlpt = readJlpt(r);
     if (entry->kana_count == 0)
         r->bad = true;
 }

@@ -313,6 +313,9 @@ Inglés
 entomology
 entomología
 
+Estimates: there are no official lists. See About, Sources.
+Son estimados: no hay listas oficiales. Ver Acerca de, Fuentes.
+
 euphemism
 eufemismo
 
@@ -375,6 +378,9 @@ comida, cocina
 
 For a newer KaiJisho
 Para un KaiJisho más nuevo
+
+For an older KaiJisho
+Para un KaiJisho más viejo
 
 formal or literary
 formal o literario
@@ -519,6 +525,15 @@ mitología japonesa
 
 Japanese, romaji or a meaning
 Japonés, romaji o un significado
+
+JLPT levels
+Niveles JLPT
+
+JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.
+Los niveles JLPT son estimados (no hay listas oficiales): JLPT Resources de Jonathan Waller, CC BY: tanos.co.uk/jlpt. Palabras relacionadas por yomitan-jlpt-vocab (CC BY-SA 4.0); listas de kanji según las guarda OpenJLPT.
+
+JLPT N%d (estimate)
+JLPT N%d (estimado)
 
 JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
 JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
@@ -738,9 +753,6 @@ De la página de una palabra.
 
 Off
 No
-
-old JLPT level %d
-nivel %d del JLPT antiguo
 
 old kana
 kana antiguo

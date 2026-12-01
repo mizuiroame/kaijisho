@@ -100,7 +100,7 @@ static void drawLine(Flow *f, const char *label, const char *text, int px, Color
     uiFlowNewLine(f);
 }
 
-static void drawFacts(const KdKanji *k, Flow *f)
+static void drawFacts(const KdKanji *k, bool jlpt, Flow *f)
 {
     char text[64];
     snprintf(text, sizeof(text), T("%d strokes"), k->strokes);
@@ -119,9 +119,9 @@ static void drawFacts(const KdKanji *k, Flow *f)
         snprintf(text, sizeof(text), T("number %d in newspapers"), k->frequency);
         uiFlowTag(f, text, COLOR_SURFACE_HI, COLOR_TEXT);
     }
-    if (k->old_jlpt) {
-        snprintf(text, sizeof(text), T("old JLPT level %d"), k->old_jlpt);
-        uiFlowTag(f, text, COLOR_SURFACE_HI, COLOR_TEXT);
+    if (k->jlpt && jlpt) {
+        snprintf(text, sizeof(text), T("JLPT N%d (estimate)"), k->jlpt);
+        uiFlowTag(f, text, COLOR_SURFACE_HI, COLOR_COMMON);
     }
     uiFlowNewLine(f);
 }
@@ -140,7 +140,7 @@ static void drawAboutKanji(App *app)
         uiFlowText(&f, FONT_REGULAR, 20, text, COLOR_DIM);
         uiFlowNewLine(&f);
     }
-    drawFacts(&page->kanji, &f);
+    drawFacts(&page->kanji, app->prefs.show_jlpt, &f);
     joinTexts(&page->kanji.on, "\xE3\x80\x81", text, sizeof(text));
     drawLine(&f, T("On'yomi"), text, 22, COLOR_ACCENT);
     joinTexts(&page->kanji.kun, "\xE3\x80\x81", text, sizeof(text));
@@ -161,7 +161,8 @@ static void drawKanjiWords(App *app)
         if (y >= bottom)
             break;
         const KdRow *row = &app->kanji->words[i];
-        ListWord word = {.entry = row->hit.entry, .head = row->head, .reading = row->reading, .gloss = row->gloss};
+        ListWord word = {.entry = row->hit.entry, .head = row->head, .reading = row->reading, .gloss = row->gloss,
+                         .jlpt = app->prefs.show_jlpt ? row->jlpt : 0};
         uiDrawWordRow(x, y, w, &word, i == place->link && app->panel == PANEL_NONE, appIsFavorite(app, word.entry), ROW_PLAIN,
                       NULL, i);
     }

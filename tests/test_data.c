@@ -73,7 +73,9 @@ void testDb(void)
     CHECK(openStatus("no-such.db", KD_PACKAGE_CORE) == KD_DB_MISSING);
     CHECK(openStatus(CORE, KD_PACKAGE_EXAMPLES) == KD_DB_OTHER);
     CHECK(openStatus("../make_fixture.py", KD_PACKAGE_CORE) == KD_DB_DAMAGED);
-    changeFile(60, "\0\0\0\2", 4, -1);  // user_version 2.
+    changeFile(60, "\0\0\0\1", 4, -1);  // user_version 1.
+    CHECK(openStatus(TEMPORARY, KD_PACKAGE_CORE) == KD_DB_OLDER);
+    changeFile(60, "\0\0\0\3", 4, -1);
     CHECK(openStatus(TEMPORARY, KD_PACKAGE_CORE) == KD_DB_NEWER);
     changeFile(60, "\0\0\0\0", 4, -1);
     CHECK(openStatus(TEMPORARY, KD_PACKAGE_CORE) == KD_DB_DAMAGED);
@@ -121,6 +123,7 @@ void testEntry(void)
     KdEntry e;
     char summary[64];
     CHECK(kdEntryLoad(core, 1000, &e) && e.kanji_count == 2 && e.kana_count == 1 && e.sense_count == 2);
+    CHECK(e.jlpt == 5);  // Of N3 and N5, the easiest.
     CHECK(strcmp(e.kanji[0].text, "食べる") == 0 && e.kanji[0].common && !e.kanji[1].common);
     CHECK(strcmp(kdDbTag(core, e.kanji[1].info.items[0])->code, "sK") == 0);
     CHECK(e.senses[0].pos.count == 2 && e.senses[1].pos.count == 2);  // The second has the first's.
@@ -156,7 +159,7 @@ void testKanji(void)
     KdDb *core = openDb(CORE, KD_PACKAGE_CORE);
     KdKanji k;
     CHECK(kdKanjiLoad(core, 0x98DF, &k) && k.grade == 2 && k.strokes == 9 && k.frequency == 328 && k.old_jlpt == 4);
-    CHECK(k.radical == 184 && k.on.count == 1 && strcmp(k.kun.items[0], "た.べる") == 0);
+    CHECK(k.radical == 184 && k.jlpt == 4 && k.on.count == 1 && strcmp(k.kun.items[0], "た.べる") == 0);
     CHECK(strcmp(k.names.items[0], "ぐい") == 0 && k.meanings.count == 2 && strcmp(k.parts, "食夭") == 0);
     kdKanjiFree(&k);
     CHECK(kdKanjiLoad(core, 0x6A4B, &k) && k.on.count == 0 && k.strokes == 16 && strcmp(k.parts, "木夭") == 0);

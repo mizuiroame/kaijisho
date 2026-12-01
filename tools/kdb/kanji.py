@@ -66,13 +66,14 @@ def _character(element: ET.Element) -> dict:
     }
 
 
-def pack_kanji(kanji: dict, parts: str) -> bytes:
+def pack_kanji(kanji: dict, parts: str, jlpt: int) -> bytes:
     p = Packer()
     for name in ("grade", "strokes", "freq", "jlpt", "radical"):
         p.num(kanji[name])
     for values in (kanji["on"], kanji["kun"], kanji["names"], kanji["meanings"]["en"]):
         p.texts(values)
     p.text(parts)
+    p.num(jlpt)
     return p.getvalue()
 
 

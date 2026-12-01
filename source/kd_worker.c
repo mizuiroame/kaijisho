@@ -144,6 +144,7 @@ static void fillRow(KdWorker *w, KdAsk ask, const KdEntry *entry, KdRow *row)
 {
     const KdDb *core = w->dbs[KD_PACKAGE_CORE];
     const char *head = kdEntryHead(core, entry), *reading = kdEntryReading(core, entry);
+    row->jlpt = entry->jlpt;
     if (!head || kdEntryUsuallyKana(core, entry)) {
         const char *other = head ? head : "";
         kdCopy(row->head, sizeof(row->head), reading, strlen(reading));

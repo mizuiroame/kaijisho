@@ -39,6 +39,8 @@ void uiFlowTag(Flow *f, const char *text, Color back, Color front);
 // A link: drawn as a key to press, with its target. on: the chosen one.
 void uiFlowLink(Flow *f, int px, const char *text, bool on, int link);
 // A star, full or only its line.
+// "N5", small, with its right end at right: its width, 0 when there's no level.
+int uiDrawJlpt(int right, float cy, int level);
 void uiDrawStar(float cx, float cy, float radius, bool full, Color color);
 void uiDrawPill(int x, int y, int w, int h, const char *key, const char *label, bool on, HitKind kind, int arg);
 int uiPillWidth(const char *key, const char *label);

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import zstandard
 
-FORMAT = 1                       # The app refuses a greater one (KD_FORMAT in source/kd_db.h).
+FORMAT = 2                       # The app refuses a greater one (KD_FORMAT in source/kd_db.h).
 APPLICATION_ID = 0x4B444943      # "KDIC"
 PAGE_SIZE = 4096
 ZSTD_LEVEL = 19

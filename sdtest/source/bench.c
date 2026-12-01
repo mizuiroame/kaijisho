@@ -121,7 +121,7 @@ static void say(const Bench *b, const char *format, ...)
 
 static const char *statusName(KdDbStatus status)
 {
-    static const char *const NAMES[] = {"ok", "missing", "damaged", "newer", "another database"};
+    static const char *const NAMES[] = {"ok", "missing", "damaged", "newer", "older", "another database"};
     return NAMES[status];
 }
 

@@ -36,6 +36,11 @@ The databases are separate files, under **CC BY-SA 4.0**:
   https://www.edrdg.org/wiki/index.php/KANJIDIC_Project. The licence asks for a procedure to update the data regularly
   and for an acknowledgement on a screen of the app's menu.
 - **KanjiVG**: (c) Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net. Converted: only the curves of the strokes.
+- **JLPT levels**: estimates, since no list has been official from 2010 on. They are those of Jonathan Waller's JLPT Resources
+  (http://www.tanos.co.uk/jlpt/): "Everything on this site (that I'm not selling), is licenced under Creative Commons
+  'BY'" (http://www.tanos.co.uk/jlpt/sharing/, read in the Internet Archive). Words: matched with JMdict by
+  yomitan-jlpt-vocab, CC BY-SA 4.0, https://github.com/stephenmk/yomitan-jlpt-vocab. Kanji: Waller's lists as they're
+  kept, unchanged, by OpenJLPT, https://github.com/evanclan/OpenJLPT.
 - **Tatoeba**: example sentences, CC BY 2.0 FR, https://tatoeba.org, each with its author and number, which the app
   must show with it. Which word each belongs to comes from JMdict's example file.
 

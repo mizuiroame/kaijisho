@@ -115,6 +115,11 @@ static void drawLeft(Page *p)
     p->flow = uiFlow(x, PAGE_TOP + 166, w, 34, PAGE_TOP, appListBottom() - 8);
     if (isCommon(e))
         uiFlowTag(&p->flow, T("common"), COLOR_COMMON, COLOR_BG);
+    if (e->jlpt && p->app->prefs.show_jlpt) {
+        char level[64];
+        snprintf(level, sizeof(level), T("JLPT N%d (estimate)"), e->jlpt);
+        uiFlowTag(&p->flow, level, COLOR_SURFACE_HI, COLOR_COMMON);
+    }
     if (p->flow.x > p->flow.left)
         uiFlowNewLine(&p->flow);
     drawForms(p, e->kanji, e->kanji_count, head);

@@ -8,6 +8,7 @@ Core: every entry, form, gloss, kanji and stroke, and the English index for a sa
 Spanish: every gloss. Examples: every sentence, author and link."""
 import bz2
 import gzip
+import json
 import random
 import re
 import sqlite3
@@ -174,7 +175,17 @@ def entry_of_db(r: Reader, names: dict[int, str]) -> tuple:
     return kanji, kana, senses
 
 
+def jlpt_words(folder: Path) -> dict[int, int]:
+    found: dict[int, int] = {}
+    for level in (1, 2, 3, 4, 5):  # The easiest last: it stays.
+        for line in (folder / f"n{level}.csv").read_text(encoding="utf-8").splitlines()[1:]:
+            if re.match(r"\d+,", line):
+                found[int(line.split(",")[0])] = level
+    return found
+
+
 def check_words(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
+    levels = jlpt_words(path.parent.parent / "jlpt_words")
     bodies = Bodies(db, "entry")
     names = dict(db.execute("SELECT id, name FROM tag"))
     stored = dict(db.execute("SELECT id, body FROM entry"))
@@ -189,8 +200,9 @@ def check_words(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
         fails.check(blob is not None, "missing entry", number)
         if blob is not None:
             r = bodies.read(blob)
-            got = entry_of_db(r, names)
+            got, level = entry_of_db(r, names), r.num()
             fails.check(got == expected and r.at == len(r.raw), "entry", number, got, expected)
+            fails.check(level == levels.get(number, 0), "JLPT", number, level)
         for kind, texts in enumerate((expected[0], expected[1])):
             for form in texts:
                 forms[key(form[0])].add((number, kind))
@@ -230,6 +242,8 @@ def check_index(db: sqlite3.Connection, words: dict[str, set], fails: Failures) 
 
 
 def check_kanji(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
+    levels = {item["front"]: level for level in (1, 2, 3, 4, 5) for item in
+              json.loads((path.parent.parent / f"waller_kanji/kanji-eng-n{level}.json").read_text(encoding="utf-8"))}
     bodies = Bodies(db, "kanji")
     stored = dict(db.execute("SELECT cp, body FROM kanji"))
     total = len(stored)
@@ -249,6 +263,8 @@ def check_kanji(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
         r = bodies.read(stored.pop(ord(char)))
         got = ([r.num() for _ in range(5)], r.texts(), r.texts(), r.texts(), r.texts())
         fails.check(got == expected, "kanji", char, got, expected)
+        r.text()
+        fails.check(r.num() == levels.get(char, 0) and r.at == len(r.raw), "JLPT", char)
 
     walk(path, "character", visit)
     fails.check(not stored, "extra kanji")

@@ -19,11 +19,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script
 
 from kdb import packages  # noqa: E402
 
-CONVERTER_VERSION = 1
+CONVERTER_VERSION = 2
 LICENSE = ("CC BY-SA 4.0. Contains JMdict, KANJIDIC2 and RADKFILE/KRADFILE, property of the Electronic Dictionary "
            "Research and Development Group, used in conformance with the Group's licence "
            "(https://www.edrdg.org/edrdg/licence.html), and KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0 "
-           "(https://kanjivg.tagaini.net), converted by KaiJisho.")
+           "(https://kanjivg.tagaini.net), converted by KaiJisho. The JLPT levels are estimates, from Jonathan Waller's JLPT "
+           "Resources (http://www.tanos.co.uk/jlpt/, CC BY), with words as matched by yomitan-jlpt-vocab, CC BY-SA 4.0 "
+           "(https://github.com/stephenmk/yomitan-jlpt-vocab).")
 EXAMPLES_LICENSE = ("CC BY-SA 4.0. Which word each sentence belongs to comes from JMdict, property of the Electronic "
                     "Dictionary Research and Development Group (https://www.edrdg.org/edrdg/licence.html). The "
                     "sentences are Tatoeba's (https://tatoeba.org), CC BY 2.0 FR, by the author given with each one.")
@@ -44,7 +46,8 @@ def sha256(path: Path) -> str:
 
 def source_hashes(sources: Path) -> str:
     found = {f"{p.parent.name}/{p.name}": sha256(p) for p in sorted(sources.glob("*/*.gz"))
-             + sorted(sources.glob("*/*.zip")) + sorted(sources.glob("*/*.bz2"))}
+             + sorted(sources.glob("*/*.zip")) + sorted(sources.glob("*/*.bz2")) + sorted(sources.glob("jlpt_words/*"))
+             + sorted(sources.glob("waller_kanji/*"))}
     return json.dumps(found, sort_keys=True)
 
 

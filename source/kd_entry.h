@@ -56,6 +56,7 @@ typedef struct KdArena KdArena;
 typedef struct {
     KdArena *arena;
     int id, rank;
+    int jlpt;  // Estimated: 5 (N5, the easiest) to 1; 0: none.
     const KdWordForm *kanji, *kana;
     int kanji_count, kana_count;
     const KdSense *senses;

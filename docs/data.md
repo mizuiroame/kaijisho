@@ -13,6 +13,8 @@ official sources. Each download goes to a folder of its own, `data/dl/<folder>/`
 | `kanjivg` | `kanjivg.xml.gz` | a release of https://github.com/KanjiVG/kanjivg |
 | `tatoeba_jpn`, `tatoeba_eng`, `tatoeba_spa` | `*_sentences_detailed.tsv.bz2` | https://downloads.tatoeba.org/exports/per_language/ |
 | `tatoeba_jpn_eng`, `tatoeba_jpn_spa` | `jpn-*_links.tsv.bz2` | the same |
+| `jlpt_words` | `n1.csv` to `n5.csv` | `original_data/` of https://github.com/stephenmk/yomitan-jlpt-vocab (commit b062d4e) |
+| `waller_kanji` | `kanji-eng-n1.json` to `kanji-eng-n5.json` | `sources/waller/` of https://github.com/evanclan/OpenJLPT (commit 0d1d341) |
 | `licenses` | `CC-BY-SA-4.0.txt`, `CC-BY-SA-3.0.txt`, `CC-BY-2.0-FR.html` (only for a release) | https://creativecommons.org/licenses/ (`by-sa/4.0/legalcode.txt`, `by-sa/3.0/legalcode.txt`, `by/2.0/fr/legalcode.fr`) |
 | `edrdg_licence` | `licence.html` (only for a release) | https://www.edrdg.org/edrdg/licence.html |
 | `yomitan_rules`, `yomitan_tests` | `japanese-transforms.js`, `japanese-transforms.test.js` | https://github.com/yomidevs/yomitan |
@@ -53,5 +55,5 @@ dictionaries.
 ## What isn't used
 
 Of KANJIDIC2, the codes of third parties (SKIP, Four Corner, De Roo, Spahn and Hadamitzky), pinyin and Korean, and
-the numbers in other dictionaries. Pitch accents, names (JMnedict) and JLPT lists by others aren't included. JMdict
+the numbers in other dictionaries. Pitch accents, names (JMnedict) aren't included. JMdict
 NG, the new format, isn't read yet: the converter stops with a message.

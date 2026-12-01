@@ -8,7 +8,7 @@
 
 #include "sqlite3.h"
 
-#define KD_FORMAT 1                    // A greater one in the file is refused.
+#define KD_FORMAT 2                    // Another one in the file is refused.
 #define KD_APPLICATION_ID 0x4B444943   // "KDIC"
 #define KD_RECORD_MAX (1u << 20)       // Of an unpacked record.
 
@@ -30,6 +30,7 @@ typedef enum {
     KD_DB_MISSING,
     KD_DB_DAMAGED,  // Not a database, or one that isn't whole.
     KD_DB_NEWER,    // Made for a newer KaiJisho.
+    KD_DB_OLDER,    // Made for an older KaiJisho.
     KD_DB_OTHER,    // A database, but not this package.
 } KdDbStatus;
 

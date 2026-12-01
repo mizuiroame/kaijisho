@@ -18,7 +18,7 @@ void prefsDefaults(Prefs *p)
     snprintf(p->language, sizeof(p->language), "en");
     p->clock_24h = true;
     p->text_size = 1;
-    p->keep_history = p->show_examples = p->show_spanish = true;
+    p->keep_history = p->show_examples = p->show_jlpt = p->show_spanish = true;
 }
 
 static char *trim(char *s)
@@ -48,7 +48,8 @@ static void setValue(Prefs *p, const char *key, const char *value)
     } flags[] = {
         {"clock_24h", &p->clock_24h},         {"start_english", &p->start_english},
         {"keep_history", &p->keep_history},   {"show_examples", &p->show_examples},
-        {"show_spanish", &p->show_spanish},   {"favorites_by_reading", &p->favorites_by_reading},
+        {"show_spanish", &p->show_spanish},   {"show_jlpt", &p->show_jlpt},
+        {"favorites_by_reading", &p->favorites_by_reading},
     };
     int v;
     for (size_t i = 0; i < COUNT(flags); i++)
@@ -93,7 +94,7 @@ bool prefsSave(const Prefs *p, const char *file)
             p->text_size);
     fprintf(f, "start_english = %d\nkeep_history = %d\nshow_examples = %d\nshow_spanish = %d\n", p->start_english,
             p->keep_history, p->show_examples, p->show_spanish);
-    fprintf(f, "favorites_by_reading = %d\n", p->favorites_by_reading);
+    fprintf(f, "favorites_by_reading = %d\nshow_jlpt = %d\n", p->favorites_by_reading, p->show_jlpt);
     bool good = !ferror(f);
     good = fclose(f) == 0 && good;
     if (!good)

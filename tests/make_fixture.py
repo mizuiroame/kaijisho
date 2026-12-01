@@ -136,6 +136,14 @@ def write_sources(folder: Path) -> None:
         z.writestr("kradfile2", b"# x\n")
         z.writestr("radkfilex", "# x\n$ 木 4\n橋\n$ 化 2 js01\n$ 夭 4\n橋食\n$ 食 9\n食\n".encode("euc_jp"))
 
+    for level in range(1, 6):
+        words_of = {5: "1000,たべる,食べる,to eat\n", 3: "1000,たべる,食べる,to eat\n1010,たべもの,食べ物,food\n,,x,none\n"}.get(level, "")
+        for name, text in (("jlpt_words/n{}.csv", "jmdict_seq,kana,kanji,waller_definition\n" + words_of),
+                           ("waller_kanji/kanji-eng-n{}.json", '[{"front": "食", "back": "eat"}]' if level == 4 else "[]")):
+            path = folder / name.format(level)
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+
     put("tatoeba_jpn/jpn_sentences_detailed.tsv.bz2",
         "1\tjpn\tりんごを食べた。\tann\t\\N\t\\N\n2\tjpn\t魚を食べる。\t\\N\t\\N\t\\N\n", bz2.open)
     put("tatoeba_eng/eng_sentences_detailed.tsv.bz2",

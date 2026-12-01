@@ -21,6 +21,7 @@ typedef struct {
     char head[96];     // As it's written: kanji, or kana when there's none or it's usual.
     char reading[96];  // Empty when head is the reading.
     char gloss[240];
+    int jlpt;          // Estimated level, 0 for none.
 } KdRow;
 
 typedef struct {

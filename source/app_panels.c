@@ -17,6 +17,7 @@ enum {
     S_START,
     S_HISTORY,
     S_EXAMPLES,
+    S_JLPT,
     S_SPANISH,
     S_LANGUAGE,
     S_ACCENT,
@@ -116,7 +117,7 @@ const char *appSettingsTitle(const App *app)
 const char *appStatusText(const App *app, KdPackage package)
 {
     static const char *const TEXTS[] = {N_("Open"), N_("Not there"), N_("Damaged"), N_("For a newer KaiJisho"),
-                                        N_("Another file")};
+                                        N_("For an older KaiJisho"), N_("Another file")};
     if (!app->opened)
         return N_("Opening...");
     return TEXTS[app->status[package]];
@@ -163,6 +164,9 @@ static int searchRows(const App *app, PanelRow *rows)
             onOff(p->keep_history));
     setName(add(rows, &n, S_EXAMPLES, ROW_STEP, N_("Example sentences"), N_("On a word's page, with their authors.")),
             onOff(p->show_examples));
+    setName(add(rows, &n, S_JLPT, ROW_STEP, N_("JLPT levels"),
+                N_("Estimates: there are no official lists. See About, Sources.")),
+            onOff(p->show_jlpt));
     if (app->status[KD_PACKAGE_SPANISH] == KD_DB_OK && app->opened)
         setName(add(rows, &n, S_SPANISH, ROW_STEP, N_("Spanish meanings"), N_("Shown after the English ones.")),
                 onOff(p->show_spanish));
@@ -260,6 +264,7 @@ static void change(App *app, int id, int dir)
         case S_START: p->start_english = !p->start_english; break;
         case S_HISTORY: p->keep_history = !p->keep_history; break;
         case S_EXAMPLES: p->show_examples = !p->show_examples; break;
+        case S_JLPT: p->show_jlpt = !p->show_jlpt; break;
         case S_SPANISH:
             p->show_spanish = !p->show_spanish;
             if (!p->show_spanish && app->ask == KD_ASK_SPANISH)

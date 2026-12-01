@@ -77,6 +77,7 @@ PAIRS = {
     "Favorites": "Favoritos",
     "figuratively": "en sentido figurado",
     "Folder": "Carpeta",
+    "For an older KaiJisho": "Para un KaiJisho más viejo",
     "For a newer KaiJisho": "Para un KaiJisho más nuevo",
     "History": "Historial",
     "How words are looked for, and what a word's page shows.": "Cómo se buscan las palabras y qué muestra su página.",
@@ -89,6 +90,13 @@ PAIRS = {
         "conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html",
     "KaiJisho's own. Meanings are in English.": "El de KaiJisho. Los significados están en inglés.",
     "Kanji": "Kanji",
+    "JLPT levels": "Niveles JLPT",
+    "Estimates: there are no official lists. See About, Sources.": "Son estimados: no hay listas oficiales. Ver Acerca de, Fuentes.",
+    "JLPT N%d (estimate)": "JLPT N%d (estimado)",
+    "JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. "
+    "Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.":
+        "Los niveles JLPT son estimados (no hay listas oficiales): JLPT Resources de Jonathan Waller, CC BY: tanos.co.uk/jlpt. "
+        "Palabras relacionadas por yomitan-jlpt-vocab (CC BY-SA 4.0); listas de kanji según las guarda OpenJLPT.",
     "Keeps the words you open, on the SD card.": "Guarda en la tarjeta SD las palabras que abres.",
     "Kun'yomi": "Kun'yomi",
     "Language": "Idioma",
@@ -108,7 +116,6 @@ PAIRS = {
     "number %d in newspapers": "número %d en periódicos",
     "Of a word's page.": "De la página de una palabra.",
     "Off": "No",
-    "old JLPT level %d": "nivel %d del JLPT antiguo",
     "On": "Sí",
     "On a word's page, with their authors.": "En la página de una palabra, con sus autores.",
     "On'yomi": "On'yomi",

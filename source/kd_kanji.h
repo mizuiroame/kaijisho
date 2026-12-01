@@ -10,7 +10,8 @@
 typedef struct {
     KdArena *arena;
     uint32_t cp;
-    int grade, strokes, frequency, old_jlpt, radical;  // 0: none.
+    int grade, strokes, frequency, old_jlpt, radical;  // 0: none. old_jlpt: of the test before 2010.
+    int jlpt;  // Estimated: 5 (N5) to 1; 0: none.
     KdTexts on, kun, names, meanings;
     const char *parts;  // Its components, one after the other.
 } KdKanji;

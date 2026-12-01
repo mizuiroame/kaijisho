@@ -31,7 +31,7 @@ bool appListWord(const App *app, HomeTab tab, int index, ListWord *out)
     if (tab == TAB_SEARCH) {
         const KdRow *row = &app->results->rows[index];
         *out = (ListWord){.entry = row->hit.entry, .head = row->head, .reading = row->reading, .gloss = row->gloss,
-                          .hit = &row->hit};
+                          .hit = &row->hit, .jlpt = row->jlpt};
     } else {
         fromWord(tab == TAB_FAVORITES ? &app->favorites.items[app->order[index]] : &app->history.items[index], out);
     }

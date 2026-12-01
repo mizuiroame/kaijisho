@@ -5,7 +5,7 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
-from . import codec, examples, gloss, kanji, rank, strokes
+from . import codec, examples, gloss, jlpt, kanji, rank, strokes
 from .database import GLOSS_FTS, Compressor, Database
 from .jmdict import Jmdict
 from .norm import normalize
@@ -110,11 +110,12 @@ def _bodies(table: str, db: Database, records: list[tuple], meta: dict, name: st
     db.rows(table, [(*r[:-1], compressor.pack(r[-1])) for r in records])
 
 
-def _core_words(db: Database, words: Jmdict, entries: list[dict], meta: dict) -> None:
+def _core_words(db: Database, words: Jmdict, entries: list[dict], levels: dict[int, int], meta: dict) -> None:
     tags = sorted(set(words.tags))
     tag_id = {(kind, code): i for i, (kind, code, _) in enumerate(tags, 1)}
     db.rows("tag", [(i, *tag) for i, tag in enumerate(tags, 1)])
-    _bodies("entry", db, [(e["id"], rank.entry_rank(e), codec.pack_entry(e, tag_id)) for e in entries], meta, "entry")
+    _bodies("entry", db, [(e["id"], rank.entry_rank(e), codec.pack_entry(e, tag_id, levels.get(e["id"], 0)))
+                          for e in entries], meta, "entry")
     forms = sorted(row for e in entries for row in form_rows(e))
     db.rows("form", forms)
     db.rows("prefix_top", prefix_rows(forms))
@@ -127,8 +128,10 @@ def _core_kanji(db: Database, sources: Path, entries: list[dict], meta: dict, lo
     dic = kanji.Kanjidic(sources / "kanjidic2/kanjidic2.xml.gz")
     characters = sorted(dic.characters(), key=lambda k: k["char"])
     parts = kanji.read_parts(sources / "kradzip/kradzip.zip")
-    _bodies("kanji", db, [(ord(k["char"]), kanji.pack_kanji(k, parts.get(k["char"], ""))) for k in characters],
-            meta, "kanji")
+    levels = jlpt.read_kanji(sources / "waller_kanji")
+    _bodies("kanji", db, [(ord(k["char"]), kanji.pack_kanji(k, parts.get(k["char"], ""), levels.get(k["char"], 0)))
+                          for k in characters], meta, "kanji")
+    log("kanji with a JLPT level", sum(k["char"] in levels for k in characters))
     db.rows("kanji_reading", sorted((norm, ord(k["char"]), kind) for k in characters
                                     for norm, kind in kanji.reading_keys(k)))
     db.rows("kanji_word", kanji_word_rows(entries, {k["char"] for k in characters}))
@@ -151,8 +154,11 @@ def build_core(sources: Path, out: Path, meta: dict, log: Log) -> None:
     log("entries", len(entries))
     log("senses", sum(len(e["senses"]) for e in entries))
     log("glosses", sum(len(s["gloss"]) for e in entries for s in e["senses"]))
+    levels = jlpt.read_words(sources / "jlpt_words")
+    log("words with a JLPT level", sum(e["id"] in levels for e in entries))
+    log("JLPT words not in JMdict now", len(levels.keys() - {e["id"] for e in entries}))
     db = Database(out, CORE_SCHEMA)
-    _core_words(db, words, entries, meta)
+    _core_words(db, words, entries, levels, meta)
     _core_kanji(db, sources, entries, meta, log)
     db.finish(meta)
 

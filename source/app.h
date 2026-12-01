@@ -163,6 +163,7 @@ typedef struct {
     const char *head, *reading, *gloss;
     const KdHit *hit;  // Of a search.
     int64_t when;      // Of the history.
+    int jlpt;          // Of a search: the estimated level, 0 for none.
 } ListWord;
 
 int appListCount(const App *app, HomeTab tab);
