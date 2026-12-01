@@ -118,11 +118,24 @@ static void scrollBy(App *app, int by, const HitRegion *from)
         appListScroll(app, app->tab, by);
 }
 
+// The other packages are optional: one of another version is only told.
+static void tellOtherVersions(App *app)
+{
+    static const char *const TEXTS[KD_PACKAGES] = {
+        NULL, N_("The example sentences' file is from another version of KaiJisho: they won't be shown."),
+        N_("The Spanish file is from another version of KaiJisho: it won't be used.")};
+    for (int i = 1; i < KD_PACKAGES; i++)
+        if (app->status[i] == KD_DB_OLDER || app->status[i] == KD_DB_NEWER)
+            appNotice(app, NOTICE_ERROR, T(TEXTS[i]));
+}
+
 void appUpdate(App *app, uint64_t now_ns)
 {
     app->now_ns = now_ns;
-    if (app->worker && !app->opened && kdWorkerStatus(app->worker, app->status))
+    if (app->worker && !app->opened && kdWorkerStatus(app->worker, app->status)) {
         app->opened = true;
+        tellOtherVersions(app);
+    }
     if (app->opened && app->tab == TAB_KANJI)
         appKanjiEnter(app);
     appTakeResults(app);

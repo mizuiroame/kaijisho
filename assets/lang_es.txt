@@ -4,6 +4,12 @@ language = Español (Latinoamérica)
 %d strokes
 %d trazos
 
+%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s
+%s es para un KaiJisho más nuevo. Actualiza la app o descarga el zip de datos de KaiJisho %s, en %s. Los archivos van en %s
+
+%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s
+%s es para un KaiJisho más viejo. Descarga el zip de datos de KaiJisho %s de %s y copia sus archivos a %s
+
 12-hour
 12 horas
 
@@ -1102,6 +1108,9 @@ Los archivos del diccionario se hacen con estas fuentes. No son parte de la app.
 The dictionary's files on the SD card.
 Los archivos del diccionario en la tarjeta SD.
 
+The example sentences' file is from another version of KaiJisho: they won't be shown.
+El archivo de oraciones de ejemplo es de otra versión de KaiJisho: no se mostrarán.
+
 The favorites are full.
 Los favoritos están llenos.
 
@@ -1117,6 +1126,9 @@ No se pudo guardar la lista en la tarjeta SD.
 The settings couldn't be saved on the SD card.
 No se pudo guardar la configuración en la tarjeta SD.
 
+The Spanish file is from another version of KaiJisho: it won't be used.
+El archivo de español es de otra versión de KaiJisho: no se usará.
+
 The time at the top right.
 La hora de arriba a la derecha.
 
@@ -1125,6 +1137,9 @@ La versión, de dónde viene el diccionario y las licencias.
 
 The words you open are kept here.
 Aquí se guardan las palabras que abres.
+
+This dictionary is from another version.
+Este diccionario es de otra versión.
 
 This kanji isn't in the dictionary.
 Este kanji no está en el diccionario.

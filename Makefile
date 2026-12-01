@@ -45,7 +45,7 @@ DATA		:=	assets
 INCLUDES	:=	include third_party third_party/sqlite
 APP_TITLE	?=	KaiJisho
 APP_AUTHOR	:=	Mizuiro
-APP_VERSION	:=	0.1.0
+APP_VERSION	:=	0.2.0
 #ROMFS	:=	romfs
 
 #---------------------------------------------------------------------------------

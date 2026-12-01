@@ -646,6 +646,72 @@ static void withoutData(void)
     appFree(&app);
 }
 
+#define FORMAT_AT 63  // The last byte of user_version, in the header.
+
+static bool copyWithFormat(const char *from, const char *to, int format)
+{
+    static char buffer[1 << 16];
+    FILE *in = fopen(from, "rb"), *out = fopen(to, "wb");
+    size_t n, at = 0;
+    while (in && out && (n = fread(buffer, 1, sizeof(buffer), in)) > 0) {
+        if (at == 0)
+            buffer[FORMAT_AT] = (char)format;
+        fwrite(buffer, 1, n, out);
+        at += n;
+    }
+    if (in)
+        fclose(in);
+    return out && fclose(out) == 0 && at > FORMAT_AT;
+}
+
+// Data of another version: it says so everywhere, and where to get the right one; nothing breaks.
+static void otherVersion(const char *data, int format, const char *name)
+{
+    static App app;
+    char from[512], path[128];
+    mkdir("home/other", 0777);
+    mkdir("home/other/config", 0777);
+    mkdir("home/other/data", 0777);
+    static const char *const FILES[] = {"kd-core-20261201.db", "kd-examples-20261201.db"};
+    for (size_t i = 0; i < 2; i++) {
+        snprintf(from, sizeof(from), "%s/%s", data, FILES[i]);
+        snprintf(path, sizeof(path), "home/other/data/%s", FILES[i]);
+        if (!copyWithFormat(from, path, format))
+            problem("could not be copied", FILES[i]);
+    }
+    FILE *f = fopen("home/other/config/favorites.txt", "w");  // Kept from the version before.
+    if (f) {
+        fputs("1358280\t1\t食べる\tたべる\tto eat\n", f);
+        fclose(f);
+    }
+    appInit(&app, "home/other/config");
+    app.sys = (SysInfo){true, 21, 47, true, 80, false};
+    settle(&app);
+    KdDbStatus wanted = format < KD_FORMAT ? KD_DB_OLDER : KD_DB_NEWER;
+    expect(app.status[0] == wanted && app.status[1] == wanted, "the other version is noticed");
+    expect(app.notices.count == 1, "and the example sentences' is told");
+    snprintf(path, sizeof(path), "63-%s", name);
+    shot(&app, path);
+    tap(&app, HIT_RETRY, -2);
+    type(&app, "taberu");
+    expect(app.results && app.results->count == 0, "a search finds nothing");
+    press(&app, HidNpadButton_ZR);
+    tap(&app, HIT_RETRY, -2);
+    press(&app, HidNpadButton_Minus);
+    finger(&app, 100, 350, 460, 345);
+    for (int i = 0; i < 300 && app.hand_waiting; i++)
+        turn(&app);
+    expect(app.found_count == 0, "nor does writing");
+    tap(&app, HIT_TAB, TAB_FAVORITES);
+    press(&app, HidNpadButton_A);
+    expect(app.view == VIEW_WORD, "a favorite opens its page");
+    snprintf(path, sizeof(path), "64-%s-favorite", name);
+    shot(&app, path);
+    press(&app, HidNpadButton_B);
+    monkey(&app, 300);
+    appFree(&app);
+}
+
 // The README's pictures, with the data that's published: without the Spanish.
 static void readmePictures(const char *data)
 {
@@ -712,6 +778,10 @@ int main(int argc, char **argv)
     monkey(&app, 4000);
     appFree(&app);
     withoutData();
+    expect(languageUse("en"), "English");
+    g_prefix = "";
+    otherVersion(argv[2], KD_FORMAT - 1, "older-data");
+    otherVersion(argv[2], KD_FORMAT + 1, "newer-data");
     readmePictures(argv[2]);
     fontExit();
     printf("%d checks, %d targets, %d problems\n", g_checks, g_targets, g_problems);

@@ -12,6 +12,15 @@ sys.path.insert(0, str(ROOT / "tools"))
 import tag_texts  # noqa: E402
 
 PAIRS = {
+    "%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s":
+        "%s es para un KaiJisho más viejo. Descarga el zip de datos de KaiJisho %s de %s y copia sus archivos a %s",
+    "%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s":
+        "%s es para un KaiJisho más nuevo. Actualiza la app o descarga el zip de datos de KaiJisho %s, en %s. Los archivos van en %s",
+    "This dictionary is from another version.": "Este diccionario es de otra versión.",
+    "The example sentences' file is from another version of KaiJisho: they won't be shown.":
+        "El archivo de oraciones de ejemplo es de otra versión de KaiJisho: no se mostrarán.",
+    "The Spanish file is from another version of KaiJisho: it won't be used.":
+        "El archivo de español es de otra versión de KaiJisho: no se usará.",
     "[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":
         "[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú",
     "[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":

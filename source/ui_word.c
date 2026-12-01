@@ -307,7 +307,9 @@ static void drawBarEnds(App *app)
 void uiDrawWordPage(App *app, uint64_t now_ns)
 {
     const KdDb *core = app->worker ? kdWorkerDb(app->worker, KD_PACKAGE_CORE) : NULL;
-    if (app->detail && app->detail->found && core) {
+    if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
+        uiDrawNoData(app, false);
+    } else if (app->detail && app->detail->found && core) {
         Page p = {.app = app, .core = core, .entry = &app->detail->entry, .px = bodyPx(app),
                   .chosen = app->nav[app->nav_count - 1].link};
         for (p.link = 0; p.link < app->link_count && app->links[p.link].kind == LINK_KANJI;)

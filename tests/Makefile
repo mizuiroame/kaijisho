@@ -27,7 +27,12 @@ NOASLR  := setarch $$(uname -m) -R
 DATE    ?= 20261201
 REAL    := ../data/out
 
-.PHONY: run tsan pytest real perf fuzz hand
+.PHONY: run tsan pytest real perf fuzz hand copycheck
+
+# COPY: the folder with what goes in sdmc:/switch; NRO: the .nro's path in it.
+copycheck: copycheck.c $(OBJDIR)/sqlite_fast.o
+	$(CC) $(CFLAGS) copycheck.c $(SRC)/approot.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $(OBJDIR)/copycheck $(LIBS)
+	$(OBJDIR)/copycheck $(COPY) $(NRO)
 
 hand: $(OBJDIR)/hand_cli
 	python3 -I test_hand.py $(OBJDIR)/hand_cli $(REAL)/kd-core-$(DATE).db ../data/dl $(or $(KIND),synthetic) $(SEED)

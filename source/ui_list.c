@@ -18,6 +18,7 @@
 #define BOX_Y 76
 #define BOX_H 52
 #define STAR_W 40
+#define RELEASES "github.com/mizuiroame/kaijisho/releases"
 
 // "past ← negative": the conjugations, from the word's form to the one typed.
 static void chainText(const KdHit *hit, char *out, size_t size)
@@ -120,19 +121,38 @@ static void paragraph(int y, const char *text)
         centered((float)(y + i * 30), 20, FONT_REGULAR, lines[i], COLOR_DIM);
 }
 
-static void drawNoData(App *app)
+// Why the dictionary isn't open, for uiDrawNoData: its title, and what to do in text.
+static const char *noDataText(const App *app, char *text, size_t size)
 {
-    char text[APP_FOLDER_MAX + 200];
-    KdDbStatus status = app->status[KD_PACKAGE_CORE];
-    centered(270.0f, 28, FONT_BOLD, status == KD_DB_MISSING ? T("The dictionary isn't on the SD card yet.")
-                                                             : T("The dictionary can't be opened."), COLOR_TEXT);
-    if (status == KD_DB_MISSING)
-        snprintf(text, sizeof(text), T("Copy kd-core-DATE.db to this folder: %s"), app->data_folder);
-    else
-        snprintf(text, sizeof(text), "%s: %s", app->files[KD_PACKAGE_CORE], T(appStatusText(app, KD_PACKAGE_CORE)));
-    paragraph(320, text);
+    const char *file = app->files[KD_PACKAGE_CORE];
+    switch (app->status[KD_PACKAGE_CORE]) {
+        case KD_DB_MISSING:
+            snprintf(text, size, T("Copy kd-core-DATE.db to this folder: %s"), app->data_folder);
+            return T("The dictionary isn't on the SD card yet.");
+        case KD_DB_OLDER:
+            snprintf(text, size, T("%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s"), file,
+                     KAIJISHO_VERSION, RELEASES, app->data_folder);
+            return T("This dictionary is from another version.");
+        case KD_DB_NEWER:
+            snprintf(text, size,
+                     T("%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s"), file,
+                     KAIJISHO_VERSION, RELEASES, app->data_folder);
+            return T("This dictionary is from another version.");
+        default:
+            snprintf(text, size, "%s: %s", file, T(appStatusText(app, KD_PACKAGE_CORE)));
+            return T("The dictionary can't be opened.");
+    }
+}
+
+void uiDrawNoData(App *app, bool button)
+{
+    char text[APP_FOLDER_MAX + 400];
+    centered(250.0f, 28, FONT_BOLD, noDataText(app, text, sizeof(text)), COLOR_TEXT);
+    paragraph(300, text);
+    if (!button)
+        return;
     int w = uiPillWidth(NULL, T("Look again"));
-    uiDrawPill((gfxLayoutWidth() - w) / 2, 400, w, 46, NULL, T("Look again"), true, HIT_RETRY, 0);
+    uiDrawPill((gfxLayoutWidth() - w) / 2, 460, w, 46, NULL, T("Look again"), true, HIT_RETRY, 0);
 }
 
 static int drawAsk(App *app, int right)
@@ -176,7 +196,7 @@ void uiDrawSearch(App *app, uint64_t now_ns)
 {
     const char *help = T("[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
-        drawNoData(app);
+        uiDrawNoData(app, true);
         uiDrawFooter(T("[ZL][ZR] Tabs  [+] Menu"));
         return;
     }

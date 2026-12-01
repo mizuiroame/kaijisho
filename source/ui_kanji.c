@@ -173,7 +173,9 @@ static void drawKanjiWords(App *app)
 
 void uiDrawKanjiPage(App *app, uint64_t now_ns)
 {
-    if (app->kanji && app->kanji->found) {
+    if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
+        uiDrawNoData(app, false);
+    } else if (app->kanji && app->kanji->found) {
         drawKanjiWords(app);
         gfxFillRect(0, 0, gfxLayoutWidth(), KANJI_WORDS_TOP, COLOR_BG);
         gfxFillRect(0, appListBottom(), gfxLayoutWidth(), FOOTER_H, COLOR_BG);
@@ -328,7 +330,9 @@ void uiDrawKanjiTab(App *app, uint64_t now_ns)
         gfxFillRect(0, HEADER_H, gfxLayoutWidth(), GRID_TOP - HEADER_H, COLOR_BG);
         gfxFillRect(0, appListBottom(), gfxLayoutWidth(), FOOTER_H, COLOR_BG);
         drawKanjiBar(app);
-    } else if (app->opened && (app->status[KD_PACKAGE_CORE] != KD_DB_OK || app->index)) {
+    } else if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
+        uiDrawNoData(app, true);
+    } else if (app->index) {
         fontDrawCentered(FONT_BOLD, 26, (float)gfxLayoutWidth() / 2.0f, 320.0f, T("The dictionary can't be opened."), COLOR_TEXT);
     } else {
         uiDrawSpinner((float)gfxLayoutWidth() / 2.0f, 340.0f, 22.0f, now_ns, COLOR_ACCENT);
