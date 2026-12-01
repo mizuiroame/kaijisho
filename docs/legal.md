@@ -1,0 +1,41 @@
+# Legal
+
+KaiDictionary is free software: you can redistribute it and/or modify it under the terms of the **GNU Affero General
+Public License** as published by the Free Software Foundation, version 3 or (at your option) any later version. See
+`LICENSE`. Copyright (c) 2026 Mizuiro.
+
+## Not affiliated
+
+KaiDictionary is not made by, endorsed by, or affiliated with the Electronic Dictionary Research and Development Group,
+Tatoeba, KanjiVG, Yomitan, or Nintendo. "Nintendo Switch" is Nintendo's trademark.
+
+## The code
+
+| Component | Use | License |
+|---|---|---|
+| Yomitan 26.11.25.0 | `source/kd_rules_table.h` is its deinflection rules converted, and `source/kd_deinflect.c` follows its engine; `tests/yomitan_cases.tsv` is its tests | GPL-3.0-or-later (`third_party/Yomitan-GPL-3.0.txt`) |
+| KaiCards | `source/kd_vfs.c`, `source/applog.c` | AGPL-3.0-or-later |
+| SQLite 3.54.1 | The databases | Public domain (`SQLite-public-domain.txt`) |
+| Zstandard | The records | BSD (`zstd-BSD.txt`) |
+| Unicode 14 data | `source/kd_nfkc_table.h` is made from it | Unicode License (text to be added before a release) |
+
+## The data
+
+The databases are separate files, under **CC BY-SA 4.0**:
+
+- **JMdict, KANJIDIC2, RADKFILE/KRADFILE**: property of the Electronic Dictionary Research and
+  Development Group, used in conformance with the Group's licence, CC BY-SA 4.0:
+  https://www.edrdg.org/edrdg/licence.html, https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
+  https://www.edrdg.org/wiki/index.php/KANJIDIC_Project. The licence asks for a procedure to update the data regularly
+  and for an acknowledgement on a screen of the app's menu.
+- **KanjiVG**: (c) Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net. Converted: only the curves of the strokes.
+- **Tatoeba**: example sentences, CC BY 2.0 FR, https://tatoeba.org, each with its author and number, which the app
+  must show with it. Which word each belongs to comes from JMdict's example file.
+
+Each database says this in its `meta` table (`license`).
+
+## Spanish
+
+JMdict's Spanish glosses come from other compilers (EDRDG: "covered by separate copyright held by the compilers"). No
+permission for an app is written anywhere we know, so they are in a package of their own that is **not published**
+until it is clear. The same goes for KANJIDIC2's Spanish meanings. The Spanish sentences of the examples are Tatoeba's.

@@ -132,9 +132,9 @@ def write_sources(folder: Path) -> None:
     put("kanjivg/kanjivg.xml.gz", KANJIVG)
     (folder / "kradzip").mkdir(exist_ok=True)
     with zipfile.ZipFile(folder / "kradzip/kradzip.zip", "w") as z:
-        z.writestr("kradfile", "# x\n食 : 食\n橋 : 木 夭\n".encode("euc_jp"))
+        z.writestr("kradfile", "# x\n食 : 食 夭\n橋 : 木 夭\n".encode("euc_jp"))
         z.writestr("kradfile2", b"# x\n")
-        z.writestr("radkfilex", "# x\n$ 木 4\n橋\n$ 化 2 js01\n$ 夭 4\n橋食\n".encode("euc_jp"))
+        z.writestr("radkfilex", "# x\n$ 木 4\n橋\n$ 化 2 js01\n$ 夭 4\n橋食\n$ 食 9\n食\n".encode("euc_jp"))
 
     put("tatoeba_jpn/jpn_sentences_detailed.tsv.bz2",
         "1\tjpn\tりんごを食べた。\tann\t\\N\t\\N\n2\tjpn\t魚を食べる。\t\\N\t\\N\t\\N\n", bz2.open)

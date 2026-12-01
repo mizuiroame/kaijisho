@@ -157,7 +157,7 @@ void testKanji(void)
     KdKanji k;
     CHECK(kdKanjiLoad(core, 0x98DF, &k) && k.grade == 2 && k.strokes == 9 && k.frequency == 328 && k.old_jlpt == 4);
     CHECK(k.radical == 184 && k.on.count == 1 && strcmp(k.kun.items[0], "た.べる") == 0);
-    CHECK(strcmp(k.names.items[0], "ぐい") == 0 && k.meanings.count == 2 && strcmp(k.parts, "食") == 0);
+    CHECK(strcmp(k.names.items[0], "ぐい") == 0 && k.meanings.count == 2 && strcmp(k.parts, "食夭") == 0);
     kdKanjiFree(&k);
     CHECK(kdKanjiLoad(core, 0x6A4B, &k) && k.on.count == 0 && k.strokes == 16 && strcmp(k.parts, "木夭") == 0);
     kdKanjiFree(&k);
@@ -178,7 +178,7 @@ void testKanji(void)
     CHECK(kdKanjiWords(core, 0x98DF, words, 4) == 2 && kdKanjiWords(core, 0x98DF, words, 1) == 1);
     KdComponents c;
     bool chosen[KD_COMPONENTS_MAX] = {false}, possible[KD_COMPONENTS_MAX];
-    CHECK(kdComponentsLoad(core, &c) && c.count == 3 && strcmp(c.items[1].shape, "⺅") == 0);
+    CHECK(kdComponentsLoad(core, &c) && c.count == 4 && strcmp(c.items[1].shape, "⺅") == 0);
     CHECK(kdKanjiByComponents(&c, chosen, found, possible) == 0 && possible[0] && possible[1] && possible[2]);
     chosen[2] = true;
     CHECK(kdKanjiByComponents(&c, chosen, found, possible) == 2 && possible[0] && !possible[1] && possible[2]);
@@ -270,6 +270,8 @@ void testSearch(void)
     CHECK(h.count >= 1 && h.items[0].entry == 1010 && h.items[0].matched == 9 && h.items[1].entry == 1000);
     kdLookupAt(s, core, "走っているよ", &h);
     CHECK(isList(&h, "1100") && h.items[0].matched == 15);
+    kdLookupAt(s, core, "ばすとコーヒー", &h);  // The katakana after it doesn't count.
+    CHECK(isList(&h, "1090 1110") && h.items[0].rank == 60);
     kdLookupAt(s, core, "。", &h);
     CHECK(isList(&h, ""));
     testGloss(core);

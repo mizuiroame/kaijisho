@@ -1,0 +1,55 @@
+# The data
+
+KaiDictionary's `.nro` has no dictionary: the databases are separate files, made by `tools/build_db.py` from the
+official sources. Each download goes to a folder of its own, `data/dl/<folder>/` (out of git):
+
+| Folder | File | From |
+|---|---|---|
+| `JMdict_e` | `JMdict_e.gz` | https://www.edrdg.org/pub/Nihongo/ |
+| `JMdict_e_examp` | `JMdict_e_examp.gz` | the same |
+| `JMdict` | `JMdict.gz` (only for the Spanish package) | the same |
+| `kanjidic2` | `kanjidic2.xml.gz` | the same |
+| `kradzip` | `kradzip.zip` | the same |
+| `kanjivg` | `kanjivg.xml.gz` | a release of https://github.com/KanjiVG/kanjivg |
+| `tatoeba_jpn`, `tatoeba_eng`, `tatoeba_spa` | `*_sentences_detailed.tsv.bz2` | https://downloads.tatoeba.org/exports/per_language/ |
+| `tatoeba_jpn_eng`, `tatoeba_jpn_spa` | `jpn-*_links.tsv.bz2` | the same |
+| `yomitan_rules`, `yomitan_tests` | `japanese-transforms.js`, `japanese-transforms.test.js` | https://github.com/yomidevs/yomitan |
+
+`ftp.edrdg.org` has a certificate for another name; `www.edrdg.org/pub/Nihongo/` has the same files with a good one.
+The sources are read as data: the XML's DOCTYPE is never given to a parser by the converter, and Yomitan's JavaScript is
+never run.
+
+    docker build -t kaidictionary-host -f tests/Dockerfile.host .
+    sh tools/run.sh python3 -I tools/build_db.py data/dl data/out
+    sh tools/run.sh python3 -I tools/check_db.py data/dl data/out/kd-core-DATE.db
+    sh tools/run.sh python3 -I tools/make_manifest.py data/out DATE data/release
+
+The same sources give the same files. A mark, entity or element the converter doesn't know stops it. `check_db.py`
+shares no code with the converter: it reads the XML again and compares every entry, form, gloss, kanji and stroke.
+
+## The files
+
+SQLite, 4 KB pages, `application_id` "KDIC", `user_version` the format (the app refuses a greater one). Opened only to
+read, as immutable. `meta` has the package, the JMdict's date, the license, the SHA-256 of the sources and zstd's
+dictionaries.
+
+`kd-core-DATE.db`
+- `tag(id, kind, code, name)`: JMdict's entities.
+- `entry(id, rank, body)`: a word; body is a packed record (`tools/kdb/codec.py`) in zstd with a shared dictionary.
+- `form(norm, entry, kind, flags, rank)`: each way of writing it, by its key (`tools/kdb/norm.py`: NFKC, hiragana, the
+  long mark as its vowel). Flags: common, search only, irregular, katakana, conjugation classes.
+- `prefix_top`: the first 100 words of the short prefixes with more than 400.
+- `gloss_en`: FTS5 without contents; one row for each gloss. The row number is cost, entry and gloss, so the matches
+  come from the best to the worst and reading nothing else.
+- `kanji`, `kanji_reading`, `kanji_word`, `component`, `strokes` (KanjiVG's curves, in hundredths of its unit).
+
+`kd-examples-DATE.db`: `example` (Japanese, English and Spanish, each with its Tatoeba number and author) and
+`example_entry` (which word and sense). A sentence without a known author is left out.
+
+`kd-spanish-DATE.db`: Spanish glosses of JMdict and meanings of KANJIDIC2. **Not for distribution** (docs/legal.md).
+
+## What isn't used
+
+Of KANJIDIC2, the codes of third parties (SKIP, Four Corner, De Roo, Spahn and Hadamitzky), pinyin and Korean, and
+the numbers in other dictionaries. Pitch accents, names (JMnedict) and JLPT lists by others aren't included. JMdict
+NG, the new format, isn't read yet: the converter stops with a message.

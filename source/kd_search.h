@@ -43,3 +43,9 @@ void kdSearchRomaji(KdSearch *search, KdDb *core, const char *text, KdHits *out)
 void kdSearchGloss(KdDb *db, const char *text, KdHits *out);
 // The words that start the text, the longest first, as when a word is touched in a book.
 void kdLookupAt(KdSearch *search, KdDb *core, const char *text, KdHits *out);
+
+// For the files of the searches: the hit of a word, NULL if it isn't there; adding one, NULL when it's already
+// there or there's no room; and the next row, false at the end or when it fails (the hits aren't complete then).
+KdHit *kdFindHit(KdHits *hits, int entry);
+KdHit *kdAddHit(KdHits *hits, int entry, KdMatch match, int rank);
+bool kdNextRow(sqlite3_stmt *stmt, KdHits *hits);

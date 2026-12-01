@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Compares a built core database with the XML it came from, sharing no code with the converter:
+"""Compares a built database with the XML it came from, sharing no code with the converter:
 
-    python3 -I tools/check_db.py data/dl data/out/kd-core-DATE.db
+    python3 -I tools/check_db.py data/dl data/out/kd-PACKAGE-DATE.db
 
-Every entry, form, gloss, kanji and stroke; and the English index for a sample of words."""
+Core: every entry, form, gloss, kanji and stroke, and the English index for a sample of words.
+Spanish: every gloss. Examples: every sentence, author and link."""
+import bz2
 import gzip
 import random
 import re
@@ -222,8 +224,8 @@ def check_index(db: sqlite3.Connection, words: dict[str, set], fails: Failures) 
     ascii_words = sorted(w for w in words if w.isascii())
     sample = random.Random(1).sample(ascii_words, SAMPLE_WORDS - 4) + ["to", "eat", "water", "the"]
     for word in sample:
-        found = {row[0] for row in db.execute("SELECT r.entry FROM gloss_en f JOIN gloss_en_ref r ON r.id = f.rowid "
-                                              "WHERE gloss_en MATCH ?", (f'"{word}"',))}
+        rows = db.execute("SELECT rowid FROM gloss_en WHERE gloss_en MATCH ?", (f'"{word}"',))
+        found = {row[0] >> 7 & 0xFFFFFF for row in rows}
         fails.check(found == words[word], "index", word, len(found), len(words[word]))
 
 
@@ -322,14 +324,80 @@ def check_strokes(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
     print(f"stroke drawings {total}, biggest difference {worst:.5f} of 109")
 
 
-def main() -> int:
-    sources, path = Path(sys.argv[1]), Path(sys.argv[2])
-    db = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
-    fails = Failures()
+def check_spanish(db: sqlite3.Connection, path: Path, fails: Failures) -> None:
+    bodies = Bodies(db, "entry")
+    stored = dict(db.execute("SELECT id, body FROM entry"))
+    total = len(stored)
+
+    def visit(node: Node) -> None:
+        senses = [[g.text for g in s.all("gloss") if g.attrs.get("xml:lang") == "spa" and g.text.strip()] for s in node.all("sense")]
+        expected = [s for s in senses if s]
+        blob = stored.pop(int(node.texts("ent_seq")[0]), None)
+        got = []
+        if blob is not None:
+            r = bodies.read(blob)
+            for _ in range(r.num()):
+                glosses = []
+                for _ in range(r.num()):
+                    r.num()
+                    glosses.append(r.text())
+                got.append(glosses)
+        fails.check(got == expected, "Spanish", node.texts("ent_seq"), got, expected)
+
+    walk(path, "entry", visit)
+    fails.check(not stored, "extra Spanish entries")
+    print(f"Spanish entries {total}")
+
+
+def check_examples(db: sqlite3.Connection, sources: Path, fails: Failures) -> None:
+    """Every sentence is Tatoeba's own, with its author; every link is JMdict's."""
+    bodies = Bodies(db, "example")
+    stored: dict[str, dict[int, tuple[str, str]]] = {"jpn": {}, "eng": {}, "spa": {}}
+    texts: dict[int, str] = {}
+    for number, blob in db.execute("SELECT id, body FROM example"):
+        r = bodies.read(blob)
+        for lang in stored:
+            sentence = (r.num(), r.text(), r.text())
+            if sentence[0]:
+                stored[lang][sentence[0]] = sentence[1:]
+        texts[number] = stored["jpn"][number][0]
+    for lang, wanted in stored.items():
+        with bz2.open(sources / f"tatoeba_{lang}/{lang}_sentences_detailed.tsv.bz2", "rt", encoding="utf-8") as f:
+            found = {int(x[0]): (x[2], x[3]) for x in (line.rstrip("\n").split("\t") for line in f)
+                     if int(x[0]) in wanted}
+        fails.check(found == wanted and "\\N" not in {a for _, a in wanted.values()}, "sentences", lang)
+    links: dict[tuple[int, int, int], str] = {}
+
+    def visit(node: Node) -> None:
+        for s, sense in enumerate(node.all("sense")):
+            for x in sense.all("example"):
+                links[int(node.texts("ent_seq")[0]), s, int(x.texts("ex_srce")[0])] = x.texts("ex_text")[0]
+
+    walk(sources / "JMdict_e_examp/JMdict_e_examp.gz", "entry", visit)
+    rows = db.execute("SELECT entry, sense, example, word FROM example_entry").fetchall()
+    for entry, sense, example, word in rows:
+        fails.check(links.get((entry, sense, example)) == word and word in texts[example], "link", entry, example)
+    print(f"example links {len(rows)}, sentences {[len(v) for v in stored.values()]}")
+
+
+def check_core(db: sqlite3.Connection, sources: Path, fails: Failures) -> None:
     check_words(db, sources / "JMdict_e/JMdict_e.gz", fails)
     check_kanji(db, sources / "kanjidic2/kanjidic2.xml.gz", fails)
     check_components(db, fails)
     check_strokes(db, sources / "kanjivg/kanjivg.xml.gz", fails)
+
+
+def main() -> int:
+    sources, path = Path(sys.argv[1]), Path(sys.argv[2])
+    db = sqlite3.connect(f"file:{path}?mode=ro&immutable=1", uri=True)
+    fails = Failures()
+    package = db.execute("SELECT value FROM meta WHERE key='package'").fetchone()[0]
+    if package == "core":
+        check_core(db, sources, fails)
+    elif package == "spanish":
+        check_spanish(db, sources / "JMdict/JMdict.gz", fails)
+    else:
+        check_examples(db, sources, fails)
     print(f"{fails.checks} checks, {fails.count} differences")
     return 1 if fails.count else 0
 

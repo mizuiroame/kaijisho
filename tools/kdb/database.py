@@ -16,8 +16,7 @@ MIN_SAMPLES = 500
 
 META = "CREATE TABLE meta(key TEXT PRIMARY KEY, value) WITHOUT ROWID"
 GLOSS_FTS = ("CREATE VIRTUAL TABLE {0} USING fts5(text, content='', columnsize=0, detail=none, "
-             "tokenize='unicode61 remove_diacritics 2', prefix='2 3')")
-GLOSS_REF = "CREATE TABLE {0}_ref(id INTEGER PRIMARY KEY, entry INTEGER NOT NULL)"
+             "tokenize='unicode61 remove_diacritics 2')")
 
 
 class Compressor:
@@ -57,10 +56,8 @@ class Database:
         return len(rows)
 
     def glosses(self, table: str, glosses: list) -> None:
-        """glosses: gloss.Gloss, sorted from the best to the worst."""
-        numbered = list(enumerate(glosses, 1))
-        self.db.executemany(f"INSERT INTO {table}(rowid, text) VALUES(?,?)", ((i, g.text) for i, g in numbered))
-        self.db.executemany(f"INSERT INTO {table}_ref VALUES(?,?)", ((i, g.entry) for i, g in numbered))
+        """glosses: gloss.Gloss, sorted from the best to the worst: the row numbers keep that order."""
+        self.db.executemany(f"INSERT INTO {table}(rowid, text) VALUES(?,?)", ((g.row, g.text) for g in glosses))
         self.db.execute(f"INSERT INTO {table}({table}) VALUES('optimize')")
 
     def finish(self, meta: dict[str, str | int | bytes]) -> None:

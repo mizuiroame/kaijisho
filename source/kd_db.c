@@ -55,10 +55,8 @@ static const char *const SQL[KD_SQLS] = {
 static const char *glossSql(KdPackage package)
 {
     return package == KD_PACKAGE_SPANISH
-               ? "SELECT r.entry FROM gloss_es f JOIN gloss_es_ref r ON r.id=f.rowid "
-                 "WHERE f.gloss_es MATCH ?1 ORDER BY f.rowid LIMIT ?2"
-               : "SELECT r.entry FROM gloss_en f JOIN gloss_en_ref r ON r.id=f.rowid "
-                 "WHERE f.gloss_en MATCH ?1 ORDER BY f.rowid LIMIT ?2";
+               ? "SELECT rowid FROM gloss_es WHERE gloss_es MATCH ?1 ORDER BY rowid LIMIT ?2"
+               : "SELECT rowid FROM gloss_en WHERE gloss_en MATCH ?1 ORDER BY rowid LIMIT ?2";
 }
 
 static int onProgress(void *data)

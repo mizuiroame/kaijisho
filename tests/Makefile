@@ -18,7 +18,7 @@ WARN    := -std=gnu11 -Wall -Wextra -Wshadow -pthread -fwrapv
 CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -pthread -lm
 CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
-                               kd_search.c kd_worker.c applog.c)
+                               kd_search.c kd_gloss.c kd_worker.c applog.c)
 TESTS   := test_main.c test_words.c test_data.c
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R

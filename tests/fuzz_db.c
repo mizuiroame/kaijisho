@@ -1,0 +1,152 @@
+// Damaged databases: bytes changed in copies of the fixtures, and random records; nothing may crash, hang
+// or read out of its memory. fuzz_db SECONDS [SEED]
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
+#include "check.h"
+#include "kd_kana.h"
+#include "kd_kanji.h"
+#include "kd_search.h"
+
+#define COPY "fixtures/fuzzed.db"
+#define FILE_MAX (4 << 20)
+
+static const char *const FILES[KD_PACKAGES] = {FIXTURES "/kd-core-20261201.db", FIXTURES "/kd-examples-20261201.db",
+                                               FIXTURES "/kd-spanish-20261201.db"};
+static uint8_t g_bytes[FILE_MAX], g_changed[FILE_MAX];
+static uint64_t g_random;
+static int g_opened, g_rounds;
+
+static uint32_t rnd(uint32_t limit)
+{
+    g_random = g_random * 6364136223846793005u + 1442695040888963407u;
+    return (uint32_t)(g_random >> 33) % limit;
+}
+
+static bool stopLate(void *data)
+{
+    return --*(int *)data < 0;
+}
+
+static void useCore(KdDb *db, KdSearch *s)
+{
+    static KdHits hits;
+    static const char *const TEXTS[] = {"食べさせられた", "はし", "は", "勉強した", "コーヒー", "バス"};
+    for (size_t i = 0; i < sizeof(TEXTS) / sizeof(TEXTS[0]); i++) {
+        kdSearchJapanese(s, db, TEXTS[i], &hits);
+        kdLookupAt(s, db, TEXTS[i], &hits);
+    }
+    kdSearchRomaji(s, db, "tabemono", &hits);
+    KdEntry e;
+    for (int id = 1000; id <= 1120; id += 10)
+        if (kdEntryLoad(db, id, &e)) {
+            char summary[40];
+            kdEntrySummary(&e, summary, sizeof(summary));
+            kdEntryHead(db, &e);
+            kdEntryReading(db, &e);
+            kdEntryFree(&e);
+        }
+    KdKanji k;
+    if (kdKanjiLoad(db, 0x98DF, &k))
+        kdKanjiFree(&k);
+    KdDrawing d;
+    if (kdDrawingLoad(db, 0x98DF, &d))
+        kdDrawingFree(&d);
+    static KdComponents c;
+    static uint32_t found[KD_KANJI_HITS_MAX];
+    bool chosen[KD_COMPONENTS_MAX] = {true, false, true}, possible[KD_COMPONENTS_MAX];
+    if (kdComponentsLoad(db, &c)) {
+        kdKanjiByComponents(&c, chosen, found, possible);
+        kdComponentsFree(&c);
+    }
+    kdKanjiByReading(db, "しょく", found);
+}
+
+static void use(KdDb *db, KdPackage package, KdSearch *s)
+{
+    static KdHits hits;
+    int steps = 200;  // A damaged tree can go round: the progress handler stops it.
+    kdDbSetStop(db, stopLate, &steps);
+    if (package == KD_PACKAGE_CORE)
+        useCore(db, s);
+    KdExamples x;
+    if (package == KD_PACKAGE_EXAMPLES && kdExamplesLoad(db, 1000, &x))
+        kdExamplesFree(&x);
+    KdEntry e;
+    if (package == KD_PACKAGE_SPANISH && kdEntryLoadSpanish(db, 1000, &e))
+        kdEntryFree(&e);
+    if (package == KD_PACKAGE_SPANISH && kdKanjiLoadSpanish(db, 0x98DF, &e))
+        kdEntryFree(&e);
+    if (package != KD_PACKAGE_EXAMPLES) {
+        kdSearchGloss(db, "eat food", &hits);
+        kdSearchGloss(db, "comer", &hits);
+        kdSearchGloss(db, "e", &hits);
+    }
+}
+
+static size_t readFile(const char *path)
+{
+    FILE *f = fopen(path, "rb");
+    size_t size = f ? fread(g_bytes, 1, FILE_MAX, f) : 0;
+    if (f)
+        fclose(f);
+    return size;
+}
+
+static void fuzzFile(KdPackage package, KdSearch *s)
+{
+    size_t size = readFile(FILES[package]);
+    if (size == 0)
+        exit(2);
+    memcpy(g_changed, g_bytes, size);
+    int changes = 1 + (int)rnd(rnd(4) ? 8 : 400);
+    for (int i = 0; i < changes; i++)  // The first page is the one every open needs: changed less.
+        g_changed[rnd(8) ? 100 + rnd((uint32_t)size - 100) : rnd((uint32_t)size)] = (uint8_t)rnd(256);
+    if (rnd(10) == 0)
+        size = rnd((uint32_t)size);
+    FILE *f = fopen(COPY, "wb");
+    if (!f || fwrite(g_changed, 1, size, f) != size)
+        exit(2);
+    fclose(f);
+    KdDbStatus status;
+    KdDb *db = kdDbOpen(COPY, package, &status);
+    g_opened += db != NULL;
+    if (db)
+        use(db, package, s);
+    kdDbClose(db);
+}
+
+static void fuzzText(void)
+{
+    static KdForms forms;
+    static char kana[KD_ROMAJI_MAX][KD_WORD_MAX];
+    char text[300], key[KD_WORD_MAX];
+    size_t size = rnd(sizeof(text) - 1);
+    bool japanese = rnd(2);
+    for (size_t i = 0; i < size; i++)
+        text[i] = japanese ? (char)("\xE3\x81\x82\xE3\x82\x8B"[i % 6] ^ (rnd(9) ? 0 : (char)rnd(64)))
+                           : (char)(rnd(5) ? "naiueokst"[rnd(9)] : (char)rnd(256));
+    text[size] = 0;
+    kdRomajiToKana(text, kana);
+    if (kdNormalize(text, strlen(text), key) > 0)
+        kdDeinflect(key, &forms);
+}
+
+int main(int argc, char **argv)
+{
+    int seconds = argc > 1 ? atoi(argv[1]) : 60;
+    g_random = argc > 2 ? strtoull(argv[2], NULL, 10) : (uint64_t)time(NULL);
+    printf("seed %llu\n", (unsigned long long)g_random);
+    KdSearch *s = kdSearchNew();
+    for (time_t end = time(NULL) + seconds; time(NULL) < end; g_rounds++) {
+        fuzzFile((KdPackage)(rnd(4) ? KD_PACKAGE_CORE : rnd(KD_PACKAGES)), s);
+        for (int i = 0; i < 20; i++)
+            fuzzText();
+    }
+    kdSearchFree(s);
+    remove(COPY);
+    printf("%d damaged databases, %d opened, %d texts\n", g_rounds, g_opened, g_rounds * 20);
+    return 0;
+}

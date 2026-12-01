@@ -6,7 +6,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from . import codec, examples, gloss, kanji, rank, strokes
-from .database import GLOSS_FTS, GLOSS_REF, Compressor, Database
+from .database import GLOSS_FTS, Compressor, Database
 from .jmdict import Jmdict
 from .norm import normalize
 
@@ -30,7 +30,7 @@ CORE_SCHEMA = (
     "PRIMARY KEY(norm, entry, kind)) WITHOUT ROWID",
     "CREATE TABLE prefix_top(norm TEXT, place INTEGER, entry INTEGER, flags INTEGER, rank INTEGER, "
     "PRIMARY KEY(norm, place)) WITHOUT ROWID",
-    GLOSS_FTS.format("gloss_en"), GLOSS_REF.format("gloss_en"),
+    GLOSS_FTS.format("gloss_en"),
     "CREATE TABLE kanji(cp INTEGER PRIMARY KEY, body BLOB)",
     "CREATE TABLE kanji_reading(norm TEXT, cp INTEGER, kind INTEGER, PRIMARY KEY(norm, cp, kind)) WITHOUT ROWID",
     "CREATE TABLE kanji_word(cp INTEGER, rank INTEGER, entry INTEGER, PRIMARY KEY(cp, rank, entry)) WITHOUT ROWID",
@@ -44,7 +44,7 @@ EXAMPLES_SCHEMA = (
 )
 SPANISH_SCHEMA = (
     "CREATE TABLE entry(id INTEGER PRIMARY KEY, rank INTEGER, body BLOB)",
-    GLOSS_FTS.format("gloss_es"), GLOSS_REF.format("gloss_es"),
+    GLOSS_FTS.format("gloss_es"),
     "CREATE TABLE kanji_es(cp INTEGER PRIMARY KEY, body BLOB)",
 )
 Log = Callable[[str, object], None]
