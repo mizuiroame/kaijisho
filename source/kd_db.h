@@ -29,7 +29,7 @@ typedef enum {
     KD_DB_OK,
     KD_DB_MISSING,
     KD_DB_DAMAGED,  // Not a database, or one that isn't whole.
-    KD_DB_NEWER,    // Made for a newer KaiDictionary.
+    KD_DB_NEWER,    // Made for a newer KaiJisho.
     KD_DB_OTHER,    // A database, but not this package.
 } KdDbStatus;
 

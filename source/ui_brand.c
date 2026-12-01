@@ -18,7 +18,7 @@ typedef struct {
     bool tried;
 } BrandImage;
 
-// Decoded once; kept for as long as KaiDictionary runs (a few hundred KB).
+// Decoded once; kept for as long as KaiJisho runs (a few hundred KB).
 static const BrandImage *decoded(BrandImage *img, const unsigned char *png, size_t size)
 {
     if (!img->tried) {

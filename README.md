@@ -1,35 +1,89 @@
-# KaiDictionary
+# KaiJisho
 
-An offline Japanese dictionary for Nintendo Switch 2 homebrew. **In development, never released**: it runs on the PC's
-preview and builds for the console; the data has to be copied by hand.
+An offline Japanese dictionary for Switch 2 homebrew under [kaiHEN](https://github.com/ouncebrew/kaihen), a sibling of
+KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japanese for dictionary.
 
-- **Search** in Japanese, romaji, English (and Spanish with its own data), also conjugated words: 食べさせられた finds 食べる.
-- **Words** with their meanings, forms, references and example sentences, each with its author.
-- **Kanji** by components or by reading, with their strokes drawn one by one and the words written with them.
-- **Favorites** and **History**. In English and Spanish, by buttons and by touch.
+![A word's page: how it's written, its kanji, its meanings and an example with its author](docs/screenshots/word.png)
 
-It's an app of its own: it doesn't open other apps nor is opened by them. The dictionary isn't in the `.nro`: the
-databases ([docs/data.md](docs/data.md)) go to `data` in the app's folder, as `sdmc:/switch/kaidictionary/data/`.
+| Search | Kanji |
+|---|---|
+| ![A conjugated word and the dictionary form it comes from](docs/screenshots/search.png) | ![A kanji drawn stroke by stroke on manuscript paper, with its readings and words](docs/screenshots/kanji.png) |
+
+## What it does
+
+- **Search** more than 219,000 entries in Japanese (kanji or kana), in romaji (`taberu`, `kōhī`, `koohii`) or by their
+  English meaning, the likeliest words first.
+- **Conjugated words** lead to their dictionary form, with the steps between: 食べさせられた is 食べる, causative, passive, past.
+- **Words**: every form and reading with its marks, the meanings with their parts of speech, fields and notes, references
+  to other words, and example sentences, each with its author.
+- **Kanji** by their components or by a reading, with meanings, readings, school grade and frequency, their strokes drawn
+  one by one, and the words written with them.
+- **Favorites and history**, kept on the SD card.
+- English and Spanish (the app; meanings are in English), by buttons and by touch, 1080p and sharper on a 4K TV.
+
+It's an app of its own, without network: nothing you look up leaves the console.
+
+## What it doesn't do (yet)
+
+- Download or update its data by itself: the files are copied by hand.
+- Find a kanji by drawing it, show JLPT levels, names of people and places, or pitch accents.
+- Make flashcards.
+- Meanings in other languages than English: the Spanish ones of JMdict have their own owners, and it isn't clear they can be
+  used here.
+
+## Install
+
+From the [latest release](https://github.com/mizuiroame/kaijisho/releases/latest):
+
+1. Copy `KaiJisho.nro` to `sdmc:/switch/kaijisho/`.
+2. Unzip `kaijisho-data-DATE.zip` into `sdmc:/switch/`, so that the files are in `sdmc:/switch/kaijisho/data/`:
+   `kd-core-DATE.db` (the dictionary) and `kd-examples-DATE.db` (the example sentences; it works without it).
+3. Open KaiJisho from hbmenu. Y opens the keyboard.
+
+The `data` folder is always next to `config`, in the app's own folder: with the `.nro` in `sdmc:/brewstore/apps/kaijisho/`
+it's `sdmc:/brewstore/apps/kaijisho/data/`. Settings > Data says which one, and what's in it. Don't take the microSD card
+out while kaiHEN is running.
+
+## The data, and keeping it up to date
+
+The dictionary isn't part of the `.nro`. The databases are made from JMdict, KANJIDIC2, RADKFILE/KRADFILE, KanjiVG and
+Tatoeba ([docs/data.md](docs/data.md)) and are under CC BY-SA 4.0; Settings > About > Sources credits them, and the zip
+has their license texts.
+
+JMdict changes every day, and its licence asks for a way to update it. The files carry the date of the JMdict they were
+made from. New ones come as a new data zip in this repository's releases: with each version of KaiJisho, and in between
+when there's been time to make one; there is no automatic service. Replace the old files with the new ones and choose
+Settings > Data > Look again (the newest date is used). Anyone can also make them from the day's sources with
+`tools/build_db.py`.
+
+## Building
+
+With [ounce-devkit](https://github.com/ouncebrew/ounce-devkit)'s Docker image (`ounce-devkit`):
+
+    docker run --rm -v "$PWD:/src" -w /src ounce-devkit make        # KaiJisho.nro
+
+Tests, in the image of `tests/Dockerfile.host`:
+
+    docker build -t kaijisho-host -f tests/Dockerfile.host .
+    sh tools/run.sh make -C tests pytest                  # the converter
+    MEM=3g sh tools/run.sh make -C tests run              # unit tests, ASan and UBSan
+    MEM=3g sh tools/run.sh make -C tests tsan             # the same, ThreadSanitizer
+    MEM=3g sh tools/run.sh make -C tests fuzz             # damaged databases
+    python3 tools/lang_check.py assets/lang_es.txt
+
+With the sources downloaded (docs/data.md): `make -C tests real` and `perf`, and `sh tools/preview.sh`, which draws every
+screen and tries every control.
 
 | Files | What they do |
 |---|---|
 | `tools/` | the converter that makes the databases, and what writes the generated files |
 | `source/kd_*` | the core, without a screen: text, romaji, conjugations, databases, searches, kanji, the thread |
-| `source/app*` | what the buttons and touches do |
-| `source/ui*` | the screens |
-| the rest of `source/` | shared by the Kai apps, from KaiCards |
-| `sdtest/` | the test of the console's SD |
+| `source/app*`, `source/ui*` | what the buttons and touches do, and the screens |
+| the rest of `source/` | shared by the Kai apps |
+| `sdtest/` | a test of how fast the console's SD is for this |
 
-Build: `sh tools/build_nro.sh` (an image `kaidictionary-devkit`, the devkitPro one with libzstd and Mesa).
-Tests, in `kaidictionary-host` (`docker build -t kaidictionary-host -f tests/Dockerfile.host .`):
+## License
 
-    MEM=3g sh tools/run.sh make -C tests run      # unit tests, ASan and UBSan
-    MEM=3g sh tools/run.sh make -C tests tsan     # the same, ThreadSanitizer
-    MEM=3g sh tools/run.sh make -C tests pytest   # the converter
-    MEM=3g sh tools/run.sh make -C tests real     # with the real databases
-    MEM=3g sh tools/run.sh make -C tests perf     # times and reads
-    MEM=3g sh tools/run.sh make -C tests fuzz     # damaged databases
-    sh tools/preview.sh                           # every screen and control, with the real databases
-    python -I tools/lang_check.py assets/lang_es.txt
-
-AGPL-3.0-or-later; see [docs/legal.md](docs/legal.md) for the data and the rest.
+KaiJisho is free software under the **GNU Affero General Public License 3.0 or later** (`LICENSE`). Copyright (c) 2026
+Mizuiro. See [docs/legal.md](docs/legal.md) for the data, every component and their licenses. Not affiliated with any of
+their makers, nor with Nintendo.

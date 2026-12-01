@@ -1,4 +1,4 @@
-# Host builds of the tests, in the kaidictionary-host image (sh tools/run.sh make -C tests run).
+# Host builds of the tests, in the kaijisho-host image (sh tools/run.sh make -C tests run).
 #   run       unit tests with the fixture databases (ASan and UBSan)
 #   tsan      the same under ThreadSanitizer
 #   pytest    the converter's
@@ -10,7 +10,7 @@ SRC     := ../source
 TP      := ../third_party
 OBJDIR  := build
 SAN     := -fsanitize=address,undefined -fno-sanitize-recover=undefined -fno-omit-frame-pointer
-# SQLite as on the console: KaiDictionary's own VFS (kd_vfs.c), no threads, temporary tables in memory.
+# SQLite as on the console: KaiJisho's own VFS (kd_vfs.c), no threads, temporary tables in memory.
 SQLITE_FLAGS := -DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_TEMP_STORE=3 -DSQLITE_OMIT_LOAD_EXTENSION \
                 -DSQLITE_OMIT_WAL -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_ENABLE_FTS5
 INC     := -I$(SRC) -I$(TP) -I$(TP)/sqlite

@@ -7,7 +7,7 @@
 
 #include <stdint.h>
 
-#define KD_VFS_NAME "kaidictionary"
+#define KD_VFS_NAME "kaijisho"
 
 // Registers the VFS as SQLite's default (sqlite3_os_init calls it).
 int kdVfsRegister(void);

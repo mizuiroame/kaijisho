@@ -1,4 +1,4 @@
-// Renders KaiDictionary's screens with the real databases, driven by the same button and touch code as on the
+// Renders KaiJisho's screens with the real databases, driven by the same button and touch code as on the
 // console, in English and Spanish, and checks that every touch target answers. Problems make it fail.
 //   preview SHOTS DATA        from tests/preview/build
 #include <stdio.h>
@@ -16,7 +16,7 @@
 #include "ui.h"
 #include "ui_hit.h"
 
-#define HOME_FOLDER "home/kaidictionary"
+#define HOME_FOLDER "home/kaijisho"
 #define CONFIG HOME_FOLDER "/config"
 #define WAIT_TURNS 4000
 
@@ -573,6 +573,44 @@ static void withoutData(void)
     appFree(&app);
 }
 
+// The README's pictures, with the data that's published: without the Spanish.
+static void readmePictures(const char *data)
+{
+    static App app;
+    char from[512];
+    mkdir("home/readme", 0777);
+    mkdir("home/readme/config", 0777);
+    mkdir("home/readme/data", 0777);
+    static const char *const FILES[] = {"kd-core-20261201.db", "kd-examples-20261201.db"};
+    for (size_t i = 0; i < 2; i++) {
+        char to[128];
+        snprintf(from, sizeof(from), "%s/%s", data, FILES[i]);
+        snprintf(to, sizeof(to), "home/readme/data/%s", FILES[i]);
+        unlink(to);
+        if (symlink(from, to) != 0)
+            problem("could not be linked", FILES[i]);
+    }
+    expect(languageUse("en"), "English");
+    appInit(&app, "home/readme/config");
+    app.sys = (SysInfo){true, 21, 47, true, 80, false};
+    settle(&app);
+    g_prefix = "readme-";
+    expect(app.status[2] == KD_DB_MISSING && !appHasSpanish(&app), "no Spanish in the pictures");
+    type(&app, "食べさせられた");
+    press(&app, HidNpadButton_Y);
+    shot(&app, "search");
+    type(&app, "掛ける");
+    press(&app, HidNpadButton_A);
+    shot(&app, "word");
+    press(&app, HidNpadButton_B);
+    type(&app, "勉強");
+    press(&app, HidNpadButton_A);
+    tap(&app, HIT_LINK, 1);
+    g_now += 5200000000ull;
+    shot(&app, "kanji");
+    appFree(&app);
+}
+
 int main(int argc, char **argv)
 {
     static App app;
@@ -601,6 +639,7 @@ int main(int argc, char **argv)
     monkey(&app, 4000);
     appFree(&app);
     withoutData();
+    readmePictures(argv[2]);
     fontExit();
     printf("%d checks, %d targets, %d problems\n", g_checks, g_targets, g_problems);
     return g_problems ? 1 : 0;

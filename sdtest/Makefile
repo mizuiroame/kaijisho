@@ -38,12 +38,12 @@ include $(DEVKITPRO)/libounce/switch2_rules
 #   of a homebrew executable (.nro). This is intended to be used for sysmodules.
 #   NACP building is skipped as well.
 #---------------------------------------------------------------------------------
-TARGET		:=	KaiDictionary-SD-test
+TARGET		:=	KaiJisho-SD-test
 BUILD		:=	build
 SOURCES		:=	source ../source ../third_party/sqlite
 DATA		:=	data
 INCLUDES	:=	source ../source ../third_party/sqlite
-APP_TITLE	?=	KaiDictionary SD test
+APP_TITLE	?=	KaiJisho SD test
 APP_AUTHOR	:=	Mizuiro
 APP_VERSION	:=	0.1
 #ROMFS	:=	romfs
@@ -55,7 +55,7 @@ ARCH	:=	$(SWITCH2_CPU) -mtp=soft -fPIE
 
 CFLAGS	:=	-g -Wall -std=gnu11 -O2 -ffunction-sections -fstack-protector-strong -fwrapv $(ARCH) $(DEFINES)
 
-# SQLite as in the app: KaiDictionary's own VFS (kd_vfs.c), no threads, temporary tables in memory, FTS5.
+# SQLite as in the app: KaiJisho's own VFS (kd_vfs.c), no threads, temporary tables in memory, FTS5.
 CFLAGS	+=	-DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_TEMP_STORE=3 -DSQLITE_OMIT_LOAD_EXTENSION 			-DSQLITE_OMIT_WAL -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_ENABLE_FTS5
 
 CFLAGS	+=	$(INCLUDE) -D__SWITCH__

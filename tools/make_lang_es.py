@@ -71,13 +71,13 @@ PAIRS = {
     "Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org":
         "Oraciones de ejemplo: Tatoeba, CC BY 2.0 FR, del autor que se indica en cada una: tatoeba.org",
     "Exit": "Salir",
-    "Exit KaiDictionary": "Salir de KaiDictionary",
-    "Exit KaiDictionary?": "¿Salir de KaiDictionary?",
+    "Exit KaiJisho": "Salir de KaiJisho",
+    "Exit KaiJisho?": "¿Salir de KaiJisho?",
     "explanation": "explicación",
     "Favorites": "Favoritos",
     "figuratively": "en sentido figurado",
     "Folder": "Carpeta",
-    "For a newer KaiDictionary": "Para un KaiDictionary más nuevo",
+    "For a newer KaiJisho": "Para un KaiJisho más nuevo",
     "History": "Historial",
     "How words are looked for, and what a word's page shows.": "Cómo se buscan las palabras y qué muestra su página.",
     "In names": "En nombres",
@@ -87,7 +87,7 @@ PAIRS = {
     "and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html":
         "JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan "
         "conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html",
-    "KaiDictionary's own. Meanings are in English.": "El de KaiDictionary. Los significados están en inglés.",
+    "KaiJisho's own. Meanings are in English.": "El de KaiJisho. Los significados están en inglés.",
     "Kanji": "Kanji",
     "Keeps the words you open, on the SD card.": "Guarda en la tarjeta SD las palabras que abres.",
     "Kun'yomi": "Kun'yomi",
@@ -146,8 +146,11 @@ PAIRS = {
     "Text size": "Tamaño del texto",
     "That language couldn't be read.": "No se pudo leer ese idioma.",
     "The color of the chosen row and the marks.": "El color de la fila elegida y de las marcas.",
-    "The converted files are under CC BY-SA 4.0. Conjugation rules: Yomitan (GPL 3.0 or later).":
-        "Los archivos convertidos están bajo CC BY-SA 4.0. Reglas de conjugación: Yomitan (GPL 3.0 o posterior).",
+    "The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, "
+    "GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).":
+        "Los archivos convertidos están bajo CC BY-SA 4.0; los textos de las licencias vienen con ellos. Reglas de conjugación: Yomitan, "
+        "(c) Yomitan Authors, GPL 3.0 o posterior. Datos de caracteres: Unicode, Inc. (Unicode License V3).",
+    "Every license: github.com/mizuiroame/kaijisho, docs/legal.md": "Todas las licencias: github.com/mizuiroame/kaijisho, docs/legal.md",
     "The dictionary can't be opened.": "No se puede abrir el diccionario.",
     "The dictionary couldn't be read.": "No se pudo leer el diccionario.",
     "The dictionary couldn't be started.": "No se pudo iniciar el diccionario.",
@@ -168,7 +171,7 @@ PAIRS = {
     "Try another spelling, or the other language.": "Prueba otra escritura o el otro idioma.",
     "used in names": "se usa en nombres",
     "Vermilion": "Bermellón",
-    "What KaiDictionary is made with.": "Con qué está hecho KaiDictionary.",
+    "What KaiJisho is made with.": "Con qué está hecho KaiJisho.",
     "What letters typed are taken as first. Japanese letters are always Japanese.":
         "Cómo se toman primero las letras latinas. Las japonesas siempre son japonés.",
     "Where the dictionary comes from.": "De dónde viene el diccionario.",
@@ -182,7 +185,7 @@ PAIRS = {
 
 def main() -> None:
     pairs = {**tag_texts.spanish(), **PAIRS}
-    lines = ["# KaiDictionary in Spanish (Latin America). Written by tools/make_lang_es.py.",
+    lines = ["# KaiJisho in Spanish (Latin America). Written by tools/make_lang_es.py.",
              "language = Español (Latinoamérica)", ""]
     for english in sorted(pairs, key=lambda t: (t.lower(), t)):
         lines += [english, pairs[english], ""]

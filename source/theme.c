@@ -2,7 +2,7 @@
 
 #include "lang.h"
 
-// KaiDictionary's vermilion first (its own); then KaiPlayer's.
+// KaiJisho's vermilion first (its own); then KaiPlayer's.
 static const char *const NAMES[THEME_ACCENT_COUNT] = {
     N_("Vermilion"), N_("Cyan"), N_("Pink"), N_("Blue"), N_("Amber"), N_("Purple"),
 };

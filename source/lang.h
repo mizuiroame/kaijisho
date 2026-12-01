@@ -1,11 +1,11 @@
-// KaiDictionary's text in other languages. English is the text in the code and the
+// KaiJisho's text in other languages. English is the text in the code and the
 // key: T("Downloads") gives the language in use's word for it, or "Downloads".
 //
 // A language is a text file: "# comments", a line "language = <its name>",
 // then pairs of lines, the English and its translation, with a blank line
 // between pairs. "\n" in a line is a line break. A translation must print
 // the same placeholders (%d, %s...) as its English, in the same order, or the
-// English is used: a mistake can't crash KaiDictionary.
+// English is used: a mistake can't crash KaiJisho.
 //
 // Lookups may come from any thread; a new language is put in place whole, and
 // the one before is kept (a reader may still hold its text).

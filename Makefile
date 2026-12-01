@@ -38,12 +38,12 @@ include $(DEVKITPRO)/libounce/switch2_rules
 #   of a homebrew executable (.nro). This is intended to be used for sysmodules.
 #   NACP building is skipped as well.
 #---------------------------------------------------------------------------------
-TARGET		:=	KaiDictionary
+TARGET		:=	KaiJisho
 BUILD		:=	build
 SOURCES		:=	source third_party/sqlite
 DATA		:=	assets
 INCLUDES	:=	include third_party third_party/sqlite
-APP_TITLE	?=	KaiDictionary
+APP_TITLE	?=	KaiJisho
 APP_AUTHOR	:=	Mizuiro
 APP_VERSION	:=	0.1.0
 #ROMFS	:=	romfs
@@ -56,10 +56,10 @@ ARCH	:=	$(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS	:=	-g -Wall -std=gnu11 -O2 -ffunction-sections -fstack-protector-strong -fwrapv \
 			$(ARCH) $(DEFINES)
 
-# SQLite as on the PC tests: KaiDictionary's own VFS (kd_vfs.c), FTS5, no threads, temporary tables in memory.
+# SQLite as on the PC tests: KaiJisho's own VFS (kd_vfs.c), FTS5, no threads, temporary tables in memory.
 CFLAGS	+=	-DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_TEMP_STORE=3 -DSQLITE_OMIT_LOAD_EXTENSION 			-DSQLITE_OMIT_WAL -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_ENABLE_FTS5
 
-CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -DKAIDICTIONARY_VERSION=\"$(APP_VERSION)\"
+CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -DKAIJISHO_VERSION=\"$(APP_VERSION)\"
 
 # GPU=1 (the default) draws with OpenGL ES (gfx_gl.c); GPU=0 with the CPU (gfx.c).
 GPU	?=	1

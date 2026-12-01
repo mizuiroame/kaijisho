@@ -88,7 +88,7 @@ bool prefsSave(const Prefs *p, const char *file)
     FILE *f = fopen(temporary, "w");
     if (!f)
         return false;
-    fprintf(f, "# KaiDictionary's settings\n");
+    fprintf(f, "# KaiJisho's settings\n");
     fprintf(f, "language = %s\naccent = %d\nclock_24h = %d\ntext_size = %d\n", p->language, p->accent, p->clock_24h,
             p->text_size);
     fprintf(f, "start_english = %d\nkeep_history = %d\nshow_examples = %d\nshow_spanish = %d\n", p->start_english,

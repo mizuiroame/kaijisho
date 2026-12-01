@@ -16,7 +16,7 @@ void appLogSetFolder(const char *folder)
         g_path[0] = 0;
         return;
     }
-    snprintf(g_path, sizeof(g_path), "%s/kaidictionary.log", folder);
+    snprintf(g_path, sizeof(g_path), "%s/kaijisho.log", folder);
     struct stat st;
     if (stat(g_path, &st) == 0 && st.st_size > LOG_MAX_BYTES)
         remove(g_path);

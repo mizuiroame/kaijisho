@@ -1,4 +1,4 @@
-// KaiDictionary's screens. They draw the app's state and add their touch targets; they change nothing but
+// KaiJisho's screens. They draw the app's state and add their touch targets; they change nothing but
 // the height of what they drew.
 #pragma once
 

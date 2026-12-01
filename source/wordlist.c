@@ -12,7 +12,7 @@
 #define LINE_SIZE 1024
 #define FIELDS 5
 #define NEW_SUFFIX ".new"
-#define FIRST_LINE "# KaiDictionary's list of words\n"
+#define FIRST_LINE "# KaiJisho's list of words\n"
 
 void wordListInit(WordList *list, const char *path, int max)
 {

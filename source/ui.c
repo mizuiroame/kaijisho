@@ -54,7 +54,7 @@ static void drawHome(App *app, uint64_t now_ns)
     else
         uiDrawWords(app);
     gfxFillRect(0, 0, gfxLayoutWidth(), HEADER_H, COLOR_BG);
-    int title_end = uiDrawHeader("KaiDictionary");
+    int title_end = uiDrawHeader("KaiJisho");
     int status_x = uiDrawStatus(&app->sys, app->prefs.clock_24h, gfxLayoutWidth() - MARGIN, 18, COLOR_TEXT, COLOR_DIM);
     drawTabs(app, title_end, status_x);
 }

@@ -1,4 +1,4 @@
-// The languages KaiDictionary can be shown in: English, Spanish (in the app) (assets/lang_*.txt), and
+// The languages KaiJisho can be shown in: English, Spanish (in the app) (assets/lang_*.txt), and
 // any language file put in config/lang (a .txt, see lang.h), by its name.
 // Chosen in Settings > Display > Language and kept as its id: "en", "es" or
 // the file's name.

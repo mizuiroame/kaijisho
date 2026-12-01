@@ -1,6 +1,6 @@
-# Renders KaiDictionary's screens on the PC and checks every control, in the kaidictionary-host image:
+# Renders KaiJisho's screens on the PC and checks every control, in the kaijisho-host image:
 #   sh tools/run.sh make -C tests/preview
-# With the real databases of data/out and a Japanese font of the PC's (KAIDICTIONARY_CJK_FONT, never added to the
+# With the real databases of data/out and a Japanese font of the PC's (KAIJISHO_CJK_FONT, never added to the
 # repository) when it's mounted: see tools/preview.sh. Writes build/shots/*.png.
 CC      ?= gcc
 SRC     := ../../source
@@ -11,7 +11,7 @@ SQLITE_FLAGS := -DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_TEMP_STORE=3 
                 -DSQLITE_OMIT_WAL -DSQLITE_DEFAULT_MEMSTATUS=0 -DSQLITE_ENABLE_FTS5
 SAN     := -fsanitize=address,undefined -fno-sanitize-recover=undefined
 WARN    := -std=gnu11 -O2 -g -Wall -Wextra -Wshadow -pthread -fwrapv
-CFLAGS  := $(WARN) $(SAN) -DKAIDICTIONARY_VERSION=\"preview\" -I$(SRC) -I$(TP) -I$(TP)/sqlite -I$(OUT)
+CFLAGS  := $(WARN) $(SAN) -DKAIJISHO_VERSION=\"preview\" -I$(SRC) -I$(TP) -I$(TP)/sqlite -I$(OUT)
 CORE    := kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c kd_search.c kd_gloss.c \
            kd_worker.c kd_files.c wordlist.c prefs.c applog.c tagnames.c
 UI_SRC  := gfx.c font.c image_impl.c lang.c languages.c notice.c touch.c kinetic.c input.c util.c approot.c theme.c \

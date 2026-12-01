@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Builds KaiDictionary's databases from the downloaded sources (see docs/data.md):
+"""Builds KaiJisho's databases from the downloaded sources (see docs/data.md):
 
     python3 -I tools/build_db.py data/dl data/out [core|examples|spanish ...]
 
@@ -23,7 +23,7 @@ CONVERTER_VERSION = 1
 LICENSE = ("CC BY-SA 4.0. Contains JMdict, KANJIDIC2 and RADKFILE/KRADFILE, property of the Electronic Dictionary "
            "Research and Development Group, used in conformance with the Group's licence "
            "(https://www.edrdg.org/edrdg/licence.html), and KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0 "
-           "(https://kanjivg.tagaini.net), converted by KaiDictionary.")
+           "(https://kanjivg.tagaini.net), converted by KaiJisho.")
 EXAMPLES_LICENSE = ("CC BY-SA 4.0. Which word each sentence belongs to comes from JMdict, property of the Electronic "
                     "Dictionary Research and Development Group (https://www.edrdg.org/edrdg/licence.html). The "
                     "sentences are Tatoeba's (https://tatoeba.org), CC BY 2.0 FR, by the author given with each one.")

@@ -115,7 +115,7 @@ const char *appSettingsTitle(const App *app)
 
 const char *appStatusText(const App *app, KdPackage package)
 {
-    static const char *const TEXTS[] = {N_("Open"), N_("Not there"), N_("Damaged"), N_("For a newer KaiDictionary"),
+    static const char *const TEXTS[] = {N_("Open"), N_("Not there"), N_("Damaged"), N_("For a newer KaiJisho"),
                                         N_("Another file")};
     if (!app->opened)
         return N_("Opening...");
@@ -148,7 +148,7 @@ static int mainRows(PanelRow *rows)
     add(rows, &n, S_OPEN_DATA, ROW_OPEN, N_("Data"), N_("The dictionary's files on the SD card."));
     PanelRow *about = add(rows, &n, S_OPEN_ABOUT, ROW_OPEN, N_("About"),
                           N_("The version, where the dictionary comes from, and licenses."));
-    snprintf(about->value, sizeof(about->value), "KaiDictionary %s", KAIDICTIONARY_VERSION);
+    snprintf(about->value, sizeof(about->value), "KaiJisho %s", KAIJISHO_VERSION);
     return n;
 }
 
@@ -174,7 +174,7 @@ static int displayRows(const App *app, PanelRow *rows)
     static const char *const SIZES[PREFS_TEXT_SIZES] = {N_("Small"), N_("Medium"), N_("Large")};
     int n = 0;
     const Prefs *p = &app->prefs;
-    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_PICK, N_("Language"), N_("KaiDictionary's own. Meanings are in English."));
+    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_PICK, N_("Language"), N_("KaiJisho's own. Meanings are in English."));
     snprintf(r->value, sizeof(r->value), "%s", languageName(languageIndex(p->language)));
     setName(add(rows, &n, S_ACCENT, ROW_STEP, N_("Accent color"), N_("The color of the chosen row and the marks.")),
             themeAccentName(p->accent));
@@ -213,7 +213,7 @@ int appSettingsRows(App *app, PanelRow *rows)
         case SET_DATA: return dataRows(app, rows);
         case SET_ABOUT:
             add(rows, &n, S_SOURCES, ROW_OPEN, N_("Sources"), N_("Where the dictionary comes from."));
-            add(rows, &n, S_CREDITS, ROW_OPEN, N_("Credits and licenses"), N_("What KaiDictionary is made with."));
+            add(rows, &n, S_CREDITS, ROW_OPEN, N_("Credits and licenses"), N_("What KaiJisho is made with."));
             return n;
         default: return 0;  // Drawn as text (ui_panels.c).
     }
@@ -327,7 +327,7 @@ static void menuButtons(App *app, uint64_t pressed)
         appMenuChoose(app, rows[app->menu_cursor]);
     else if (pressed & HidNpadButton_B)
         app->panel = PANEL_NONE;
-    else if (pressed & HidNpadButton_Plus)  // + again: "Exit KaiDictionary?", as the other Kai apps.
+    else if (pressed & HidNpadButton_Plus)  // + again: "Exit KaiJisho?", as the other Kai apps.
         appMenuChoose(app, MENU_EXIT);
 }
 

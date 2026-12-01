@@ -1,4 +1,4 @@
-// Colors, layout and small drawings shared by KaiDictionary's screens.
+// Colors, layout and small drawings shared by KaiJisho's screens.
 #pragma once
 
 #include <stdbool.h>

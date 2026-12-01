@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// KaiDictionary SD test: what the dictionary's searches take with the console's microSD. Starting only opens the
+// KaiJisho SD test: what the dictionary's searches take with the console's microSD. Starting only opens the
 // text console and the buttons. When A is pressed it reads the database that is in its folder and, when done,
 // adds the numbers to results.txt there. It opens no other file and calls no system service of its own.
 #include <stdio.h>
@@ -11,7 +11,7 @@
 
 #define DATABASE "kd-core-20261201.db"
 #define RESULTS "results.txt"
-#define FALLBACK_FOLDER "sdmc:/switch/kaidictionary-sd-test"
+#define FALLBACK_FOLDER "sdmc:/switch/kaijisho-sd-test"
 #define PATH_SIZE 512
 #define REPORT_SIZE 8192
 
@@ -89,7 +89,7 @@ int main(int argc, char **argv)
     consoleInit(NULL);
     padConfigureInput(1, HidNpadStyleSet_NpadStandard);
     padInitializeDefault(&g_pad);
-    printf("KaiDictionary SD test\n\nIt reads %s/%s\nand writes the numbers to %s there. Nothing else.\n\n", g_folder,
+    printf("KaiJisho SD test\n\nIt reads %s/%s\nand writes the numbers to %s there. Nothing else.\n\n", g_folder,
            DATABASE, RESULTS);
     printf("A: measure (about a minute)   +: exit\n");
     while (!g_exit && appletMainLoop()) {

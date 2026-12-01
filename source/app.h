@@ -1,4 +1,4 @@
-// KaiDictionary's state and what the buttons and the touch screen do with it. The screens (ui*.c) only draw
+// KaiJisho's state and what the buttons and the touch screen do with it. The screens (ui*.c) only draw
 // it. Nothing here waits for the databases: the worker's thread answers, and appUpdate takes the answers.
 #pragma once
 

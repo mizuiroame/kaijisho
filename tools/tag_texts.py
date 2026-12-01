@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The names KaiDictionary shows for JMdict's codes and for the conjugations, in English and Spanish.
+"""The names KaiJisho shows for JMdict's codes and for the conjugations, in English and Spanish.
 
 make_tags.py writes source/tagnames.c with the English; make_lang_es.py takes the Spanish."""
 

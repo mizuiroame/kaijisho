@@ -38,7 +38,7 @@ static const char *menuLabel(const App *app, MenuItem item)
         case MENU_CLEAR_FAVORITES: return T("Remove all the favorites");
         case MENU_SORT_FAVORITES: return app->prefs.favorites_by_reading ? T("Order: newest first") : T("Order: by reading");
         case MENU_SETTINGS: return T("Settings");
-        case MENU_EXIT: return T("Exit KaiDictionary");
+        case MENU_EXIT: return T("Exit KaiJisho");
         case MENU_COUNT: break;
     }
     return "";
@@ -50,8 +50,8 @@ static void drawMenu(App *app)
     int n = appMenuRows(app, rows), x, y, w = MENU_W, h = 70 + n * MENU_ROW_H + 18;
     panelBox(w, h, &x, &y);
     uiHitAdd(x, y, w, h, HIT_MENU_ITEM, -1);
-    int name_w = fontDraw(FONT_BOLD, 22, x + 28, y + 24, "KaiDictionary", COLOR_ACCENT);
-    fontDraw(FONT_REGULAR, 15, x + 28 + name_w + 12, y + 31, KAIDICTIONARY_VERSION, COLOR_FAINT);
+    int name_w = fontDraw(FONT_BOLD, 22, x + 28, y + 24, "KaiJisho", COLOR_ACCENT);
+    fontDraw(FONT_REGULAR, 15, x + 28 + name_w + 12, y + 31, KAIJISHO_VERSION, COLOR_FAINT);
     for (int i = 0; i < n; i++) {
         int ry = y + 70 + i * MENU_ROW_H;
         bool on = i == app->menu_cursor;
@@ -108,7 +108,9 @@ static int drawSources(int x, int y, int w, bool draw)
           "Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html"),
         T("Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net"),
         T("Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org"),
-        T("The converted files are under CC BY-SA 4.0. Conjugation rules: Yomitan (GPL 3.0 or later)."),
+        T("The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, "
+          "(c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3)."),
+        T("Every license: github.com/mizuiroame/kaijisho, docs/legal.md"),
     };
     return paragraphs(texts, sizeof(texts) / sizeof(texts[0]), x, y, w, draw);
 }
@@ -136,8 +138,8 @@ static void drawTextPage(App *app)
     fontDrawMiddle(FONT_BOLD, 22, tx, (float)y + 40.0f, T(appSettingsTitle(app)), COLOR_TEXT);
     if (credits) {
         uiDrawAppIcon(x + 32, y + HEAD_H, ABOUT_ICON);
-        fontDraw(FONT_BOLD, 30, x + 32 + ABOUT_ICON + 22, y + HEAD_H + 8, "KaiDictionary", COLOR_TEXT);
-        fontDraw(FONT_REGULAR, 18, x + 32 + ABOUT_ICON + 22, y + HEAD_H + 50, KAIDICTIONARY_VERSION, COLOR_DIM);
+        fontDraw(FONT_BOLD, 30, x + 32 + ABOUT_ICON + 22, y + HEAD_H + 8, "KaiJisho", COLOR_TEXT);
+        fontDraw(FONT_REGULAR, 18, x + 32 + ABOUT_ICON + 22, y + HEAD_H + 50, KAIJISHO_VERSION, COLOR_DIM);
         drawCredits(x + 32, y + HEAD_H + icon, text_w, true);
         uiDrawBrandRight(x + w - 32, y + h - 20 - BRAND_H, BRAND_H);
     } else {
@@ -224,7 +226,7 @@ void uiDrawPanel(App *app)
     switch (app->panel) {
         case PANEL_MENU: drawMenu(app); break;
         case PANEL_EXIT:
-            drawTwoChoices(app->menu_cursor, T("Exit KaiDictionary?"), T("Exit"), T("Cancel"), HIT_EXIT_ITEM);
+            drawTwoChoices(app->menu_cursor, T("Exit KaiJisho?"), T("Exit"), T("Cancel"), HIT_EXIT_ITEM);
             uiDrawFooter(T("[A] Choose  [B] Close  [+] Exit"));
             break;
         case PANEL_CONFIRM:

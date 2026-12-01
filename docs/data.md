@@ -1,6 +1,6 @@
 # The data
 
-KaiDictionary's `.nro` has no dictionary: the databases are separate files, made by `tools/build_db.py` from the
+KaiJisho's `.nro` has no dictionary: the databases are separate files, made by `tools/build_db.py` from the
 official sources. Each download goes to a folder of its own, `data/dl/<folder>/` (out of git):
 
 | Folder | File | From |
@@ -13,16 +13,18 @@ official sources. Each download goes to a folder of its own, `data/dl/<folder>/`
 | `kanjivg` | `kanjivg.xml.gz` | a release of https://github.com/KanjiVG/kanjivg |
 | `tatoeba_jpn`, `tatoeba_eng`, `tatoeba_spa` | `*_sentences_detailed.tsv.bz2` | https://downloads.tatoeba.org/exports/per_language/ |
 | `tatoeba_jpn_eng`, `tatoeba_jpn_spa` | `jpn-*_links.tsv.bz2` | the same |
+| `licenses` | `CC-BY-SA-4.0.txt`, `CC-BY-SA-3.0.txt`, `CC-BY-2.0-FR.html` (only for a release) | https://creativecommons.org/licenses/ (`by-sa/4.0/legalcode.txt`, `by-sa/3.0/legalcode.txt`, `by/2.0/fr/legalcode.fr`) |
+| `edrdg_licence` | `licence.html` (only for a release) | https://www.edrdg.org/edrdg/licence.html |
 | `yomitan_rules`, `yomitan_tests` | `japanese-transforms.js`, `japanese-transforms.test.js` | https://github.com/yomidevs/yomitan |
 
 `ftp.edrdg.org` has a certificate for another name; `www.edrdg.org/pub/Nihongo/` has the same files with a good one.
 The sources are read as data: the XML's DOCTYPE is never given to a parser by the converter, and Yomitan's JavaScript is
 never run.
 
-    docker build -t kaidictionary-host -f tests/Dockerfile.host .
+    docker build -t kaijisho-host -f tests/Dockerfile.host .
     sh tools/run.sh python3 -I tools/build_db.py data/dl data/out
     sh tools/run.sh python3 -I tools/check_db.py data/dl data/out/kd-core-DATE.db
-    sh tools/run.sh python3 -I tools/make_manifest.py data/out DATE data/release
+    sh tools/run.sh python3 -I tools/make_release.py data/out DATE data/dl KaiJisho.nro release
 
 The same sources give the same files. A mark, entity or element the converter doesn't know stops it. `check_db.py`
 shares no code with the converter: it reads the XML again and compares every entry, form, gloss, kanji and stroke.

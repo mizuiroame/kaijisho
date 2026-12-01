@@ -1,12 +1,12 @@
 # Legal
 
-KaiDictionary is free software: you can redistribute it and/or modify it under the terms of the **GNU Affero General
+KaiJisho is free software: you can redistribute it and/or modify it under the terms of the **GNU Affero General
 Public License** as published by the Free Software Foundation, version 3 or (at your option) any later version. See
 `LICENSE`. Copyright (c) 2026 Mizuiro.
 
 ## Not affiliated
 
-KaiDictionary is not made by, endorsed by, or affiliated with the Electronic Dictionary Research and Development Group,
+KaiJisho is not made by, endorsed by, or affiliated with the Electronic Dictionary Research and Development Group,
 Tatoeba, KanjiVG, Yomitan, or Nintendo. "Nintendo Switch" is Nintendo's trademark.
 
 ## The code
@@ -23,6 +23,9 @@ Tatoeba, KanjiVG, Yomitan, or Nintendo. "Nintendo Switch" is Nintendo's trademar
 | Zstandard | The records | BSD (`zstd-BSD.txt`) |
 | Unicode 14 data | `source/kd_nfkc_table.h` is made from it | Unicode License V3 (`Unicode-V3.txt`) |
 
+The app's icon (`icon.jpg`, `docs/icons/`) is drawn by `tools/make_icon.py`; its kanji is Yuji Mai's (Kinuta Font
+Factory, SIL OFL 1.1, `third_party/Yuji-OFL.txt`), as a picture: the font isn't in the app.
+
 ## The data
 
 The databases are separate files, under **CC BY-SA 4.0**:
@@ -36,7 +39,10 @@ The databases are separate files, under **CC BY-SA 4.0**:
 - **Tatoeba**: example sentences, CC BY 2.0 FR, https://tatoeba.org, each with its author and number, which the app
   must show with it. Which word each belongs to comes from JMdict's example file.
 
-Each database says this in its `meta` table (`license`).
+Each database says this in its `meta` table (`license`), the app in Settings > About > Sources, and the zip of a
+release has the full texts (`tools/make_release.py`): CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0 FR and EDRDG's licence.
+
+EDRDG's licence asks for a procedure to update the data: see "The data, and keeping it up to date" in the README.
 
 ## Spanish
 

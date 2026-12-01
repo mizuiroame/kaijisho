@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// KaiDictionary: an offline Japanese dictionary for Switch 2 homebrew (kaiHEN + libounce).
+// KaiJisho: an offline Japanese dictionary for Switch 2 homebrew (kaiHEN + libounce).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -63,7 +63,7 @@ static void runLoop(App *app)
     }
 }
 
-// Shows why KaiDictionary can't start on libnx's text console until + is pressed,
+// Shows why KaiJisho can't start on libnx's text console until + is pressed,
 // and writes it to error.txt in the app's folder.
 static void startupError(const char *message)
 {
@@ -89,18 +89,18 @@ static void startupError(const char *message)
 
 int main(int argc, char **argv)
 {
-    appRootFolder(argc > 0 ? argv[0] : NULL, "kaidictionary", g_folder, sizeof(g_folder));
+    appRootFolder(argc > 0 ? argv[0] : NULL, "kaijisho", g_folder, sizeof(g_folder));
     appRootMakeFolder(g_folder);
     srand((unsigned)time(NULL));
     padConfigureInput(1, HidNpadStyleSet_NpadStandard);
 
     if (!gfxInit()) {
-        startupError("KaiDictionary could not start drawing (the GPU or its window).");
+        startupError("KaiJisho could not start drawing (the GPU or its window).");
         return 1;
     }
     if (!fontInit()) {
         gfxExit();
-        startupError("KaiDictionary could not load its fonts.");
+        startupError("KaiJisho could not load its fonts.");
         return 1;
     }
     sysinfoInit();
