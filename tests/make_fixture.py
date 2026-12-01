@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Small sources in the real formats, written by hand, and the databases built from them:
+
+    python3 -I tests/make_fixture.py OUT"""
+import bz2
+import gzip
+import sys
+import zipfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+
+import build_db  # noqa: E402
+
+DTD = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMdict [
+<!ELEMENT JMdict (entry*)>
+<!-- <dial> (dialect) entities -->
+<!ENTITY ksb "Kansai-ben">
+<!-- <field> entities -->
+<!ENTITY food "food, cooking">
+<!-- <ke_inf> (kanji info) entities -->
+<!ENTITY sK "search-only kanji form">
+<!ENTITY rK "rarely used kanji form">
+<!-- <misc> (miscellaneous) entities -->
+<!ENTITY uk "word usually written using kana alone">
+<!ENTITY arch "archaic">
+<!-- <pos> (part-of-speech) entities -->
+<!ENTITY n "noun (common) (futsuumeishi)">
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY v5r "Godan verb with 'ru' ending">
+<!ENTITY vs "noun or participle which takes the aux. verb suru">
+<!ENTITY vs-i "suru verb - included">
+<!ENTITY vt "transitive verb">
+<!ENTITY adj-i "adjective (keiyoushi)">
+<!-- <re_inf> (reading info) entities -->
+<!ENTITY sk "search-only kana form">
+]>
+<!-- JMdict created: 2026-12-01 -->
+<JMdict>
+"""
+
+
+def word(number: int, kanji: list[str], kana: list[str], *senses: str) -> str:
+    k = "".join(f"<k_ele><keb>{t.split('/')[0]}</keb>{_marks(t, 'ke')}</k_ele>" for t in kanji)
+    r = "".join(f"<r_ele><reb>{t.split('/')[0]}</reb>{_marks(t, 're')}</r_ele>" for t in kana)
+    s = "".join(f"<sense>{t}</sense>" for t in senses)
+    return f"<entry><ent_seq>{number}</ent_seq>{k}{r}{s}</entry>\n"
+
+
+def _marks(text: str, prefix: str) -> str:
+    out = ""
+    for mark in text.split("/")[1:]:
+        out += f"<{prefix}_inf>&{mark};</{prefix}_inf>" if mark in ("sK", "rK", "sk") else (
+            f"<{prefix}_pri>{mark}</{prefix}_pri>")
+    return out
+
+
+def sense(pos: str, *glosses: str, extra: str = "") -> str:
+    tags = "".join(f"<pos>&{p};</pos>" for p in pos.split())
+    return tags + extra + "".join(f"<gloss>{g}</gloss>" for g in glosses)
+
+
+TEST_EXAMPLE = ('<example><ex_srce exsrc_type="tat">{0}</ex_srce><ex_text>{1}</ex_text>'
+                '<ex_sent xml:lang="jpn">{2}</ex_sent><ex_sent xml:lang="eng">{3}</ex_sent></example>')
+SPANISH = '<sense><gloss xml:lang="spa">comer</gloss><gloss xml:lang="spa">ingerir (un alimento)</gloss></sense>'
+
+
+def words(examples: bool = False, spanish: bool = False) -> str:
+    example = (TEST_EXAMPLE.format(1, "食べた", "りんごを食べた。", "I ate an apple.")
+               + TEST_EXAMPLE.format(2, "食べる", "魚を食べる。", "Eat fish.")
+               + TEST_EXAMPLE.format(3, "食べる", "もう無い。", "Gone.")) if examples else ""
+    taberu = word(1000, ["食べる/ichi1/nf25", "喰べる/sK"], ["たべる/ichi1/nf25"],
+                  sense("v1 vt", "to eat") + example, "<gloss>to live on (e.g. a salary)</gloss><gloss>to live off</gloss>")
+    if spanish:
+        taberu = taberu.replace("</entry>", SPANISH + "</entry>")
+    return (taberu
+            + word(1010, ["食べ物/ichi1"], ["たべもの/ichi1"], sense("n", "food", extra="<field>&food;</field>"))
+            + word(1020, ["勉強/ichi1"], ["べんきょう/ichi1"], sense("n vs vt", "study", "diligence"))
+            + word(1030, ["為る/rK"], ["する/ichi1"], sense("vs-i", "to do", extra="<misc>&uk;</misc>"))
+            + word(1040, ["珈琲"], ["コーヒー/gai1/ichi1"], sense(
+                "n", "coffee", extra='<misc>&uk;</misc><lsource xml:lang="dut">koffie</lsource>'))
+            + word(1050, ["橋/ichi1"], ["はし/ichi1"], sense("n", "bridge"))
+            + word(1060, ["箸/spec1"], ["はし/spec1"], sense("n", "chopsticks", extra="<field>&food;</field>"))
+            + word(1070, ["端"], ["はし", "はた"], sense("n", "end", 'edge &amp; "tip"'))
+            + word(1080, ["高い/ichi1"], ["たかい/ichi1"], sense("adj-i", "high", "tall"), sense("adj-i", "expensive"))
+            + word(1090, [], ["バス/ichi1"], sense("n", "bus"))
+            + word(1100, ["走る/ichi1"], ["はしる/ichi1"], sense("v5r", "to run"))
+            + word(1110, [], ["ばす"], sense("n", "made-up", extra="<misc>&arch;</misc>"))
+            + word(1120, ["彼処"], ["あそこ", "あしこ/sk"], sense("n", "over there", extra=(
+                "<stagr>あそこ</stagr><xref>どこ・1</xref><ant>ここ</ant><misc>&uk;</misc><s_inf>a note</s_inf>"
+                "<dial>&ksb;</dial>"))))
+
+
+KANJIDIC = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE kanjidic2 [
+<!ELEMENT kanjidic2 (header,character*)>
+]>
+<kanjidic2><header><date_of_creation>2026-12-01</date_of_creation></header>
+<character><literal>食</literal><radical><rad_value rad_type="classical">184</rad_value></radical>
+<misc><grade>2</grade><stroke_count>9</stroke_count><freq>328</freq><jlpt>4</jlpt></misc>
+<reading_meaning><rmgroup><reading r_type="pinyin">shi2</reading><reading r_type="ja_on">ショク</reading>
+<reading r_type="ja_kun">た.べる</reading><meaning>eat</meaning><meaning>food</meaning>
+<meaning m_lang="es">comida</meaning></rmgroup><nanori>ぐい</nanori></reading_meaning></character>
+<character><literal>橋</literal><radical><rad_value rad_type="classical">75</rad_value></radical>
+<misc><stroke_count>16</stroke_count></misc></character>
+</kanjidic2>
+"""
+KANJIVG = """<?xml version="1.0" encoding="UTF-8"?>
+<kanjivg xmlns:kvg='http://kanjivg.tagaini.net'>
+<kanji id="kvg:kanji_098df">
+<g id="kvg:098df" kvg:element="食"><path id="kvg:098df-s1" d="M10,20c1.5,2,3-4,5.25,6S30,40,50.123,60"/>
+<path id="kvg:098df-s2" d="M 1 2 C 3 4 5 6 7 8"/></g>
+</kanji>
+</kanjivg>
+"""
+
+
+def write_sources(folder: Path) -> None:
+    def put(name: str, text: str, opener: object = gzip.open) -> None:
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with opener(path, "wt", encoding="utf-8") as f:
+            f.write(text)
+
+    end = "</JMdict>\n"
+    put("JMdict_e/JMdict_e.gz", DTD + words() + end)
+    put("JMdict_e_examp/JMdict_e_examp.gz", DTD + words(examples=True) + end)
+    put("JMdict/JMdict.gz", DTD + words(spanish=True) + end)
+    put("kanjidic2/kanjidic2.xml.gz", KANJIDIC)
+    put("kanjivg/kanjivg.xml.gz", KANJIVG)
+    (folder / "kradzip").mkdir(exist_ok=True)
+    with zipfile.ZipFile(folder / "kradzip/kradzip.zip", "w") as z:
+        z.writestr("kradfile", "# x\n食 : 食\n橋 : 木 夭\n".encode("euc_jp"))
+        z.writestr("kradfile2", b"# x\n")
+        z.writestr("radkfilex", "# x\n$ 木 4\n橋\n$ 化 2 js01\n$ 夭 4\n橋食\n".encode("euc_jp"))
+
+    put("tatoeba_jpn/jpn_sentences_detailed.tsv.bz2",
+        "1\tjpn\tりんごを食べた。\tann\t\\N\t\\N\n2\tjpn\t魚を食べる。\t\\N\t\\N\t\\N\n", bz2.open)
+    put("tatoeba_eng/eng_sentences_detailed.tsv.bz2",
+        "11\teng\tAn apple was eaten.\tbob\t\\N\t\\N\n12\teng\tI ate an apple.\tcid\t\\N\t\\N\n", bz2.open)
+    put("tatoeba_spa/spa_sentences_detailed.tsv.bz2", "21\tspa\tComí una manzana.\tdea\t\\N\t\\N\n", bz2.open)
+    put("tatoeba_jpn_eng/jpn-eng_links.tsv.bz2", "1\t11\n1\t12\n", bz2.open)
+    put("tatoeba_jpn_spa/jpn-spa_links.tsv.bz2", "1\t21\n", bz2.open)
+
+
+def main() -> None:
+    out = Path(sys.argv[1])
+    write_sources(out / "sources")
+    for package in build_db.PACKAGES:
+        build_db.build(package, out / "sources", out, "{}")
+
+
+if __name__ == "__main__":
+    main()

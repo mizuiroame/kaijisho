@@ -1,0 +1,1450 @@
+# Deinflection test cases of Yomitan 26.11.25.0 (https://github.com/yomidevs/yomitan),
+# Copyright (C) 2024-2026 Yomitan Authors, GPL-3.0-or-later (third_party/Yomitan-GPL-3.0.txt).
+# Converted by tools/make_rules.py: the words are in the dictionary's key form (kdb/norm.py).
+# valid, term, source, condition, transforms (from the dictionary form outwards; * = any)
+true	愛しい	愛しい	adj-i	
+true	愛しい	愛しそう	adj-i	-そう
+true	愛しい	愛しさう	adj-i	-そう
+true	愛しい	愛しすぎる	adj-i	-すぎる
+true	愛しい	愛し過ぎる	adj-i	-過ぎる
+true	愛しい	愛しかったら	adj-i	-たら
+true	愛しい	愛しかったり	adj-i	-たり
+true	愛しい	愛しくて	adj-i	-て
+true	愛しい	愛しく	adj-i	-く
+true	愛しい	愛しくない	adj-i	negative
+true	愛しい	愛しさ	adj-i	-さ
+true	愛しい	愛しかった	adj-i	-た
+true	愛しい	愛しくありません	adj-i	-ます|negative
+true	愛しい	愛しくありませんでした	adj-i	-ます|negative|-た
+true	愛しい	愛しくありませんかった	adj-i	-ます|negative|-た
+true	愛しい	愛しき	adj-i	-き
+true	愛しい	愛しげ	adj-i	-げ
+true	愛しい	愛し気	adj-i	-げ
+true	愛しい	愛しがる	adj-i	-がる
+true	愛しい	愛しかろう	adj-i	volitional
+true	愛しい	愛しからう	adj-i	volitional
+true	食べる	食べる	v1	
+true	食べる	食べます	v1	-ます
+true	食べる	食べた	v1	-た
+true	食べる	食べました	v1	-ます|-た
+true	食べる	食べて	v1	-て
+true	食べる	食べられる	v1	potential or passive
+true	食べる	食べられる	v1	potential or passive
+true	食べる	食べさせる	v1	causative
+true	食べる	食べさす	v1	short causative
+true	食べる	食べさします	v1	short causative|-ます
+true	食べる	食べさせられる	v1	causative|potential or passive
+true	食べる	食べろ	v1	imperative
+true	食べる	食べない	v1	negative
+true	食べる	食べません	v1	-ます|negative
+true	食べる	食べなかった	v1	negative|-た
+true	食べる	食べませんでした	v1	-ます|negative|-た
+true	食べる	食べなくて	v1	negative|-て
+true	食べる	食べられない	v1	potential or passive|negative
+true	食べる	食べられない	v1	potential or passive|negative
+true	食べる	食べさせない	v1	causative|negative
+true	食べる	食べささない	v1	short causative|negative
+true	食べる	食べさせられない	v1	causative|potential or passive|negative
+true	食べる	食べまして	v1	-ます|-て
+true	食べる	食べれば	v1	-ば
+true	食べる	食べりゃ	v1	-ば|-ゃ
+true	食べる	食べちゃ	v1	-ちゃ
+true	食べる	食べちゃう	v1	-ちゃう
+true	食べる	食べちまう	v1	-ちまう
+true	食べる	食べなさい	v1	-なさい
+true	食べる	食べそう	v1	-そう
+true	食べる	食べさう	v1	-そう
+true	食べる	食べすぎる	v1	-すぎる
+true	食べる	食べ過ぎる	v1	-過ぎる
+true	食べる	食べたい	v1	-たい
+true	食べる	食べたがる	v1	-たい|-がる
+true	食べる	食べたら	v1	-たら
+true	食べる	食べたり	v1	-たり
+true	食べる	食べず	v1	-ず
+true	食べる	食べぬ	v1	-ぬ
+true	食べる	食べん	v1	-ん
+true	食べる	食べんかった	v1	-ん|-た
+true	食べる	食べんばかり	v1	-んばかり
+true	食べる	食べんとする	v1	-んとする
+true	食べる	食べざる	v1	-ざる
+true	食べる	食べねば	v1	-ねば
+true	食べる	食べにゃ	v1	-ねば|-ゃ
+true	食べる	食べ	v1d	continuative
+true	食べる	食べましょう	v1	-ます|volitional
+true	食べる	食べませう	v1	-ます|volitional
+true	食べる	食べましょっか	v1	-ます|volitional slang
+true	食べる	食べよう	v1	volitional
+true	食べる	食べやう	v1	volitional
+true	食べる	食べよっか	v1	volitional slang
+true	食べる	食べるまい	v1	-まい
+true	食べる	食べまい	v1	-まい
+true	食べる	食べておく	v1	-て|-おく
+true	食べる	食べとく	v1	-て|-おく
+true	食べる	食べないでおく	v1	negative|-おく
+true	食べる	食べないどく	v1	negative|-おく
+true	食べる	食べている	v1	-て|-いる
+true	食べる	食べてゐる	v1	-て|-いる
+true	食べる	食べておる	v1	-て|-いる
+true	食べる	食べてる	v1	-て|-いる
+true	食べる	食べとる	v1	-て|-いる
+true	食べる	食べてしまう	v1	-て|-しまう
+true	食べる	食べやがる	v1	-やがる
+true	食べる	食べやがって	v1	-やがる|-て
+true	食べる	食べやがった	v1	-やがる|-た
+true	食べる	食べやがれ	v1	-やがる|imperative
+true	食べる	食べやしない	v1	-やしない
+true	食べる	食べやしません	v1	-やしません
+true	買う	買う	v5	
+true	買う	買います	v5	-ます
+true	買う	買った	v5	-た
+true	買う	買いました	v5	-ます|-た
+true	買う	買って	v5	-て
+true	買う	買える	v5	potential
+true	買う	買われる	v5	passive
+true	買う	買わせる	v5	causative
+true	買う	買わす	v5	short causative
+true	買う	買わします	v5	short causative|-ます
+true	買う	買わせられる	v5	causative|potential or passive
+true	買う	買え	v5	imperative
+true	買う	買わない	v5	negative
+true	買う	買いません	v5	-ます|negative
+true	買う	買わなかった	v5	negative|-た
+true	買う	買いませんでした	v5	-ます|negative|-た
+true	買う	買わなくて	v5	negative|-て
+true	買う	買えない	v5	potential|negative
+true	買う	買われない	v5	passive|negative
+true	買う	買わせない	v5	causative|negative
+true	買う	買わさない	v5	short causative|negative
+true	買う	買わせられない	v5	causative|potential or passive|negative
+true	買う	買いまして	v5	-ます|-て
+true	買う	買えば	v5	-ば
+true	買う	買や	v5	-ば|-ゃ
+true	買う	買っちゃ	v5	-ちゃ
+true	買う	買っちゃう	v5	-ちゃう
+true	買う	買っちまう	v5	-ちまう
+true	買う	買いなさい	v5	-なさい
+true	買う	買いそう	v5	-そう
+true	買う	買ひさう	v5	-そう
+true	買う	買いすぎる	v5	-すぎる
+true	買う	買い過ぎる	v5	-過ぎる
+true	買う	買いたい	v5	-たい
+true	買う	買いたがる	v5	-たい|-がる
+true	買う	買ったら	v5	-たら
+true	買う	買ったり	v5	-たり
+true	買う	買わず	v5	-ず
+true	買う	買わぬ	v5	-ぬ
+true	買う	買わん	v5	-ん
+true	買う	買わんかった	v5	-ん|-た
+true	買う	買わんばかり	v5	-んばかり
+true	買う	買わんとする	v5	-んとする
+true	買う	買わざる	v5	-ざる
+true	買う	買わねば	v5	-ねば
+true	買う	買わにゃ	v5	-ねば|-ゃ
+true	買う	買い	v5	continuative
+true	買う	買いましょう	v5	-ます|volitional
+true	買う	買いませう	v5	-ます|volitional
+true	買う	買いましょっか	v5	-ます|volitional slang
+true	買う	買おう	v5	volitional
+true	買う	買はう	v5	volitional
+true	買う	買おっか	v5	volitional slang
+true	買う	買うまい	v5	-まい
+true	買う	買わされる	v5	short causative|passive
+true	買う	買っておく	v5	-て|-おく
+true	買う	買っとく	v5	-て|-おく
+true	買う	買わないでおく	v5	negative|-おく
+true	買う	買わないどく	v5	negative|-おく
+true	買う	買っている	v5	-て|-いる
+true	買う	買ってゐる	v5	-て|-いる
+true	買う	買っておる	v5	-て|-いる
+true	買う	買ってる	v5	-て|-いる
+true	買う	買っとる	v5	-て|-いる
+true	買う	買ってしまう	v5	-て|-しまう
+true	買う	買いやがる	v5	-やがる
+true	買う	買いやがって	v5	-やがる|-て
+true	買う	買いやがった	v5	-やがる|-た
+true	買う	買いやがれ	v5	-やがる|imperative
+true	買う	買いやしない	v5	-やしない
+true	買う	買いやしません	v5	-やしません
+true	買う	買いますまい	v5	-ます|-まい
+true	買う	買いましたら	v5	-ます|-たら
+true	買う	買いますれば	v5	-ます|-ば
+true	買う	買いませんかった	v5	-ます|negative|-た
+true	行く	行く	v5	
+true	行く	行きます	v5	-ます
+true	行く	行った	v5	-た
+true	行く	行きました	v5	-ます|-た
+true	行く	行って	v5	-て
+true	行く	行ける	v5	potential
+true	行く	行かれる	v5	passive
+true	行く	行かせる	v5	causative
+true	行く	行かす	v5	short causative
+true	行く	行かします	v5	short causative|-ます
+true	行く	行かせられる	v5	causative|potential or passive
+true	行く	行け	v5	imperative
+true	行く	行かない	v5	negative
+true	行く	行きません	v5	-ます|negative
+true	行く	行かなかった	v5	negative|-た
+true	行く	行きませんでした	v5	-ます|negative|-た
+true	行く	行かなくて	v5	negative|-て
+true	行く	行けない	v5	potential|negative
+true	行く	行かれない	v5	passive|negative
+true	行く	行かせない	v5	causative|negative
+true	行く	行かさない	v5	short causative|negative
+true	行く	行かせられない	v5	causative|potential or passive|negative
+true	行く	行きまして	v5	-ます|-て
+true	行く	行けば	v5	-ば
+true	行く	行きゃ	v5	-ば|-ゃ
+true	行く	行っちゃ	v5	-ちゃ
+true	行く	行っちゃう	v5	-ちゃう
+true	行く	行っちまう	v5	-ちまう
+true	行く	行きなさい	v5	-なさい
+true	行く	行きそう	v5	-そう
+true	行く	行きさう	v5	-そう
+true	行く	行きすぎる	v5	-すぎる
+true	行く	行き過ぎる	v5	-過ぎる
+true	行く	行きたい	v5	-たい
+true	行く	行きたがる	v5	-たい|-がる
+true	行く	行いたら	v5	-たら
+true	行く	行いたり	v5	-たり
+true	行く	行かず	v5	-ず
+true	行く	行かぬ	v5	-ぬ
+true	行く	行かん	v5	-ん
+true	行く	行かんかった	v5	-ん|-た
+true	行く	行かんばかり	v5	-んばかり
+true	行く	行かんとする	v5	-んとする
+true	行く	行かざる	v5	-ざる
+true	行く	行かねば	v5	-ねば
+true	行く	行かにゃ	v5	-ねば|-ゃ
+true	行く	行き	v5	continuative
+true	行く	行きましょう	v5	-ます|volitional
+true	行く	行きませう	v5	-ます|volitional
+true	行く	行きましょっか	v5	-ます|volitional slang
+true	行く	行こう	v5	volitional
+true	行く	行かう	v5	volitional
+true	行く	行こっか	v5	volitional slang
+true	行く	行くまい	v5	-まい
+true	行く	行かされる	v5	short causative|passive
+true	行く	行っておく	v5	-て|-おく
+true	行く	行いとく	v5	-て|-おく
+true	行く	行かないでおく	v5	negative|-おく
+true	行く	行かないどく	v5	negative|-おく
+true	行く	行っている	v5	-て|-いる
+true	行く	行ってゐる	v5	-て|-いる
+true	行く	行っておる	v5	-て|-いる
+true	行く	行ってる	v5	-て|-いる
+true	行く	行っとる	v5	-て|-いる
+true	行く	行ってしまう	v5	-て|-しまう
+true	行く	行きやがる	v5	-やがる
+true	行く	行きやがって	v5	-やがる|-て
+true	行く	行きやがった	v5	-やがる|-た
+true	行く	行きやがれ	v5	-やがる|imperative
+true	行く	行きやしない	v5	-やしない
+true	行く	行きやしません	v5	-やしません
+true	行く	行きますまい	v5	-ます|-まい
+true	行く	行きましたら	v5	-ます|-たら
+true	行く	行きますれば	v5	-ます|-ば
+true	行く	行きませんかった	v5	-ます|negative|-た
+true	泳ぐ	泳ぐ	v5	
+true	泳ぐ	泳ぎます	v5	-ます
+true	泳ぐ	泳いだ	v5	-た
+true	泳ぐ	泳ぎました	v5	-ます|-た
+true	泳ぐ	泳いで	v5	-て
+true	泳ぐ	泳げる	v5	potential
+true	泳ぐ	泳がれる	v5	passive
+true	泳ぐ	泳がせる	v5	causative
+true	泳ぐ	泳がす	v5	short causative
+true	泳ぐ	泳がします	v5	short causative|-ます
+true	泳ぐ	泳がせられる	v5	causative|potential or passive
+true	泳ぐ	泳げ	v5	imperative
+true	泳ぐ	泳がない	v5	negative
+true	泳ぐ	泳ぎません	v5	-ます|negative
+true	泳ぐ	泳がなかった	v5	negative|-た
+true	泳ぐ	泳ぎませんでした	v5	-ます|negative|-た
+true	泳ぐ	泳がなくて	v5	negative|-て
+true	泳ぐ	泳げない	v5	potential|negative
+true	泳ぐ	泳がれない	v5	passive|negative
+true	泳ぐ	泳がせない	v5	causative|negative
+true	泳ぐ	泳がさない	v5	short causative|negative
+true	泳ぐ	泳がせられない	v5	causative|potential or passive|negative
+true	泳ぐ	泳ぎまして	v5	-ます|-て
+true	泳ぐ	泳げば	v5	-ば
+true	泳ぐ	泳ぎゃ	v5	-ば|-ゃ
+true	泳ぐ	泳いじゃ	v5	-ちゃ
+true	泳ぐ	泳いじゃう	v5	-ちゃう
+true	泳ぐ	泳いじまう	v5	-ちまう
+true	泳ぐ	泳ぎなさい	v5	-なさい
+true	泳ぐ	泳ぎそう	v5	-そう
+true	泳ぐ	泳ぎさう	v5	-そう
+true	泳ぐ	泳ぎすぎる	v5	-すぎる
+true	泳ぐ	泳ぎ過ぎる	v5	-過ぎる
+true	泳ぐ	泳ぎたい	v5	-たい
+true	泳ぐ	泳ぎたがる	v5	-たい|-がる
+true	泳ぐ	泳いだら	v5	-たら
+true	泳ぐ	泳いだり	v5	-たり
+true	泳ぐ	泳がず	v5	-ず
+true	泳ぐ	泳がぬ	v5	-ぬ
+true	泳ぐ	泳がん	v5	-ん
+true	泳ぐ	泳がんかった	v5	-ん|-た
+true	泳ぐ	泳がんばかり	v5	-んばかり
+true	泳ぐ	泳がんとする	v5	-んとする
+true	泳ぐ	泳がざる	v5	-ざる
+true	泳ぐ	泳がねば	v5	-ねば
+true	泳ぐ	泳がにゃ	v5	-ねば|-ゃ
+true	泳ぐ	泳ぎ	v5	continuative
+true	泳ぐ	泳ぎましょう	v5	-ます|volitional
+true	泳ぐ	泳ぎませう	v5	-ます|volitional
+true	泳ぐ	泳ぎましょっか	v5	-ます|volitional slang
+true	泳ぐ	泳ごう	v5	volitional
+true	泳ぐ	泳がう	v5	volitional
+true	泳ぐ	泳ごっか	v5	volitional slang
+true	泳ぐ	泳ぐまい	v5	-まい
+true	泳ぐ	泳がされる	v5	short causative|passive
+true	泳ぐ	泳いでおく	v5	-て|-おく
+true	泳ぐ	泳いどく	v5	-て|-おく
+true	泳ぐ	泳がないでおく	v5	negative|-おく
+true	泳ぐ	泳がないどく	v5	negative|-おく
+true	泳ぐ	泳いでいる	v5	-て|-いる
+true	泳ぐ	泳いでゐる	v5	-て|-いる
+true	泳ぐ	泳いでおる	v5	-て|-いる
+true	泳ぐ	泳いでる	v5	-て|-いる
+true	泳ぐ	泳いでしまう	v5	-て|-しまう
+true	泳ぐ	泳ぎやがる	v5	-やがる
+true	泳ぐ	泳ぎやがって	v5	-やがる|-て
+true	泳ぐ	泳ぎやがった	v5	-やがる|-た
+true	泳ぐ	泳ぎやがれ	v5	-やがる|imperative
+true	泳ぐ	泳ぎやしない	v5	-やしない
+true	泳ぐ	泳ぎやしません	v5	-やしません
+true	泳ぐ	泳ぎますまい	v5	-ます|-まい
+true	泳ぐ	泳ぎましたら	v5	-ます|-たら
+true	泳ぐ	泳ぎますれば	v5	-ます|-ば
+true	泳ぐ	泳ぎませんかった	v5	-ます|negative|-た
+true	話す	話す	v5	
+true	話す	話します	v5	-ます
+true	話す	話した	v5	-た
+true	話す	話しました	v5	-ます|-た
+true	話す	話して	v5	-て
+true	話す	話せる	v5	potential
+true	話す	話される	v5	passive
+true	話す	話させる	v5	causative
+true	話す	話さす	v5	short causative
+true	話す	話さします	v5	short causative|-ます
+true	話す	話させられる	v5	causative|potential or passive
+true	話す	話せ	v5	imperative
+true	話す	話さない	v5	negative
+true	話す	話しません	v5	-ます|negative
+true	話す	話さなかった	v5	negative|-た
+true	話す	話しませんでした	v5	-ます|negative|-た
+true	話す	話さなくて	v5	negative|-て
+true	話す	話せない	v5	potential|negative
+true	話す	話されない	v5	passive|negative
+true	話す	話させない	v5	causative|negative
+true	話す	話ささない	v5	short causative|negative
+true	話す	話させられない	v5	causative|potential or passive|negative
+true	話す	話しまして	v5	-ます|-て
+true	話す	話せば	v5	-ば
+true	話す	話しゃ	v5	-ば|-ゃ
+true	話す	話しちゃ	v5	-ちゃ
+true	話す	話しちゃう	v5	-ちゃう
+true	話す	話しちまう	v5	-ちまう
+true	話す	話しなさい	v5	-なさい
+true	話す	話しそう	v5	-そう
+true	話す	話しさう	v5	-そう
+true	話す	話しすぎる	v5	-すぎる
+true	話す	話し過ぎる	v5	-過ぎる
+true	話す	話したい	v5	-たい
+true	話す	話したがる	v5	-たい|-がる
+true	話す	話したら	v5	-たら
+true	話す	話したり	v5	-たり
+true	話す	話さず	v5	-ず
+true	話す	話さぬ	v5	-ぬ
+true	話す	話さん	v5	-ん
+true	話す	話さんかった	v5	-ん|-た
+true	話す	話さんばかり	v5	-んばかり
+true	話す	話さんとする	v5	-んとする
+true	話す	話さざる	v5	-ざる
+true	話す	話さねば	v5	-ねば
+true	話す	話さにゃ	v5	-ねば|-ゃ
+true	話す	話し	v5	continuative
+true	話す	話しましょう	v5	-ます|volitional
+true	話す	話しませう	v5	-ます|volitional
+true	話す	話しましょっか	v5	-ます|volitional slang
+true	話す	話そう	v5	volitional
+true	話す	話さう	v5	volitional
+true	話す	話そっか	v5	volitional slang
+true	話す	話すまい	v5	-まい
+true	話す	話しておく	v5	-て|-おく
+true	話す	話しとく	v5	-て|-おく
+true	話す	話さないでおく	v5	negative|-おく
+true	話す	話さないどく	v5	negative|-おく
+true	話す	話している	v5	-て|-いる
+true	話す	話してゐる	v5	-て|-いる
+true	話す	話しておる	v5	-て|-いる
+true	話す	話してる	v5	-て|-いる
+true	話す	話しとる	v5	-て|-いる
+true	話す	話してしまう	v5	-て|-しまう
+true	話す	話しやがる	v5	-やがる
+true	話す	話しやがって	v5	-やがる|-て
+true	話す	話しやがった	v5	-やがる|-た
+true	話す	話しやがれ	v5	-やがる|imperative
+true	話す	話しやしない	v5	-やしない
+true	話す	話しやしません	v5	-やしません
+true	増す	増せん	v5	potential|-ん
+true	増す	増せんかった	v5	potential|-ん|-た
+true	増す	増せんばかり	v5	potential|-んばかり
+true	増す	増せんとする	v5	potential|-んとする
+true	話す	話しますまい	v5	-ます|-まい
+true	話す	話しましたら	v5	-ます|-たら
+true	話す	話しますれば	v5	-ます|-ば
+true	話す	話しませんかった	v5	-ます|negative|-た
+true	待つ	待つ	v5	
+true	待つ	待ちます	v5	-ます
+true	待つ	待った	v5	-た
+true	待つ	待ちました	v5	-ます|-た
+true	待つ	待って	v5	-て
+true	待つ	待てる	v5	potential
+true	待つ	待たれる	v5	passive
+true	待つ	待たせる	v5	causative
+true	待つ	待たす	v5	short causative
+true	待つ	待たします	v5	short causative|-ます
+true	待つ	待たせられる	v5	causative|potential or passive
+true	待つ	待て	v5	imperative
+true	待つ	待たない	v5	negative
+true	待つ	待ちません	v5	-ます|negative
+true	待つ	待たなかった	v5	negative|-た
+true	待つ	待ちませんでした	v5	-ます|negative|-た
+true	待つ	待たなくて	v5	negative|-て
+true	待つ	待てない	v5	potential|negative
+true	待つ	待たれない	v5	passive|negative
+true	待つ	待たせない	v5	causative|negative
+true	待つ	待たさない	v5	short causative|negative
+true	待つ	待たせられない	v5	causative|potential or passive|negative
+true	待つ	待ちまして	v5	-ます|-て
+true	待つ	待てば	v5	-ば
+true	待つ	待ちゃ	v5	-ば|-ゃ
+true	待つ	待っちゃ	v5	-ちゃ
+true	待つ	待っちゃう	v5	-ちゃう
+true	待つ	待っちまう	v5	-ちまう
+true	待つ	待ちなさい	v5	-なさい
+true	待つ	待ちそう	v5	-そう
+true	待つ	待ちさう	v5	-そう
+true	待つ	待ちすぎる	v5	-すぎる
+true	待つ	待ち過ぎる	v5	-過ぎる
+true	待つ	待ちたい	v5	-たい
+true	待つ	待ちたがる	v5	-たい|-がる
+true	待つ	待ったら	v5	-たら
+true	待つ	待ったり	v5	-たり
+true	待つ	待たず	v5	-ず
+true	待つ	待たぬ	v5	-ぬ
+true	待つ	待たん	v5	-ん
+true	待つ	待たんかった	v5	-ん|-た
+true	待つ	待たんばかり	v5	-んばかり
+true	待つ	待たんとする	v5	-んとする
+true	待つ	待たざる	v5	-ざる
+true	待つ	待たねば	v5	-ねば
+true	待つ	待たにゃ	v5	-ねば|-ゃ
+true	待つ	待ち	v5	continuative
+true	待つ	待ちましょう	v5	-ます|volitional
+true	待つ	待ちませう	v5	-ます|volitional
+true	待つ	待ちましょっか	v5	-ます|volitional slang
+true	待つ	待とう	v5	volitional
+true	待つ	待たう	v5	volitional
+true	待つ	待とっか	v5	volitional slang
+true	待つ	待つまい	v5	-まい
+true	待つ	待たされる	v5	short causative|passive
+true	待つ	待っておく	v5	-て|-おく
+true	待つ	待っとく	v5	-て|-おく
+true	待つ	待たないでおく	v5	negative|-おく
+true	待つ	待たないどく	v5	negative|-おく
+true	待つ	待っている	v5	-て|-いる
+true	待つ	待ってゐる	v5	-て|-いる
+true	待つ	待っておる	v5	-て|-いる
+true	待つ	待ってる	v5	-て|-いる
+true	待つ	待っとる	v5	-て|-いる
+true	待つ	待ってしまう	v5	-て|-しまう
+true	待つ	待ちやがる	v5	-やがる
+true	待つ	待ちやがって	v5	-やがる|-て
+true	待つ	待ちやがった	v5	-やがる|-た
+true	待つ	待ちやがれ	v5	-やがる|imperative
+true	待つ	待ちやしない	v5	-やしない
+true	待つ	待ちやしません	v5	-やしません
+true	待つ	待ちますまい	v5	-ます|-まい
+true	待つ	待ちましたら	v5	-ます|-たら
+true	待つ	待ちますれば	v5	-ます|-ば
+true	待つ	待ちませんかった	v5	-ます|negative|-た
+true	死ぬ	死ぬ	v5	
+true	死ぬ	死にます	v5	-ます
+true	死ぬ	死んだ	v5	-た
+true	死ぬ	死にました	v5	-ます|-た
+true	死ぬ	死んで	v5	-て
+true	死ぬ	死ねる	v5	potential
+true	死ぬ	死なれる	v5	passive
+true	死ぬ	死なせる	v5	causative
+true	死ぬ	死なす	v5	short causative
+true	死ぬ	死なします	v5	short causative|-ます
+true	死ぬ	死なせられる	v5	causative|potential or passive
+true	死ぬ	死ね	v5	imperative
+true	死ぬ	死なない	v5	negative
+true	死ぬ	死にません	v5	-ます|negative
+true	死ぬ	死ななかった	v5	negative|-た
+true	死ぬ	死にませんでした	v5	-ます|negative|-た
+true	死ぬ	死ななくて	v5	negative|-て
+true	死ぬ	死ねない	v5	potential|negative
+true	死ぬ	死なれない	v5	passive|negative
+true	死ぬ	死なせない	v5	causative|negative
+true	死ぬ	死なさない	v5	short causative|negative
+true	死ぬ	死なせられない	v5	causative|potential or passive|negative
+true	死ぬ	死にまして	v5	-ます|-て
+true	死ぬ	死ねば	v5	-ば
+true	死ぬ	死にゃ	v5	-ば|-ゃ
+true	死ぬ	死んじゃ	v5	-ちゃ
+true	死ぬ	死んじゃう	v5	-ちゃう
+true	死ぬ	死んじまう	v5	-ちまう
+true	死ぬ	死になさい	v5	-なさい
+true	死ぬ	死にそう	v5	-そう
+true	死ぬ	死にさう	v5	-そう
+true	死ぬ	死にすぎる	v5	-すぎる
+true	死ぬ	死に過ぎる	v5	-過ぎる
+true	死ぬ	死にたい	v5	-たい
+true	死ぬ	死にたがる	v5	-たい|-がる
+true	死ぬ	死んだら	v5	-たら
+true	死ぬ	死んだり	v5	-たり
+true	死ぬ	死なず	v5	-ず
+true	死ぬ	死なぬ	v5	-ぬ
+true	死ぬ	死なん	v5	-ん
+true	死ぬ	死なんかった	v5	-ん|-た
+true	死ぬ	死なんばかり	v5	-んばかり
+true	死ぬ	死なんとする	v5	-んとする
+true	死ぬ	死なざる	v5	-ざる
+true	死ぬ	死なねば	v5	-ねば
+true	死ぬ	死なにゃ	v5	-ねば|-ゃ
+true	死ぬ	死に	v5	continuative
+true	死ぬ	死にましょう	v5	-ます|volitional
+true	死ぬ	死にませう	v5	-ます|volitional
+true	死ぬ	死にましょっか	v5	-ます|volitional slang
+true	死ぬ	死のう	v5	volitional
+true	死ぬ	死なう	v5	volitional
+true	死ぬ	死のっか	v5	volitional slang
+true	死ぬ	死ぬまい	v5	-まい
+true	死ぬ	死なされる	v5	short causative|passive
+true	死ぬ	死んでおく	v5	-て|-おく
+true	死ぬ	死んどく	v5	-て|-おく
+true	死ぬ	死なないでおく	v5	negative|-おく
+true	死ぬ	死なないどく	v5	negative|-おく
+true	死ぬ	死んでいる	v5	-て|-いる
+true	死ぬ	死んでゐる	v5	-て|-いる
+true	死ぬ	死んでおる	v5	-て|-いる
+true	死ぬ	死んでる	v5	-て|-いる
+true	死ぬ	死んでしまう	v5	-て|-しまう
+true	死ぬ	死にやがる	v5	-やがる
+true	死ぬ	死にやがって	v5	-やがる|-て
+true	死ぬ	死にやがった	v5	-やがる|-た
+true	死ぬ	死にやがれ	v5	-やがる|imperative
+true	死ぬ	死にやしない	v5	-やしない
+true	死ぬ	死にやしません	v5	-やしません
+true	死ぬ	死にますまい	v5	-ます|-まい
+true	死ぬ	死にましたら	v5	-ます|-たら
+true	死ぬ	死にますれば	v5	-ます|-ば
+true	死ぬ	死にませんかった	v5	-ます|negative|-た
+true	遊ぶ	遊ぶ	v5	
+true	遊ぶ	遊びます	v5	-ます
+true	遊ぶ	遊んだ	v5	-た
+true	遊ぶ	遊びました	v5	-ます|-た
+true	遊ぶ	遊んで	v5	-て
+true	遊ぶ	遊べる	v5	potential
+true	遊ぶ	遊ばれる	v5	passive
+true	遊ぶ	遊ばせる	v5	causative
+true	遊ぶ	遊ばす	v5	short causative
+true	遊ぶ	遊ばします	v5	short causative|-ます
+true	遊ぶ	遊ばせられる	v5	causative|potential or passive
+true	遊ぶ	遊べ	v5	imperative
+true	遊ぶ	遊ばない	v5	negative
+true	遊ぶ	遊びません	v5	-ます|negative
+true	遊ぶ	遊ばなかった	v5	negative|-た
+true	遊ぶ	遊びませんでした	v5	-ます|negative|-た
+true	遊ぶ	遊ばなくて	v5	negative|-て
+true	遊ぶ	遊べない	v5	potential|negative
+true	遊ぶ	遊ばれない	v5	passive|negative
+true	遊ぶ	遊ばせない	v5	causative|negative
+true	遊ぶ	遊ばさない	v5	short causative|negative
+true	遊ぶ	遊ばせられない	v5	causative|potential or passive|negative
+true	遊ぶ	遊びまして	v5	-ます|-て
+true	遊ぶ	遊べば	v5	-ば
+true	遊ぶ	遊びゃ	v5	-ば|-ゃ
+true	遊ぶ	遊んじゃ	v5	-ちゃ
+true	遊ぶ	遊んじゃう	v5	-ちゃう
+true	遊ぶ	遊んじまう	v5	-ちまう
+true	遊ぶ	遊びなさい	v5	-なさい
+true	遊ぶ	遊びそう	v5	-そう
+true	遊ぶ	遊びさう	v5	-そう
+true	遊ぶ	遊びすぎる	v5	-すぎる
+true	遊ぶ	遊び過ぎる	v5	-過ぎる
+true	遊ぶ	遊びたい	v5	-たい
+true	遊ぶ	遊びたがる	v5	-たい|-がる
+true	遊ぶ	遊んだら	v5	-たら
+true	遊ぶ	遊んだり	v5	-たり
+true	遊ぶ	遊ばず	v5	-ず
+true	遊ぶ	遊ばぬ	v5	-ぬ
+true	遊ぶ	遊ばん	v5	-ん
+true	遊ぶ	遊ばんかった	v5	-ん|-た
+true	遊ぶ	遊ばんばかり	v5	-んばかり
+true	遊ぶ	遊ばんとする	v5	-んとする
+true	遊ぶ	遊ばざる	v5	-ざる
+true	遊ぶ	遊ばねば	v5	-ねば
+true	遊ぶ	遊ばにゃ	v5	-ねば|-ゃ
+true	遊ぶ	遊び	v5	continuative
+true	遊ぶ	遊びましょう	v5	-ます|volitional
+true	遊ぶ	遊びませう	v5	-ます|volitional
+true	遊ぶ	遊びましょっか	v5	-ます|volitional slang
+true	遊ぶ	遊ぼう	v5	volitional
+true	遊ぶ	遊ばう	v5	volitional
+true	遊ぶ	遊ぼっか	v5	volitional slang
+true	遊ぶ	遊ぶまい	v5	-まい
+true	遊ぶ	遊ばされる	v5	short causative|passive
+true	遊ぶ	遊んでおく	v5	-て|-おく
+true	遊ぶ	遊んどく	v5	-て|-おく
+true	遊ぶ	遊んでおく	v5	-て|-おく
+true	遊ぶ	遊ばないでおく	v5	negative|-おく
+true	遊ぶ	遊んでいる	v5	-て|-いる
+true	遊ぶ	遊んでゐる	v5	-て|-いる
+true	遊ぶ	遊んでおる	v5	-て|-いる
+true	遊ぶ	遊んでる	v5	-て|-いる
+true	遊ぶ	遊んでしまう	v5	-て|-しまう
+true	遊ぶ	遊びやがる	v5	-やがる
+true	遊ぶ	遊びやがって	v5	-やがる|-て
+true	遊ぶ	遊びやがった	v5	-やがる|-た
+true	遊ぶ	遊びやがれ	v5	-やがる|imperative
+true	遊ぶ	遊びやしない	v5	-やしない
+true	遊ぶ	遊びやしません	v5	-やしません
+true	遊ぶ	遊びますまい	v5	-ます|-まい
+true	遊ぶ	遊びましたら	v5	-ます|-たら
+true	遊ぶ	遊びますれば	v5	-ます|-ば
+true	遊ぶ	遊びませんかった	v5	-ます|negative|-た
+true	飲む	飲む	v5	
+true	飲む	飲みます	v5	-ます
+true	飲む	飲んだ	v5	-た
+true	飲む	飲みました	v5	-ます|-た
+true	飲む	飲んで	v5	-て
+true	飲む	飲める	v5	potential
+true	飲む	飲まれる	v5	passive
+true	飲む	飲ませる	v5	causative
+true	飲む	飲ます	v5	short causative
+true	飲む	飲まします	v5	short causative|-ます
+true	飲む	飲ませられる	v5	causative|potential or passive
+true	飲む	飲め	v5	imperative
+true	飲む	飲まない	v5	negative
+true	飲む	飲みません	v5	-ます|negative
+true	飲む	飲まなかった	v5	negative|-た
+true	飲む	飲みませんでした	v5	-ます|negative|-た
+true	飲む	飲まなくて	v5	negative|-て
+true	飲む	飲めない	v5	potential|negative
+true	飲む	飲まれない	v5	passive|negative
+true	飲む	飲ませない	v5	causative|negative
+true	飲む	飲まさない	v5	short causative|negative
+true	飲む	飲ませられない	v5	causative|potential or passive|negative
+true	飲む	飲みまして	v5	-ます|-て
+true	飲む	飲めば	v5	-ば
+true	飲む	飲みゃ	v5	-ば|-ゃ
+true	飲む	飲んじゃ	v5	-ちゃ
+true	飲む	飲んじゃう	v5	-ちゃう
+true	飲む	飲んじまう	v5	-ちまう
+true	飲む	飲みなさい	v5	-なさい
+true	飲む	飲みそう	v5	-そう
+true	飲む	飲みさう	v5	-そう
+true	飲む	飲みすぎる	v5	-すぎる
+true	飲む	飲み過ぎる	v5	-過ぎる
+true	飲む	飲みたい	v5	-たい
+true	飲む	飲みたがる	v5	-たい|-がる
+true	飲む	飲んだら	v5	-たら
+true	飲む	飲んだり	v5	-たり
+true	飲む	飲まず	v5	-ず
+true	飲む	飲まぬ	v5	-ぬ
+true	飲む	飲まん	v5	-ん
+true	飲む	飲まんかった	v5	-ん|-た
+true	飲む	飲まんばかり	v5	-んばかり
+true	飲む	飲まんとする	v5	-んとする
+true	飲む	飲まざる	v5	-ざる
+true	飲む	飲まねば	v5	-ねば
+true	飲む	飲まにゃ	v5	-ねば|-ゃ
+true	飲む	飲み	v5	continuative
+true	飲む	飲みましょう	v5	-ます|volitional
+true	飲む	飲みませう	v5	-ます|volitional
+true	飲む	飲みましょっか	v5	-ます|volitional slang
+true	飲む	飲もう	v5	volitional
+true	飲む	飲まう	v5	volitional
+true	飲む	飲もっか	v5	volitional slang
+true	飲む	飲むまい	v5	-まい
+true	飲む	飲まされる	v5	short causative|passive
+true	飲む	飲んでおく	v5	-て|-おく
+true	飲む	飲んどく	v5	-て|-おく
+true	飲む	飲まないでおく	v5	negative|-おく
+true	飲む	飲まないどく	v5	negative|-おく
+true	飲む	飲んでいる	v5	-て|-いる
+true	飲む	飲んでゐる	v5	-て|-いる
+true	飲む	飲んでおる	v5	-て|-いる
+true	飲む	飲んでる	v5	-て|-いる
+true	飲む	飲んでしまう	v5	-て|-しまう
+true	飲む	飲みやがる	v5	-やがる
+true	飲む	飲みやがって	v5	-やがる|-て
+true	飲む	飲みやがった	v5	-やがる|-た
+true	飲む	飲みやがれ	v5	-やがる|imperative
+true	飲む	飲みやしない	v5	-やしない
+true	飲む	飲みやしません	v5	-やしません
+true	飲む	飲みますまい	v5	-ます|-まい
+true	飲む	飲みましたら	v5	-ます|-たら
+true	飲む	飲みますれば	v5	-ます|-ば
+true	飲む	飲みませんかった	v5	-ます|negative|-た
+true	作る	作る	v5	
+true	作る	作ります	v5	-ます
+true	作る	作った	v5	-た
+true	作る	作りました	v5	-ます|-た
+true	作る	作って	v5	-て
+true	作る	作れる	v5	potential
+true	作る	作られる	v5	passive
+true	作る	作らせる	v5	causative
+true	作る	作らす	v5	short causative
+true	作る	作らします	v5	short causative|-ます
+true	作る	作らせられる	v5	causative|potential or passive
+true	作る	作れ	v5	imperative
+true	作る	作らない	v5	negative
+true	作る	作りません	v5	-ます|negative
+true	作る	作らなかった	v5	negative|-た
+true	作る	作りませんでした	v5	-ます|negative|-た
+true	作る	作らなくて	v5	negative|-て
+true	作る	作れない	v5	potential|negative
+true	作る	作られない	v5	passive|negative
+true	作る	作らせない	v5	causative|negative
+true	作る	作らさない	v5	short causative|negative
+true	作る	作らせられない	v5	causative|potential or passive|negative
+true	作る	作りまして	v5	-ます|-て
+true	作る	作れば	v5	-ば
+true	作る	作りゃ	v5	-ば|-ゃ
+true	作る	作っちゃ	v5	-ちゃ
+true	作る	作っちゃう	v5	-ちゃう
+true	作る	作っちまう	v5	-ちまう
+true	作る	作りなさい	v5	-なさい
+true	作る	作りそう	v5	-そう
+true	作る	作りさう	v5	-そう
+true	作る	作りすぎる	v5	-すぎる
+true	作る	作り過ぎる	v5	-過ぎる
+true	作る	作りたい	v5	-たい
+true	作る	作りたがる	v5	-たい|-がる
+true	作る	作ったら	v5	-たら
+true	作る	作ったり	v5	-たり
+true	作る	作らず	v5	-ず
+true	作る	作らぬ	v5	-ぬ
+true	作る	作らん	v5	-ん
+true	作る	作らんかった	v5	-ん|-た
+true	作る	作らざる	v5	-ざる
+true	作る	作らねば	v5	-ねば
+true	作る	作らにゃ	v5	-ねば|-ゃ
+true	作る	作り	v5	continuative
+true	作る	作りましょう	v5	-ます|volitional
+true	作る	作りませう	v5	-ます|volitional
+true	作る	作りましょっか	v5	-ます|volitional slang
+true	作る	作ろう	v5	volitional
+true	作る	作らう	v5	volitional
+true	作る	作ろっか	v5	volitional slang
+true	作る	作るまい	v5	-まい
+true	作る	作らされる	v5	short causative|passive
+true	作る	作っておく	v5	-て|-おく
+true	作る	作っとく	v5	-て|-おく
+true	作る	作らないでおく	v5	negative|-おく
+true	作る	作らないどく	v5	negative|-おく
+true	作る	作っている	v5	-て|-いる
+true	作る	作ってゐる	v5	-て|-いる
+true	作る	作っておる	v5	-て|-いる
+true	作る	作ってる	v5	-て|-いる
+true	作る	作っとる	v5	-て|-いる
+true	作る	作ってしまう	v5	-て|-しまう
+true	作る	作りやがる	v5	-やがる
+true	作る	作りやがって	v5	-やがる|-て
+true	作る	作りやがった	v5	-やがる|-た
+true	作る	作りやがれ	v5	-やがる|imperative
+true	作る	作りやしない	v5	-やしない
+true	作る	作りやしません	v5	-やしません
+true	作る	作りますまい	v5	-ます|-まい
+true	作る	作りましたら	v5	-ます|-たら
+true	作る	作りますれば	v5	-ます|-ば
+true	作る	作りませんかった	v5	-ます|negative|-た
+true	いらっしゃる	いらっしゃいます	v5	-ます
+true	ござる	ございました	v5	-ます|-た
+true	なさる	なさいます	v5	-ます
+true	くださる	くださいます	v5	-ます
+true	下さる	下さいます	v5	-ます
+true	おっしゃる	おっしゃいました	v5	-ます|-た
+true	仰る	仰いました	v5	-ます|-た
+true	仰有る	仰有いました	v5	-ます|-た
+true	いらっしゃる	いらっしゃいません	v5	-ます|negative
+true	為る	為る	vs	
+true	為る	為ます	vs	-ます
+true	為る	為た	vs	-た
+true	為る	為ました	vs	-ます|-た
+true	為る	為て	vs	-て
+true	為る	為られる	vs	potential or passive
+true	為る	為れる	vs	passive
+true	為る	為せる	vs	causative
+true	為る	為させる	vs	causative
+true	為る	為す	vs	short causative
+true	為る	為します	vs	short causative|-ます
+true	為る	為せられる	vs	causative|potential or passive
+true	為る	為させられる	vs	causative|potential or passive
+true	為る	為ろ	vs	imperative
+true	為る	為ない	vs	negative
+true	為る	為ません	vs	-ます|negative
+true	為る	為なかった	vs	negative|-た
+true	為る	為ませんでした	vs	-ます|negative|-た
+true	為る	為なくて	vs	negative|-て
+true	為る	為られない	vs	potential or passive|negative
+true	為る	為れない	vs	passive|negative
+true	為る	為せない	vs	causative|negative
+true	為る	為させない	vs	causative|negative
+true	為る	為さない	vs	short causative|negative
+true	為る	為せられない	vs	causative|potential or passive|negative
+true	為る	為させられない	vs	causative|potential or passive|negative
+true	為る	為まして	vs	-ます|-て
+true	為る	為れば	vs	-ば
+true	為る	為りゃ	vs	-ば|-ゃ
+true	為る	為ちゃ	vs	-ちゃ
+true	為る	為ちゃう	vs	-ちゃう
+true	為る	為ちまう	vs	-ちまう
+true	為る	為なさい	vs	-なさい
+true	為る	為そう	vs	-そう
+true	為る	為さう	vs	-そう
+true	為る	為すぎる	vs	-すぎる
+true	為る	為過ぎる	vs	-過ぎる
+true	為る	為たい	vs	-たい
+true	為る	為たがる	vs	-たい|-がる
+true	為る	為たら	vs	-たら
+true	為る	為たり	vs	-たり
+true	為る	為ず	vs	-ず
+true	為る	為ぬ	vs	-ぬ
+true	為る	為ん	vs	-ん
+true	為る	為んかった	vs	-ん|-た
+true	為る	為んばかり	vs	-んばかり
+true	為る	為んとする	vs	-んとする
+true	為る	為ざる	vs	-ざる
+true	為る	為ねば	vs	-ねば
+true	為る	為にゃ	vs	-ねば|-ゃ
+true	為る	為ましょう	vs	-ます|volitional
+true	為る	為ませう	vs	-ます|volitional
+true	為る	為ましょっか	vs	-ます|volitional slang
+true	為る	為よう	vs	volitional
+true	為る	為やう	vs	volitional
+true	為る	為よっか	vs	volitional slang
+true	為る	為るまい	vs	-まい
+true	為る	為まい	vs	-まい
+true	為る	為ておく	vs	-て|-おく
+true	為る	為とく	vs	-て|-おく
+true	為る	為ないでおく	vs	negative|-おく
+true	為る	為ないどく	vs	negative|-おく
+true	為る	為ている	vs	-て|-いる
+true	為る	為てゐる	vs	-て|-いる
+true	為る	為ておる	vs	-て|-いる
+true	為る	為てる	vs	-て|-いる
+true	為る	為とる	vs	-て|-いる
+true	為る	為てしまう	vs	-て|-しまう
+true	為る	為ますまい	vs	-ます|-まい
+true	為る	為ましたら	vs	-ます|-たら
+true	為る	為ますれば	vs	-ます|-ば
+true	為る	為ませんかった	vs	-ます|negative|-た
+true	する	する	vs	
+true	する	します	vs	-ます
+true	する	した	vs	-た
+true	する	しました	vs	-ます|-た
+true	する	して	vs	-て
+true	する	できる	vs	potential
+true	する	出来る	vs	potential
+true	する	せられる	vs	potential or passive
+true	する	される	vs	passive
+true	する	させる	vs	causative
+true	する	せさせる	vs	causative
+true	する	さす	vs	short causative
+true	する	さします	vs	short causative|-ます
+true	する	させられる	vs	causative|potential or passive
+true	する	せさせられる	vs	causative|potential or passive
+true	する	しろ	vs	imperative
+true	する	しない	vs	negative
+true	する	しません	vs	-ます|negative
+true	する	しなかった	vs	negative|-た
+true	する	しませんでした	vs	-ます|negative|-た
+true	する	しなくて	vs	negative|-て
+true	する	せられない	vs	potential or passive|negative
+true	する	されない	vs	passive|negative
+true	する	させない	vs	causative|negative
+true	する	せさせない	vs	causative|negative
+true	する	ささない	vs	short causative|negative
+true	する	させられない	vs	causative|potential or passive|negative
+true	する	せさせられない	vs	causative|potential or passive|negative
+true	する	しまして	vs	-ます|-て
+true	する	すれば	vs	-ば
+true	する	すりゃ	vs	-ば|-ゃ
+true	する	しちゃ	vs	-ちゃ
+true	する	しちゃう	vs	-ちゃう
+true	する	しちまう	vs	-ちまう
+true	する	しなさい	vs	-なさい
+true	する	しそう	vs	-そう
+true	する	しさう	vs	-そう
+true	する	しすぎる	vs	-すぎる
+true	する	し過ぎる	vs	-過ぎる
+true	する	したい	vs	-たい
+true	する	したがる	vs	-たい|-がる
+true	する	したら	vs	-たら
+true	する	したり	vs	-たり
+true	する	せず	vs	-ず
+true	する	せぬ	vs	-ぬ
+true	する	せん	vs	-ん
+true	する	せんかった	vs	-ん|-た
+true	する	せんばかり	vs	-んばかり
+true	する	せんとする	vs	-んとする
+true	する	せざる	vs	-ざる
+true	する	せねば	vs	-ねば
+true	する	せにゃ	vs	-ねば|-ゃ
+true	する	し	vs	continuative
+true	する	しましょう	vs	-ます|volitional
+true	する	しませう	vs	-ます|volitional
+true	する	しましょっか	vs	-ます|volitional slang
+true	する	しよう	vs	volitional
+true	する	しやう	vs	volitional
+true	する	しよっか	vs	volitional slang
+true	する	するまい	vs	-まい
+true	する	しまい	vs	-まい
+true	する	しなきゃ	vs	negative|-ば|-ゃ
+true	する	しておく	vs	-て|-おく
+true	する	しとく	vs	-て|-おく
+true	する	しないでおく	vs	negative|-おく
+true	する	しないどく	vs	negative|-おく
+true	する	している	vs	-て|-いる
+true	する	してゐる	vs	-て|-いる
+true	する	しておる	vs	-て|-いる
+true	する	してる	vs	-て|-いる
+true	する	しとる	vs	-て|-いる
+true	する	してしまう	vs	-て|-しまう
+true	する	しやがる	vs	-やがる
+true	する	しやがって	vs	-やがる|-て
+true	する	しやがった	vs	-やがる|-た
+true	する	しやがれ	vs	-やがる|imperative
+true	する	しやしない	vs	-やしない
+true	する	しやしません	vs	-やしません
+true	為る	為やしない	vs	-やしない
+true	為る	為やしません	vs	-やしません
+true	する	しますまい	vs	-ます|-まい
+true	する	しましたら	vs	-ます|-たら
+true	する	しますれば	vs	-ます|-ば
+true	する	しませんかった	vs	-ます|negative|-た
+true	来る	来る	vk	
+true	来る	来ます	vk	-ます
+true	来る	来た	vk	-た
+true	来る	来ました	vk	-ます|-た
+true	来る	来て	vk	-て
+true	来る	来られる	vk	potential or passive
+true	来る	来られる	vk	potential or passive
+true	来る	来させる	vk	causative
+true	来る	来さす	vk	short causative
+true	来る	来さします	vk	short causative|-ます
+true	来る	来させられる	vk	causative|potential or passive
+true	来る	来い	vk	imperative
+true	来る	来ない	vk	negative
+true	来る	来ません	vk	-ます|negative
+true	来る	来なかった	vk	negative|-た
+true	来る	来ませんでした	vk	-ます|negative|-た
+true	来る	来なくて	vk	negative|-て
+true	来る	来られない	vk	potential or passive|negative
+true	来る	来られない	vk	potential or passive|negative
+true	来る	来させない	vk	causative|negative
+true	来る	来ささない	vk	short causative|negative
+true	来る	来させられない	vk	causative|potential or passive|negative
+true	来る	来まして	vk	-ます|-て
+true	来る	来れば	vk	-ば
+true	来る	来りゃ	vk	-ば|-ゃ
+true	来る	来ちゃ	vk	-ちゃ
+true	来る	来ちゃう	vk	-ちゃう
+true	来る	来ちまう	vk	-ちまう
+true	来る	来なさい	vk	-なさい
+true	来る	来そう	vk	-そう
+true	来る	来さう	vk	-そう
+true	来る	来すぎる	vk	-すぎる
+true	来る	来過ぎる	vk	-過ぎる
+true	来る	来たい	vk	-たい
+true	来る	来たがる	vk	-たい|-がる
+true	来る	来たら	vk	-たら
+true	来る	来たり	vk	-たり
+true	来る	来ず	vk	-ず
+true	来る	来ぬ	vk	-ぬ
+true	来る	来ん	vk	-ん
+true	来る	来んかった	vk	-ん|-た
+true	来る	来んばかり	vk	-んばかり
+true	来る	来んとする	vk	-んとする
+true	来る	来ざる	vk	-ざる
+true	来る	来ねば	vk	-ねば
+true	来る	来にゃ	vk	-ねば|-ゃ
+true	来る	来	vk	continuative
+true	来る	来ましょう	vk	-ます|volitional
+true	来る	来ませう	vk	-ます|volitional
+true	来る	来ましょっか	vk	-ます|volitional slang
+true	来る	来よう	vk	volitional
+true	来る	来やう	vk	volitional
+true	来る	来よっか	vk	volitional slang
+true	来る	来るまい	vk	-まい
+true	来る	来まい	vk	-まい
+true	来る	来ておく	vk	-て|-おく
+true	来る	来とく	vk	-て|-おく
+true	来る	来ないでおく	vk	negative|-おく
+true	来る	来ないどく	vk	negative|-おく
+true	来る	来ている	vk	-て|-いる
+true	来る	来てゐる	vk	-て|-いる
+true	来る	来ておる	vk	-て|-いる
+true	来る	来てる	vk	-て|-いる
+true	来る	来とる	vk	-て|-いる
+true	来る	来てしまう	vk	-て|-しまう
+true	来る	来ますまい	vk	-ます|-まい
+true	来る	来ましたら	vk	-ます|-たら
+true	来る	来ますれば	vk	-ます|-ば
+true	来る	来ませんかった	vk	-ます|negative|-た
+true	來る	來る	vk	
+true	來る	來ます	vk	-ます
+true	來る	來た	vk	-た
+true	來る	來ました	vk	-ます|-た
+true	來る	來て	vk	-て
+true	來る	來られる	vk	potential or passive
+true	來る	來られる	vk	potential or passive
+true	來る	來させる	vk	causative
+true	來る	來さす	vk	short causative
+true	來る	來さします	vk	short causative|-ます
+true	來る	來させられる	vk	causative|potential or passive
+true	來る	來い	vk	imperative
+true	來る	來ない	vk	negative
+true	來る	來ません	vk	-ます|negative
+true	來る	來なかった	vk	negative|-た
+true	來る	來ませんでした	vk	-ます|negative|-た
+true	來る	來なくて	vk	negative|-て
+true	來る	來られない	vk	potential or passive|negative
+true	來る	來られない	vk	potential or passive|negative
+true	來る	來させない	vk	causative|negative
+true	來る	來ささない	vk	short causative|negative
+true	來る	來させられない	vk	causative|potential or passive|negative
+true	來る	來まして	vk	-ます|-て
+true	來る	來れば	vk	-ば
+true	來る	來りゃ	vk	-ば|-ゃ
+true	來る	來ちゃ	vk	-ちゃ
+true	來る	來ちゃう	vk	-ちゃう
+true	來る	來ちまう	vk	-ちまう
+true	來る	來なさい	vk	-なさい
+true	來る	來そう	vk	-そう
+true	來る	來さう	vk	-そう
+true	來る	來すぎる	vk	-すぎる
+true	來る	來過ぎる	vk	-過ぎる
+true	來る	來たい	vk	-たい
+true	來る	來たがる	vk	-たい|-がる
+true	來る	來たら	vk	-たら
+true	來る	來たり	vk	-たり
+true	來る	來ず	vk	-ず
+true	來る	來ぬ	vk	-ぬ
+true	來る	來ん	vk	-ん
+true	來る	來んかった	vk	-ん|-た
+true	來る	來んばかり	vk	-んばかり
+true	來る	來んとする	vk	-んとする
+true	來る	來ざる	vk	-ざる
+true	來る	來ねば	vk	-ねば
+true	來る	來にゃ	vk	-ねば|-ゃ
+true	來る	來	vk	continuative
+true	來る	來ましょう	vk	-ます|volitional
+true	來る	來ませう	vk	-ます|volitional
+true	來る	來ましょっか	vk	-ます|volitional slang
+true	來る	來よう	vk	volitional
+true	來る	來やう	vk	volitional
+true	來る	來よっか	vk	volitional slang
+true	來る	來るまい	vk	-まい
+true	來る	來とく	vk	-て|-おく
+true	來る	來ておく	vk	-て|-おく
+true	來る	來とく	vk	-て|-おく
+true	來る	來ないでおく	vk	negative|-おく
+true	來る	來ないどく	vk	negative|-おく
+true	來る	來ている	vk	-て|-いる
+true	來る	來てゐる	vk	-て|-いる
+true	來る	來ておる	vk	-て|-いる
+true	來る	來てる	vk	-て|-いる
+true	來る	來とる	vk	-て|-いる
+true	來る	來てしまう	vk	-て|-しまう
+true	來る	來ますまい	vk	-ます|-まい
+true	來る	來ましたら	vk	-ます|-たら
+true	來る	來ますれば	vk	-ます|-ば
+true	來る	來ませんかった	vk	-ます|negative|-た
+true	くる	くる	vk	
+true	くる	きます	vk	-ます
+true	くる	きた	vk	-た
+true	くる	きました	vk	-ます|-た
+true	くる	きて	vk	-て
+true	くる	こられる	vk	potential or passive
+true	くる	こられる	vk	potential or passive
+true	くる	こさせる	vk	causative
+true	くる	こさす	vk	short causative
+true	くる	こさします	vk	short causative|-ます
+true	くる	こさせられる	vk	causative|potential or passive
+true	くる	こい	vk	imperative
+true	くる	こない	vk	negative
+true	くる	きません	vk	-ます|negative
+true	くる	こなかった	vk	negative|-た
+true	くる	きませんでした	vk	-ます|negative|-た
+true	くる	こなくて	vk	negative|-て
+true	くる	こられない	vk	potential or passive|negative
+true	くる	こられない	vk	potential or passive|negative
+true	くる	こさせない	vk	causative|negative
+true	くる	こささない	vk	short causative|negative
+true	くる	こさせられない	vk	causative|potential or passive|negative
+true	くる	きまして	vk	-ます|-て
+true	くる	くれば	vk	-ば
+true	くる	くりゃ	vk	-ば|-ゃ
+true	くる	きちゃ	vk	-ちゃ
+true	くる	きちゃう	vk	-ちゃう
+true	くる	きちまう	vk	-ちまう
+true	くる	きなさい	vk	-なさい
+true	くる	きそう	vk	-そう
+true	くる	きさう	vk	-そう
+true	くる	きすぎる	vk	-すぎる
+true	くる	き過ぎる	vk	-過ぎる
+true	くる	きたい	vk	-たい
+true	くる	きたがる	vk	-たい|-がる
+true	くる	きたら	vk	-たら
+true	くる	きたり	vk	-たり
+true	くる	こず	vk	-ず
+true	くる	こぬ	vk	-ぬ
+true	くる	こん	vk	-ん
+true	くる	こんかった	vk	-ん|-た
+true	くる	こんばかり	vk	-んばかり
+true	くる	こんとする	vk	-んとする
+true	くる	こざる	vk	-ざる
+true	くる	こねば	vk	-ねば
+true	くる	こにゃ	vk	-ねば|-ゃ
+true	くる	き	vk	continuative
+true	くる	きましょう	vk	-ます|volitional
+true	くる	きませう	vk	-ます|volitional
+true	くる	きましょっか	vk	-ます|volitional slang
+true	くる	こよう	vk	volitional
+true	くる	こやう	vk	volitional
+true	くる	こよっか	vk	volitional slang
+true	くる	くるまい	vk	-まい
+true	くる	こまい	vk	-まい
+true	くる	きておく	vk	-て|-おく
+true	くる	きとく	vk	-て|-おく
+true	くる	こないでおく	vk	negative|-おく
+true	くる	こないどく	vk	negative|-おく
+true	くる	きている	vk	-て|-いる
+true	くる	きてゐる	vk	-て|-いる
+true	くる	きておる	vk	-て|-いる
+true	くる	きてる	vk	-て|-いる
+true	くる	きとる	vk	-て|-いる
+true	くる	きてしまう	vk	-て|-しまう
+true	くる	きやがる	vk	-やがる
+true	くる	きやがって	vk	-やがる|-て
+true	くる	きやがった	vk	-やがる|-た
+true	くる	きやがれ	vk	-やがる|imperative
+true	くる	きやしない	vk	-やしない
+true	くる	きやしません	vk	-やしません
+true	来る	来やしない	vk	-やしない
+true	来る	来やしません	vk	-やしません
+true	くる	きますまい	vk	-ます|-まい
+true	くる	きましたら	vk	-ます|-たら
+true	くる	きますれば	vk	-ます|-ば
+true	くる	きませんかった	vk	-ます|negative|-た
+true	論ずる	論ずる	vz	
+true	論ずる	論じます	vz	-ます
+true	論ずる	論じた	vz	-た
+true	論ずる	論じました	vz	-ます|-た
+true	論ずる	論じて	vz	-て
+true	論ずる	論ぜられる	vz	potential or passive
+true	論ずる	論ざれる	vz	potential or passive
+true	論ずる	論じされる	vz	passive
+true	論ずる	論ぜされる	vz	passive
+true	論ずる	論じさせる	vz	causative
+true	論ずる	論ぜさせる	vz	causative
+true	論ずる	論じさす	vz	short causative
+true	論ずる	論ぜさす	vz	short causative
+true	論ずる	論じさします	vz	short causative|-ます
+true	論ずる	論ぜさします	vz	short causative|-ます
+true	論ずる	論じさせられる	vz	causative|potential or passive
+true	論ずる	論ぜさせられる	vz	causative|potential or passive
+true	論ずる	論じろ	vz	imperative
+true	論ずる	論じない	vz	negative
+true	論ずる	論じません	vz	-ます|negative
+true	論ずる	論じなかった	vz	negative|-た
+true	論ずる	論じませんでした	vz	-ます|negative|-た
+true	論ずる	論じなくて	vz	negative|-て
+true	論ずる	論ぜられない	vz	potential or passive|negative
+true	論ずる	論じされない	vz	passive|negative
+true	論ずる	論ぜされない	vz	passive|negative
+true	論ずる	論じさせない	vz	causative|negative
+true	論ずる	論ぜさせない	vz	causative|negative
+true	論ずる	論じささない	vz	short causative|negative
+true	論ずる	論ぜささない	vz	short causative|negative
+true	論ずる	論じさせられない	vz	causative|potential or passive|negative
+true	論ずる	論ぜさせられない	vz	causative|potential or passive|negative
+true	論ずる	論じまして	vz	-ます|-て
+true	論ずる	論ずれば	vz	-ば
+true	論ずる	論ずりゃ	vz	-ば|-ゃ
+true	論ずる	論じちゃ	vz	-ちゃ
+true	論ずる	論じちゃう	vz	-ちゃう
+true	論ずる	論じちまう	vz	-ちまう
+true	論ずる	論じなさい	vz	-なさい
+true	論ずる	論じそう	vz	-そう
+true	論ずる	論じさう	vz	-そう
+true	論ずる	論じすぎる	vz	-すぎる
+true	論ずる	論じ過ぎる	vz	-過ぎる
+true	論ずる	論じたい	vz	-たい
+true	論ずる	論じたがる	vz	-たい|-がる
+true	論ずる	論じたら	vz	-たら
+true	論ずる	論じたり	vz	-たり
+true	論ずる	論ぜず	vz	-ず
+true	論ずる	論ぜぬ	vz	-ぬ
+true	論ずる	論ぜん	vz	-ん
+true	論ずる	論ぜんかった	vz	-ん|-た
+true	論ずる	論ぜんばかり	vz	-んばかり
+true	論ずる	論ぜんとする	vz	-んとする
+true	論ずる	論ぜざる	vz	-ざる
+true	論ずる	論ぜねば	vz	-ねば
+true	論ずる	論ぜにゃ	vz	-ねば|-ゃ
+true	論ずる	論じましょう	vz	-ます|volitional
+true	論ずる	論じませう	vz	-ます|volitional
+true	論ずる	論じよう	vz	volitional
+true	論ずる	論じやう	vz	volitional
+true	論ずる	論ずるまい	vz	-まい
+true	論ずる	論じまい	vz	-まい
+true	論ずる	論じとく	vz	-て|-おく
+true	論ずる	論じている	vz	-て|-いる
+true	論ずる	論じてゐる	vz	-て|-いる
+true	論ずる	論じておる	vz	-て|-いる
+true	論ずる	論じてる	vz	-て|-いる
+true	論ずる	論じとる	vz	-て|-いる
+true	論ずる	論じてしまう	vz	-て|-しまう
+true	論ずる	論じやがる	vz	-やがる
+true	論ずる	論じやがって	vz	-やがる|-て
+true	論ずる	論じやがった	vz	-やがる|-た
+true	論ずる	論じやがれ	vz	-やがる|imperative
+true	論ずる	論じやしない	vz	-やしない
+true	論ずる	論じやしません	vz	-やしません
+true	すごい	すげえ	adj-i	-え
+true	やばい	やべえ	adj-i	-え
+true	うるさい	うるせえ	adj-i	-え
+true	ひどい	ひでえ	adj-i	-え
+true	ない	ねえ	adj-i	-え
+true	できる	できねえ	v1	negative|-え
+true	しんじる	しんじねえ	v1	negative|-え
+true	さむい	さめえ	adj-i	-え
+true	さむい	さみい	adj-i	-え
+true	あつい	あちぇえ	adj-i	-え
+true	あつい	あちい	adj-i	-え
+true	やすい	やせえ	adj-i	-え
+true	たかい	たけえ	adj-i	-え
+true	かわいい	かわええ	adj-i	-え
+true	つよい	ついぇえ	adj-i	-え
+true	こわい	こうぇえ	adj-i	-え
+true	みじかい	みじけえ	adj-i	-え
+true	ながい	なげえ	adj-i	-え
+true	くさい	くせえ	adj-i	-え
+true	うまい	うめえ	adj-i	-え
+true	でかい	でけえ	adj-i	-え
+true	まずい	まっぜえ	adj-i	-え
+true	ちっちゃい	ちっちぇえ	adj-i	-え
+true	あかい	あけえ	adj-i	-え
+true	こわい	こええ	adj-i	-え
+true	つよい	つええ	adj-i	-え
+true	すごい	すげぇ	adj-i	-え
+true	やばい	やべぇ	adj-i	-え
+true	うるさい	うるせぇ	adj-i	-え
+true	ひどい	ひでぇ	adj-i	-え
+true	ない	ねぇ	adj-i	-え
+true	できる	できねぇ	v1	negative|-え
+true	しんじる	しんじねぇ	v1	negative|-え
+true	さむい	さめぇ	adj-i	-え
+true	さむい	さみぃ	adj-i	-え
+true	あつい	あちぃ	adj-i	-え
+true	やすい	やせぇ	adj-i	-え
+true	たかい	たけぇ	adj-i	-え
+true	みじかい	みじけぇ	adj-i	-え
+true	ながい	なげぇ	adj-i	-え
+true	くさい	くせぇ	adj-i	-え
+true	うまい	うめぇ	adj-i	-え
+true	でかい	でけぇ	adj-i	-え
+true	まずい	まっぜぇ	adj-i	-え
+true	あかい	あけぇ	adj-i	-え
+true	わかる	わかんねえ	v5	negative|n-slang|-え
+true	する	すんな	vs	imperative negative slang
+true	やる	やんなさい	v5	-なさい|n-slang
+true	食べる	食べらんない	v1	potential or passive|negative|n-slang
+true	やる	やんなきゃ	v5	negative|n-slang|-ば|-ゃ
+true	くれる	くんなきゃ	v1	negative|-ば|-ゃ|n-slang
+false	する	すます	vs	*
+false	する	すた	vs	*
+false	する	すました	vs	*
+false	する	すて	vs	*
+false	する	すれる	vs	*
+false	する	すせる	vs	*
+false	する	すせられる	vs	*
+false	する	すろ	vs	*
+false	する	すない	vs	*
+false	する	すません	vs	*
+false	する	すなかった	vs	*
+false	する	すませんでした	vs	*
+false	する	すなくて	vs	*
+false	する	すれない	vs	*
+false	する	すせない	vs	*
+false	する	すせられない	vs	*
+false	くる	くます	vk	*
+false	くる	くた	vk	*
+false	くる	くました	vk	*
+false	くる	くて	vk	*
+false	くる	くられる	vk	*
+false	くる	くられる	vk	*
+false	くる	くさせる	vk	*
+false	くる	くさせられる	vk	*
+false	くる	くい	vk	*
+false	くる	くない	vk	*
+false	くる	くません	vk	*
+false	くる	くなかった	vk	*
+false	くる	くませんでした	vk	*
+false	くる	くなくて	vk	*
+false	くる	くられない	vk	*
+false	くる	くられない	vk	*
+false	くる	くさせない	vk	*
+false	くる	くさせられない	vk	*
+true	のたまう	のたもうて	v5	-て
+true	のたまう	のたもうた	v5	-た
+true	のたまう	のたもうたら	v5	-たら
+true	のたまう	のたもうたり	v5	-たり
+true	宣う	宣うて	v5	-て
+true	宣う	宣うた	v5	-た
+true	宣う	宣うたら	v5	-たら
+true	宣う	宣うたり	v5	-たり
+true	曰う	曰うて	v5	-て
+true	曰う	曰うた	v5	-た
+true	曰う	曰うたら	v5	-たら
+true	曰う	曰うたり	v5	-たり
+true	たまう	たもうて	v5	-て
+true	たまう	たもうた	v5	-た
+true	たまう	たもうたら	v5	-たら
+true	たまう	たもうたり	v5	-たり
+true	給う	給うて	v5	-て
+true	給う	給うた	v5	-た
+true	給う	給うたら	v5	-たら
+true	給う	給うたり	v5	-たり
+true	賜う	賜うて	v5	-て
+true	賜う	賜うた	v5	-た
+true	賜う	賜うたら	v5	-たら
+true	賜う	賜うたり	v5	-たり
+true	たゆたう	たゆとうて	v5	-て
+true	たゆたう	たゆとうた	v5	-た
+true	たゆたう	たゆとうたら	v5	-たら
+true	たゆたう	たゆとうたり	v5	-たり
+true	こう	こうて	v5	-て
+true	とう	とうて	v5	-て
+true	請う	請うて	v5	-て
+true	乞う	乞うて	v5	-て
+true	恋う	恋うて	v5	-て
+true	問う	問うて	v5	-て
+true	訪う	訪うて	v5	-て
+true	こう	こうた	v5	-た
+true	とう	とうた	v5	-た
+true	請う	請うた	v5	-た
+true	乞う	乞うた	v5	-た
+true	恋う	恋うた	v5	-た
+true	問う	問うた	v5	-た
+true	訪う	訪うた	v5	-た
+true	こう	こうたら	v5	-たら
+true	とう	とうたら	v5	-たら
+true	請う	請うたら	v5	-たら
+true	乞う	乞うたら	v5	-たら
+true	恋う	恋うたら	v5	-たら
+true	問う	問うたら	v5	-たら
+true	訪う	訪うたら	v5	-たら
+true	こう	こうたり	v5	-たり
+true	とう	とうたり	v5	-たり
+true	請う	請うたり	v5	-たり
+true	乞う	乞うたり	v5	-たり
+true	恋う	恋うたり	v5	-たり
+true	問う	問うたり	v5	-たり
+true	訪う	訪うたり	v5	-たり
+true	抱き抱える	抱き抱えていなければ	v1	-て|-いる|negative|-ば
+true	抱きかかえる	抱きかかえていなければ	v1	-て|-いる|negative|-ば
+true	打ち込む	打ち込んでいませんでした	v5	-て|-いる|-ます|negative|-た
+true	食べる	食べさせられたくなかった	v1	causative|potential or passive|-たい|negative|-た
+true	食べる	食べんとしませんかった	v1	-んとする|-ます|negative|-た
+true	食べる	食べないどきたくありません	v1	negative|-おく|-たい|-ます|negative
+true	食べる	食べないでいる	v1	negative|-いる
+true	食べる	食べないでゐる	v1	negative|-いる
+true	かわいい	かわいげ	adj-i	-げ
+true	可愛い	可愛げ	adj-i	-げ
+true	可愛い	可愛気	adj-i	-げ
+true	食べる	食べやしませんでした	v1	-やしません|-た
+true	食べる	食べやしなかった	v1	-やしない|-た
+true	食べる	食べやしねえ	v1	-やしない|-え
+true	思う	思ふ	v5	-ふ
+true	思う	思へば	v5	-ば
+true	思う	思はず	v5	-ず
+true	思う	思はぬ	v5	-ぬ
+true	思う	思はん	v5	-ん
+true	思う	思はんばかり	v5	-んばかり
+true	思う	思はんとする	v5	-んとする
+true	思う	思はむ	v5	-む
+true	思う	思はざる	v5	-ざる
+true	思う	思はねば	v5	-ねば
+true	思う	思はせる	v5	causative
+true	思う	思はす	v5	short causative
+true	思う	思へ	v5	imperative
+true	思う	思ひ	v5	continuative
+true	思う	思はない	v5	negative
+true	思う	思はれる	v5	passive
+true	思う	思ひます	v5	-ます
+true	思う	思ひやしない	v5	-やしない
+true	思う	思ひやしません	v5	-やしません
+true	思う	思はう	v5	volitional
+true	思う	思ひなさい	v5	-なさい
+true	思う	思ひすぎる	v5	-すぎる
+true	思う	思ひ過ぎる	v5	-過ぎる
+true	思う	思ひたい	v5	-たい
+true	思う	思ひやがる	v5	-やがる
+true	思う	思はせられたくない	v5	causative|potential or passive|-たい|negative
+true	思う	思ってしまふ	v5	-て|-しまう|-ふ
+true	思う	思ってしまひました	v5	-て|-しまう|-ます|-た
+true	思う	思ってしまはう	v5	-て|-しまう|volitional
+true	思う	思ってゐぬ	v5	-て|-いる|-ぬ
+false	食べる	食べて		-て|-いる|continuative
+false	なる	なりません		-ます|potential|-ん
+false	食べる	食べさせられる		short causative|potential|potential or passive
+false	食べる	食べまさない		-ます|negative
+false	食べる	食べましたい		-ます|-たい
+false	済ます	済ません		-ます|negative
+false	済ます	済ましょう		-ます|volitional
+false	食べる	食べさされる		short causative|passive
+false	話す	話さされる		short causative|passive
+false	論ずる	論じさされる		short causative|passive
+false	論ずる	論ぜさされる		short causative|passive
+false	する	さされる		short causative|passive
+false	為る	為される		short causative|passive
+false	くる	こさされる		short causative|passive
+false	来る	来さされる		short causative|passive
+false	來る	來さされる		short causative|passive
+true	宜しい	宜しゅう		-く|kansai-ben -く
+true	よろしい	よろしゅう		-く|kansai-ben -く
+true	良い	良う		-く|kansai-ben -く
+true	よい	よう		-く|kansai-ben -く
+true	よろしい	よろしゅうて		-て|kansai-ben adjective -て
+true	宜しい	宜しゅうて		-て|kansai-ben adjective -て
+true	よい	ようて		-て|kansai-ben adjective -て
+true	良い	良うて		-て|kansai-ben adjective -て
+true	よろしい	よろしゅうない		negative|kansai-ben adjective negative
+true	宜しい	宜しゅうない		negative|kansai-ben adjective negative
+true	よい	ようない		negative|kansai-ben adjective negative
+true	良い	良うない		negative|kansai-ben adjective negative
+true	食べる	食べへん		negative|kansai-ben negative
+true	食べる	食べへんかった		negative|-た|kansai-ben negative
+true	買う	買うて		-て|kansai-ben -て
+true	かう	こうて		-て|kansai-ben -て
+true	はう	ほうて		-て|kansai-ben -て
+true	買う	買うた		-た|kansai-ben -た
+true	かう	こうた		-た|kansai-ben -た
+true	はう	ほうた		-た|kansai-ben -た
+true	買う	買うたら		-たら|kansai-ben -たら
+true	かう	こうたら		-たら|kansai-ben -たら
+true	はう	ほうたら		-たら|kansai-ben -たら
+true	買う	買うたり		-たり|kansai-ben -たり
+true	かう	こうたり		-たり|kansai-ben -たり
+true	はう	ほうたり		-たり|kansai-ben -たり

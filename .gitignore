@@ -1,0 +1,9 @@
+build/
+tests/build/
+data/
+*.nro
+*.nacp
+*.elf
+*.map
+__pycache__/
+testcopy/

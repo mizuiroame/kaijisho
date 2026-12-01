@@ -1,0 +1,12 @@
+# The converter and the host tests: KaiCards' host image (gcc, zstd, Python's zstandard,
+# the anki library) plus the SQLite of third_party/ as the system's, so the converter
+# writes databases with the version the app reads them with.
+#   docker build -t kaidictionary-host -f tests/Dockerfile.host .
+FROM kaicards-host:latest
+RUN apt-get update && apt-get install -y --no-install-recommends gcovr python3-pytest python3-pytest-cov && rm -rf /var/lib/apt/lists/*
+COPY third_party/sqlite/sqlite3.c third_party/sqlite/sqlite3.h /usr/local/src/sqlite/
+RUN cd /usr/local/src/sqlite && gcc -O2 -shared -fPIC -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_FTS3 \
+      -DSQLITE_ENABLE_COLUMN_METADATA -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_MATH_FUNCTIONS \
+      -Wl,-soname,libsqlite3.so.0 sqlite3.c -o /usr/local/lib/libsqlite3.so.0 -lm -lpthread -ldl && ldconfig
+ENV LD_LIBRARY_PATH=/usr/local/lib
+WORKDIR /src
