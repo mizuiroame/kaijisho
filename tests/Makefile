@@ -19,7 +19,8 @@ CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -pthread -lm
 CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
                                kd_search.c kd_gloss.c kd_worker.c applog.c)
-TESTS   := test_main.c test_words.c test_data.c
+TESTS   := test_main.c test_words.c test_data.c test_vfs.c
+WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R
 DATE    ?= 20261201
@@ -57,10 +58,10 @@ $(OBJDIR)/sqlite_%.o: $(TP)/sqlite/sqlite3.c
 
 $(OBJDIR)/test_main: $(TESTS) $(CORE) $(HEADERS) $(OBJDIR)/sqlite_san.o
 	cd $(OBJDIR) && $(CC) $(WARN) -g -O1 $(addprefix -I../,$(SRC) $(TP) $(TP)/sqlite) -I.. $(SAN) --coverage \
-		$(addprefix ../,$(TESTS) $(CORE)) sqlite_san.o -o test_main $(LIBS)
+		$(addprefix ../,$(TESTS) $(CORE)) sqlite_san.o -o test_main $(WRAP) $(LIBS)
 
 $(OBJDIR)/test_tsan: $(TESTS) $(CORE) $(HEADERS) $(OBJDIR)/sqlite_tsan.o
-	$(CC) $(CFLAGS) -fsanitize=thread $(TESTS) $(CORE) $(OBJDIR)/sqlite_tsan.o -o $@ $(LIBS)
+	$(CC) $(CFLAGS) -fsanitize=thread $(TESTS) $(CORE) $(OBJDIR)/sqlite_tsan.o -o $@ $(WRAP) $(LIBS)
 
 $(OBJDIR)/kd_cli: kd_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 kd_cli.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)

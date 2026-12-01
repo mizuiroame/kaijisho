@@ -17,7 +17,7 @@ Tatoeba, KanjiVG, Yomitan, or Nintendo. "Nintendo Switch" is Nintendo's trademar
 | KaiCards | `source/kd_vfs.c`, `source/applog.c` | AGPL-3.0-or-later |
 | SQLite 3.54.1 | The databases | Public domain (`SQLite-public-domain.txt`) |
 | Zstandard | The records | BSD (`zstd-BSD.txt`) |
-| Unicode 14 data | `source/kd_nfkc_table.h` is made from it | Unicode License (text to be added before a release) |
+| Unicode 14 data | `source/kd_nfkc_table.h` is made from it | Unicode License V3 (`Unicode-V3.txt`) |
 
 ## The data
 
