@@ -1,24 +1,27 @@
 # KaiDictionary
 
-An offline Japanese dictionary for Nintendo Switch 2 homebrew. **In development: there is no app yet**, only what it
-will work with:
+An offline Japanese dictionary for Nintendo Switch 2 homebrew. **In development, never released**: it runs on the PC's
+preview and builds for the console; the data has to be copied by hand.
 
-- `tools/`: the converter that makes the databases from JMdict, KANJIDIC2, RADKFILE/KRADFILE, KanjiVG and Tatoeba
-  ([docs/data.md](docs/data.md)).
-- `source/kd_*.c`: the core in plain C, without a screen: romaji, conjugations, searches in Japanese, English and
-  Spanish, the word at a place of a text, kanji by reading or components, strokes, and the thread that runs it all.
+- **Search** in Japanese, romaji, English (and Spanish with its own data), also conjugated words: 食べさせられた finds 食べる.
+- **Words** with their meanings, forms, references and example sentences, each with its author.
+- **Kanji** by components or by reading, with their strokes drawn one by one and the words written with them.
+- **Favorites** and **History**. In English and Spanish, by buttons and by touch.
 
-| File | What it does |
+It's an app of its own: it doesn't open other apps nor is opened by them. The dictionary isn't in the `.nro`: the
+databases ([docs/data.md](docs/data.md)) go to `data` in the app's folder, as `sdmc:/switch/kaidictionary/data/`.
+
+| Files | What they do |
 |---|---|
-| `kd_text` | UTF-8 and the key words are searched under |
-| `kd_kana` | romaji to kana |
-| `kd_deinflect` | conjugated words to dictionary forms (Yomitan's rules) |
-| `kd_vfs`, `kd_db` | SQLite's files on the console; opening a database |
-| `kd_reader`, `kd_entry`, `kd_kanji` | words, examples, kanji and drawings |
-| `kd_search`, `kd_gloss` | the searches |
-| `kd_worker` | the thread with the databases |
+| `tools/` | the converter that makes the databases, and what writes the generated files |
+| `source/kd_*` | the core, without a screen: text, romaji, conjugations, databases, searches, kanji, the thread |
+| `source/app*` | what the buttons and touches do |
+| `source/ui*` | the screens |
+| the rest of `source/` | shared by the Kai apps, from KaiCards |
+| `sdtest/` | the test of the console's SD |
 
-Tests, in a container (`docker build -t kaidictionary-host -f tests/Dockerfile.host .`):
+Build: `sh tools/build_nro.sh` (an image `kaidictionary-devkit`, the devkitPro one with libzstd and Mesa).
+Tests, in `kaidictionary-host` (`docker build -t kaidictionary-host -f tests/Dockerfile.host .`):
 
     MEM=3g sh tools/run.sh make -C tests run      # unit tests, ASan and UBSan
     MEM=3g sh tools/run.sh make -C tests tsan     # the same, ThreadSanitizer
@@ -26,5 +29,7 @@ Tests, in a container (`docker build -t kaidictionary-host -f tests/Dockerfile.h
     MEM=3g sh tools/run.sh make -C tests real     # with the real databases
     MEM=3g sh tools/run.sh make -C tests perf     # times and reads
     MEM=3g sh tools/run.sh make -C tests fuzz     # damaged databases
+    sh tools/preview.sh                           # every screen and control, with the real databases
+    python -I tools/lang_check.py assets/lang_es.txt
 
 AGPL-3.0-or-later; see [docs/legal.md](docs/legal.md) for the data and the rest.

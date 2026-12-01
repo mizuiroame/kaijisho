@@ -6,6 +6,7 @@ int g_checks;
 int main(void)
 {
     testVfs();
+    testApp();
     testText();
     testKana();
     testDeinflect();

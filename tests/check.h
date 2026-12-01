@@ -18,6 +18,7 @@ extern int g_checks;
 #define FIXTURES "fixtures"  // Made by make_fixture.py, relative to tests/build.
 
 void testVfs(void);
+void testApp(void);
 void testText(void);
 void testKana(void);
 void testDeinflect(void);

@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Writes assets/lang_es.txt (neutral Latin American Spanish) from the pairs below and tag_texts.py:
+
+    python3 -I tools/make_lang_es.py, then tools/lang_check.py assets/lang_es.txt"""
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+
+import tag_texts  # noqa: E402
+
+PAIRS = {
+    "%d strokes": "%d trazos",
+    "12-hour": "12 horas",
+    "24-hour": "24 horas",
+    "[<>] Change  [A] Choose  [B] Back": "[<>] Cambiar  [A] Elegir  [B] Atrás",
+    "[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu":
+        "[^v] Desplazar  [<>] Enlace  [A] Abrirlo  [X] Favorito  [L][R] Palabra  [Y] Buscar  [B] Atrás  [+] Menú",
+    "[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu":
+        "[^v] Palabra  [A] Abrir  [X] Repetir trazos  [Y] Buscar  [B] Atrás  [+] Menú",
+    "[A] Choose  [B] Back": "[A] Elegir  [B] Atrás",
+    "[A] Choose  [B] Close": "[A] Elegir  [B] Cerrar",
+    "[A] Choose  [B] Close  [+] Exit": "[A] Elegir  [B] Cerrar  [+] Salir",
+    "[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [B] Close": "[A] Abrir  [B] Cerrar",
+    "[A] Open  [L] Components  [X] Clear  [Y] By reading  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu": "[A] Abrir  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú",
+    "[B] Back": "[B] Atrás",
+    "[ZL][ZR] Tabs  [+] Menu": "[ZL][ZR] Pestañas  [+] Menú",
+    "A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.":
+        "Un diccionario japonés para homebrew de Switch 2, por Mizuiro. Software libre bajo la GNU AGPL 3.0 o posterior.",
+    "A list of words couldn't be read from the SD card.": "No se pudo leer una lista de palabras de la tarjeta SD.",
+    "A meaning": "Un significado",
+    "A new search": "Una búsqueda nueva",
+    "A reading, in kana or romaji": "Una lectura, en kana o romaji",
+    "About": "Acerca de",
+    "Accent color": "Color de acento",
+    "Added to favorites.": "Agregada a favoritos.",
+    "After copying files to the folder.": "Después de copiar archivos a la carpeta.",
+    "Amber": "Ámbar",
+    "Another file": "Otro archivo",
+    "Back": "Atrás",
+    "Blue": "Azul",
+    "By reading": "Por lectura",
+    "Cancel": "Cancelar",
+    "Choose the components of a kanji": "Elige los componentes de un kanji",
+    "Clear": "Limpiar",
+    "Clear it": "Borrarlo",
+    "Clear the history": "Borrar el historial",
+    "Clear the whole history?": "¿Borrar todo el historial?",
+    "Clock": "Reloj",
+    "common": "común",
+    "Components": "Componentes",
+    "Copy kd-core-DATE.db to this folder: %s": "Copia kd-core-FECHA.db a esta carpeta: %s",
+    "Credits and licenses": "Créditos y licencias",
+    "Cyan": "Cian",
+    "Damaged": "Dañado",
+    "Data": "Datos",
+    "Dictionary": "Diccionario",
+    "Display": "Pantalla",
+    "English": "Inglés",
+    "Example sentences": "Oraciones de ejemplo",
+    "Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org":
+        "Oraciones de ejemplo: Tatoeba, CC BY 2.0 FR, del autor que se indica en cada una: tatoeba.org",
+    "Exit": "Salir",
+    "Exit KaiDictionary": "Salir de KaiDictionary",
+    "Exit KaiDictionary?": "¿Salir de KaiDictionary?",
+    "explanation": "explicación",
+    "Favorites": "Favoritos",
+    "figuratively": "en sentido figurado",
+    "Folder": "Carpeta",
+    "For a newer KaiDictionary": "Para un KaiDictionary más nuevo",
+    "History": "Historial",
+    "How words are looked for, and what a word's page shows.": "Cómo se buscan las palabras y qué muestra su página.",
+    "In names": "En nombres",
+    "Japanese": "Japonés",
+    "Japanese, romaji or a meaning": "Japonés, romaji o un significado",
+    "JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, "
+    "and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html":
+        "JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan "
+        "conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html",
+    "KaiDictionary's own. Meanings are in English.": "El de KaiDictionary. Los significados están en inglés.",
+    "Kanji": "Kanji",
+    "Keeps the words you open, on the SD card.": "Guarda en la tarjeta SD las palabras que abres.",
+    "Kun'yomi": "Kun'yomi",
+    "Language": "Idioma",
+    "Language, colors, text size and clock.": "Idioma, colores, tamaño del texto y reloj.",
+    "Large": "Grande",
+    "literally": "literalmente",
+    "Look again": "Buscar otra vez",
+    "Look for the dictionary again": "Buscar el diccionario otra vez",
+    "Made by": "Hecho por",
+    "Medium": "Mediano",
+    "No favorites yet.": "Todavía no hay favoritos.",
+    "No kanji is read so.": "Ningún kanji se lee así.",
+    "No words found.": "No se encontraron palabras.",
+    "No words yet.": "Todavía no hay palabras.",
+    "Not affiliated with any of them, nor with Nintendo.": "Sin afiliación con ninguno de ellos ni con Nintendo.",
+    "Not there": "No está",
+    "number %d in newspapers": "número %d en periódicos",
+    "Of a word's page.": "De la página de una palabra.",
+    "Off": "No",
+    "old JLPT level %d": "nivel %d del JLPT antiguo",
+    "On": "Sí",
+    "On a word's page, with their authors.": "En la página de una palabra, con sus autores.",
+    "On'yomi": "On'yomi",
+    "only %s": "solo %s",
+    "Open": "Abierto",
+    "Open source (AGPL 3.0)  ·  by Mizuiro": "Código abierto (AGPL 3.0)  ·  por Mizuiro",
+    "Opening...": "Abriendo...",
+    "Opposite": "Opuesto",
+    "Order: by reading": "Orden: por lectura",
+    "Order: newest first": "Orden: primero lo nuevo",
+    "Pink": "Rosa",
+    "Purple": "Morado",
+    "Read %s: %d": "Se leen %s: %d",
+    "Remove all the favorites": "Quitar todos los favoritos",
+    "Remove all the favorites?": "¿Quitar todos los favoritos?",
+    "Remove them": "Quitarlos",
+    "Removed from favorites.": "Quitada de favoritos.",
+    "Romaji": "Romaji",
+    "school grade %d": "grado escolar %d",
+    "Search": "Buscar",
+    "secondary school": "secundaria",
+    "See": "Ver",
+    "Settings": "Configuración",
+    "Shown after the English ones.": "Se muestran después de los ingleses.",
+    "Small": "Pequeño",
+    "Sources": "Fuentes",
+    "Spanish": "Español",
+    "Spanish meanings": "Significados en español",
+    "SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), Noto Sans (SIL OFL 1.1) and the "
+    "console's fonts. Also libnx, libounce and Mesa.":
+        "SQLite (dominio público), Zstandard (BSD), stb_image y stb_truetype (dominio público o MIT), Noto Sans (SIL OFL 1.1) y las "
+        "fuentes de la consola. También libnx, libounce y Mesa.",
+    "Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net":
+        "Trazos: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net",
+    "Text size": "Tamaño del texto",
+    "That language couldn't be read.": "No se pudo leer ese idioma.",
+    "The color of the chosen row and the marks.": "El color de la fila elegida y de las marcas.",
+    "The converted files are under CC BY-SA 4.0. Conjugation rules: Yomitan (GPL 3.0 or later).":
+        "Los archivos convertidos están bajo CC BY-SA 4.0. Reglas de conjugación: Yomitan (GPL 3.0 o posterior).",
+    "The dictionary can't be opened.": "No se puede abrir el diccionario.",
+    "The dictionary couldn't be read.": "No se pudo leer el diccionario.",
+    "The dictionary couldn't be started.": "No se pudo iniciar el diccionario.",
+    "The dictionary isn't on the SD card yet.": "El diccionario todavía no está en la tarjeta SD.",
+    "The dictionary's files are made from these sources. They aren't part of the app.":
+        "Los archivos del diccionario se hacen con estas fuentes. No son parte de la app.",
+    "The dictionary's files on the SD card.": "Los archivos del diccionario en la tarjeta SD.",
+    "The favorites are full.": "Los favoritos están llenos.",
+    "The file's date is that of the JMdict it was made from.": "La fecha es la del JMdict con que se hizo el archivo.",
+    "The keyboard couldn't be opened.": "No se pudo abrir el teclado.",
+    "The list couldn't be saved on the SD card.": "No se pudo guardar la lista en la tarjeta SD.",
+    "The settings couldn't be saved on the SD card.": "No se pudo guardar la configuración en la tarjeta SD.",
+    "The time at the top right.": "La hora de arriba a la derecha.",
+    "The version, where the dictionary comes from, and licenses.": "La versión, de dónde viene el diccionario y las licencias.",
+    "The words you open are kept here.": "Aquí se guardan las palabras que abres.",
+    "This kanji isn't in the dictionary.": "Este kanji no está en el diccionario.",
+    "This word isn't in the dictionary.": "Esta palabra no está en el diccionario.",
+    "Try another spelling, or the other language.": "Prueba otra escritura o el otro idioma.",
+    "used in names": "se usa en nombres",
+    "Vermilion": "Bermellón",
+    "What KaiDictionary is made with.": "Con qué está hecho KaiDictionary.",
+    "What letters typed are taken as first. Japanese letters are always Japanese.":
+        "Cómo se toman primero las letras latinas. Las japonesas siempre son japonés.",
+    "Where the dictionary comes from.": "De dónde viene el diccionario.",
+    "Where the files are looked for.": "Dónde se buscan los archivos.",
+    "With these components: %d": "Con estos componentes: %d",
+    "Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.":
+        "Escribe en japonés, en romaji (taberu, kōhī) o en inglés. También se encuentran las palabras conjugadas.",
+    "X on a word, or holding a finger on it, keeps it here.": "X sobre una palabra, o mantener el dedo en ella, la guarda aquí.",
+}
+
+
+def main() -> None:
+    pairs = {**tag_texts.spanish(), **PAIRS}
+    lines = ["# KaiDictionary in Spanish (Latin America). Written by tools/make_lang_es.py.",
+             "language = Español (Latinoamérica)", ""]
+    for english in sorted(pairs, key=lambda t: (t.lower(), t)):
+        lines += [english, pairs[english], ""]
+    (ROOT / "assets/lang_es.txt").write_text("\n".join(lines), encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()

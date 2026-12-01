@@ -1,0 +1,607 @@
+// Renders KaiDictionary's screens with the real databases, driven by the same button and touch code as on the
+// console, in English and Spanish, and checks that every touch target answers. Problems make it fail.
+//   preview SHOTS DATA        from tests/preview/build
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/stat.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "app.h"
+#include "buttons.h"
+#include "font.h"
+#include "gfx.h"
+#include "languages.h"
+#include "ui.h"
+#include "ui_hit.h"
+
+#define HOME_FOLDER "home/kaidictionary"
+#define CONFIG HOME_FOLDER "/config"
+#define WAIT_TURNS 4000
+
+extern const char *g_preview_typed;
+
+static uint32_t g_pixels[GFX_FB_WIDTH * GFX_FB_HEIGHT];
+static int g_problems, g_targets, g_checks;
+static const char *g_dir, *g_prefix = "";
+static uint64_t g_now = 1000000000ull;
+
+static void problem(const char *what, const char *where)
+{
+    printf("PREVIEW: %s%s: %s\n", g_prefix, where, what);
+    g_problems++;
+}
+
+static void expect(bool good, const char *what)
+{
+    g_checks++;
+    if (!good)
+        problem(what, "");
+}
+
+static void writePpm(const char *path)
+{
+    FILE *f = fopen(path, "wb");
+    if (!f) {
+        problem("can't be written", path);
+        return;
+    }
+    int w = gfxFbWidth(), h = gfxFbHeight();
+    fprintf(f, "P6\n%d %d\n255\n", w, h);
+    for (int i = 0; i < w * h; i++) {
+        uint32_t p = g_pixels[i];
+        unsigned char rgb[3] = {p & 0xFF, (p >> 8) & 0xFF, (p >> 16) & 0xFF};
+        fwrite(rgb, 1, 3, f);
+    }
+    fclose(f);
+}
+
+static void draw(App *app)
+{
+    gfxSetTarget(g_pixels, (uint32_t)gfxFbWidth());
+    uiDraw(app, g_now);
+    gfxSetTarget(NULL, 0);
+}
+
+static bool isBackground(const HitRegion *r)
+{
+    return r->kind == HIT_LIST || r->kind == HIT_OVERLAY_OUT || r->kind == HIT_GRID ||
+           ((r->kind == HIT_MENU_ITEM || r->kind == HIT_ROW || r->kind == HIT_PICK) && r->arg < 0);
+}
+
+// What a target does must be something its screen answers to: see tapHome, tapPage and tapPanel.
+static bool isAnswered(const App *app, const HitRegion *r)
+{
+    static const HitKind HOME[] = {HIT_EXIT, HIT_MENU_BUTTON, HIT_TAB, HIT_SEARCH, HIT_ASK, HIT_ROW_WORD, HIT_ROW_STAR,
+                                   HIT_ROW_REMOVE, HIT_COMPONENT, HIT_FOUND, HIT_KANJI_TYPE, HIT_KANJI_CLEAR, HIT_RETRY};
+    static const HitKind PAGE[] = {HIT_BACK, HIT_FAVORITE, HIT_STEP, HIT_LINK, HIT_STROKES, HIT_SEARCH, HIT_ROW_WORD};
+    static const HitKind PANEL_KINDS[] = {HIT_MENU_ITEM, HIT_EXIT_ITEM, HIT_CONFIRM_ITEM, HIT_ROW, HIT_ROW_STEP,
+                                          HIT_PANEL_BACK, HIT_PICK};
+    const HitKind *kinds = app->panel != PANEL_NONE ? PANEL_KINDS : app->view == VIEW_HOME ? HOME : PAGE;
+    size_t count = app->panel != PANEL_NONE ? sizeof(PANEL_KINDS) / sizeof(HitKind)
+                   : app->view == VIEW_HOME ? sizeof(HOME) / sizeof(HitKind)
+                                            : sizeof(PAGE) / sizeof(HitKind);
+    for (size_t i = 0; i < count; i++)
+        if (kinds[i] == r->kind)
+            return true;
+    return r->kind == HIT_NOTICE;
+}
+
+static int firstTarget(void)
+{
+    int first = 0;
+    for (int i = 0; i < uiHitCount(); i++)
+        if (uiHitAt(i)->kind == HIT_OVERLAY_OUT)
+            first = i;
+    return first;
+}
+
+// Every target's middle must find that target (not one drawn over it), on the screen, and be answered.
+static void checkTouch(const App *app, const char *name)
+{
+    char what[160];
+    if (uiHitCount() >= HIT_MAX_REGIONS)
+        problem("too many targets", name);
+    for (int i = firstTarget(); i < uiHitCount(); i++) {
+        const HitRegion *r = uiHitAt(i);
+        if (isBackground(r))
+            continue;
+        g_targets++;
+        snprintf(what, sizeof(what), "target of kind %d arg %d at %d,%d %dx%d", r->kind, r->arg, r->x, r->y, r->w, r->h);
+        if (r->x < -8 || r->y < 0 || r->x + r->w > gfxLayoutWidth() + 8 || r->y + r->h > gfxLayoutHeight() + 1)
+            problem("off the screen", what);
+        if (!isAnswered(app, r))
+            problem("not answered", what);
+        if (r->kind == HIT_ROW_WORD)  // Its stars are over its end: its beginning must answer.
+            continue;
+        const HitRegion *found = uiHitFind(r->x + r->w / 2, r->y + r->h / 2);
+        if (found && found->kind == HIT_NOTICE)
+            continue;
+        if (found != r && !(found && found->kind == r->kind && found->arg == r->arg))
+            problem("covered by another", what);
+    }
+}
+
+static void shot(App *app, const char *name)
+{
+    char path[512];
+    app->notices = (Notices){0};
+    draw(app);
+    checkTouch(app, name);
+    snprintf(path, sizeof(path), "%s/%s%s.ppm", g_dir, g_prefix, name);
+    writePpm(path);
+}
+
+static void turn(App *app)
+{
+    struct timespec ts = {0, 1000000};
+    nanosleep(&ts, NULL);
+    g_now += 16000000ull;
+    appUpdate(app, g_now);
+}
+
+static void settle(App *app)
+{
+    for (int i = 0; i < WAIT_TURNS; i++) {
+        turn(app);
+        bool waiting = !app->opened || app->searching || (app->view == VIEW_WORD && !app->detail) ||
+                       (app->view == VIEW_KANJI && !app->kanji) ||
+                       (app->tab == TAB_KANJI && app->opened && app->status[0] == KD_DB_OK && !app->index);
+        if (!waiting)
+            return;
+    }
+    problem("never answered", "the worker");
+}
+
+static void press(App *app, uint64_t buttons)
+{
+    g_now += 300000000ull;
+    appHandleButtons(app, buttons, g_now);
+    settle(app);
+    draw(app);
+}
+
+static void touchAt(App *app, int x, int y, uint64_t length)
+{
+    g_now += 16000000ull;
+    appHandleTouch(app, true, x, y, g_now);
+    g_now += length;
+    appHandleTouch(app, true, x, y, g_now);
+    g_now += 16000000ull;
+    appHandleTouch(app, false, x, y, g_now);
+    settle(app);
+    draw(app);
+}
+
+// A tap on the topmost target of kind (and arg, unless it's -2), near its left end.
+static bool tap(App *app, HitKind kind, int arg)
+{
+    app->notices = (Notices){0};
+    draw(app);
+    for (int i = uiHitCount() - 1; i >= 0; i--) {
+        const HitRegion *r = uiHitAt(i);
+        if (r->kind != kind || (arg != -2 && r->arg != arg))
+            continue;
+        touchAt(app, r->x + (r->w > 60 ? 30 : r->w / 2), r->y + r->h / 2, 80000000ull);
+        return true;
+    }
+    char what[64];
+    snprintf(what, sizeof(what), "kind %d arg %d", kind, arg);
+    problem("no target to tap", what);
+    return false;
+}
+
+static void drag(App *app, int x, int y, int by)
+{
+    g_now += 16000000ull;
+    appHandleTouch(app, true, x, y, g_now);
+    for (int i = 1; i <= 8; i++) {
+        g_now += 16000000ull;
+        appHandleTouch(app, true, x, y + by * i / 8, g_now);
+    }
+    g_now += 200000000ull;  // Held still: no glide.
+    appHandleTouch(app, true, x, y + by, g_now);
+    appHandleTouch(app, false, x, y + by, g_now);
+    settle(app);
+}
+
+static void type(App *app, const char *text)
+{
+    g_preview_typed = text;
+    press(app, HidNpadButton_Y);
+}
+
+static bool firstIs(App *app, const char *head)
+{
+    ListWord word;
+    return appListWord(app, TAB_SEARCH, 0, &word) && strcmp(word.head, head) == 0;
+}
+
+static void searchScreens(App *app)
+{
+    shot(app, "01-start");
+    type(app, "食べさせられた");
+    expect(firstIs(app, "食べる"), "a conjugated word is found");
+    shot(app, "02-conjugated");
+    type(app, "taberu");
+    expect(app->ask == KD_ASK_JAPANESE && firstIs(app, "食べる"), "romaji is found");
+    type(app, "street");
+    expect(app->ask == KD_ASK_ENGLISH && app->results && app->results->count, "letters that aren't romaji look for a meaning");
+    type(app, "house");
+    press(app, HidNpadButton_R);
+    expect(app->ask == KD_ASK_ENGLISH, "R looks for a meaning");
+    shot(app, "03-english");
+    press(app, HidNpadButton_L);
+    expect(app->ask == KD_ASK_JAPANESE, "L goes back to Japanese");
+    tap(app, HIT_ASK, KD_ASK_SPANISH);
+    expect(app->ask == KD_ASK_SPANISH, "a tap looks in Spanish");
+    g_preview_typed = "comer";
+    tap(app, HIT_SEARCH, -2);
+    tap(app, HIT_ASK, KD_ASK_SPANISH);
+    shot(app, "04-spanish");
+    type(app, "zzzqqq");
+    shot(app, "05-nothing");
+    type(app, "か");
+    press(app, HidNpadButton_Down);
+    press(app, HidNpadButton_Down);
+    expect(app->search_list.cursor == 2, "down moves the cursor");
+    for (int i = 0; i < 5; i++)
+        press(app, HidNpadButton_Right);
+    expect(app->search_list.cursor == 32 && app->search_list.scroll > 0, "right goes down a page");
+    shot(app, "06-long-list");
+    int scroll = app->search_list.scroll;
+    drag(app, 400, 400, 150);
+    expect(app->search_list.scroll < scroll, "a drag scrolls the list");
+    press(app, HidNpadButton_X);
+    ListWord word;
+    expect(appListWord(app, TAB_SEARCH, app->search_list.cursor, &word) && appIsFavorite(app, word.entry), "X adds a favorite");
+    draw(app);
+    press(app, HidNpadButton_X);
+    expect(!appIsFavorite(app, word.entry), "X again takes it off");
+}
+
+static void wordScreens(App *app)
+{
+    type(app, "食べる");
+    tap(app, HIT_ROW_WORD, 0);
+    expect(app->view == VIEW_WORD && app->detail && app->detail->found, "a tap opens the word");
+    shot(app, "10-word");
+    tap(app, HIT_FAVORITE, -2);
+    expect(appIsFavorite(app, app->detail->entry.id), "the star adds a favorite");
+    shot(app, "11-word-favorite");
+    tap(app, HIT_LINK, 0);
+    expect(app->view == VIEW_KANJI && app->kanji && app->kanji->found, "a tap on a kanji opens it");
+    g_now += 4000000000ull;
+    shot(app, "12-kanji-strokes");
+    g_now += 20000000000ull;
+    shot(app, "13-kanji");
+    press(app, HidNpadButton_X);
+    expect(app->strokes_start_ns > g_now - 1000000000ull, "X draws the strokes again");
+    press(app, HidNpadButton_Down);
+    press(app, HidNpadButton_A);
+    expect(app->view == VIEW_WORD && app->nav_count == 3, "A opens a word of the kanji");
+    press(app, HidNpadButton_B);
+    expect(app->view == VIEW_KANJI && app->nav[1].link == 1, "B goes back to the kanji, on that word");
+    tap(app, HIT_BACK, -2);
+    tap(app, HIT_BACK, -2);
+    expect(app->view == VIEW_HOME && app->nav_count == 0, "Back by touch to the list");
+    press(app, HidNpadButton_A);
+    press(app, HidNpadButton_R);
+    expect(app->search_list.cursor == 1, "R opens the next word");
+    tap(app, HIT_STEP, -1);
+    expect(app->search_list.cursor == 0, "the arrow opens the one before");
+    press(app, HidNpadButton_B);
+}
+
+static void longWordScreens(App *app)
+{
+    static const char *const WORDS[] = {"掛ける", "人", "コーヒー", "彼処", "上", "今日は"};
+    for (size_t i = 0; i < sizeof(WORDS) / sizeof(WORDS[0]); i++) {
+        char name[32];
+        type(app, WORDS[i]);
+        press(app, HidNpadButton_A);
+        expect(app->detail && app->detail->found, "the word opens");
+        snprintf(name, sizeof(name), "14-word-%d", (int)i);
+        shot(app, name);
+        press(app, HidNpadButton_Right);
+        press(app, HidNpadButton_Down);
+        for (int d = 0; d < 400; d++)
+            appPageScroll(app, 60);
+        snprintf(name, sizeof(name), "15-word-%d-end", (int)i);
+        shot(app, name);
+        expect(app->page_height <= 628 || app->nav[0].scroll > 0, "down scrolls a long word");
+        drag(app, 900, 300, 200);
+        press(app, HidNpadButton_B);
+    }
+    type(app, "上げる");
+    press(app, HidNpadButton_A);
+    int see = -1;
+    for (int i = 0; i < app->link_count && see < 0; i++)
+        see = app->links[i].kind == LINK_WORD ? i : -1;
+    if (see >= 0) {
+        char text[96];
+        memcpy(text, app->links[see].text, sizeof(text));
+        app->nav[0].link = see;
+        press(app, HidNpadButton_A);
+        expect(app->view == VIEW_HOME && strcmp(app->query, text) == 0, "a word referred to is looked for");
+    }
+}
+
+static void kanjiScreens(App *app)
+{
+    app->view = VIEW_HOME;
+    app->tab = TAB_SEARCH;
+    press(app, HidNpadButton_ZR);
+    expect(app->tab == TAB_KANJI && app->index && app->index->components.count == 253, "ZR opens Kanji");
+    shot(app, "20-kanji-tab");
+    press(app, HidNpadButton_A);
+    expect(app->chosen_count == 1 && app->found_count > 0, "A chooses a component");
+    press(app, HidNpadButton_A);
+    expect(app->chosen_count == 0 && app->found_count == 0, "A again takes it off");
+    for (int i = 0; i < 12; i++)
+        press(app, HidNpadButton_Down);
+    expect(app->grid.scroll > 0, "down scrolls the components");
+    shot(app, "21-kanji-scrolled");
+    tap(app, HIT_COMPONENT, 100);
+    expect(app->chosen[100] && app->found_count > 0, "a tap chooses a component");
+    shot(app, "22-kanji-found");
+    press(app, HidNpadButton_R);
+    expect(app->pane == PANE_FOUND, "R goes to the kanji found");
+    press(app, HidNpadButton_Right);
+    press(app, HidNpadButton_A);
+    expect(app->view == VIEW_KANJI && app->kanji && app->kanji->kanji.cp == app->found[1], "A opens the kanji");
+    press(app, HidNpadButton_B);
+    tap(app, HIT_FOUND, 0);
+    expect(app->view == VIEW_KANJI, "a tap opens a kanji");
+    tap(app, HIT_STROKES, -2);
+    tap(app, HIT_BACK, -2);
+    press(app, HidNpadButton_L);
+    expect(app->pane == PANE_COMPONENTS, "L goes to the components");
+    tap(app, HIT_KANJI_CLEAR, -2);
+    expect(app->chosen_count == 0, "Clear by touch");
+    g_preview_typed = "shoku";
+    press(app, HidNpadButton_Y);
+    for (int i = 0; i < 500 && !app->found_count; i++)
+        turn(app);
+    expect(app->found_count > 5 && app->pane == PANE_FOUND, "kanji by a reading");
+    shot(app, "23-kanji-reading");
+    drag(app, 800, 400, -120);
+    press(app, HidNpadButton_X);
+    expect(!app->reading[0] && app->found_count == 0, "X clears");
+    g_preview_typed = "ああああ";
+    tap(app, HIT_KANJI_TYPE, -2);
+    press(app, HidNpadButton_B);
+    // Rare kanji, and one that KanjiVG doesn't have.
+    static const uint32_t ODD[] = {0x9F98, 0x9B31, 0x20B9F};
+    for (size_t i = 0; i < 3; i++) {
+        char name[32];
+        app->nav_count = 0;
+        appOpenKanji(app, ODD[i]);
+        settle(app);
+        g_now += 40000000000ull;
+        snprintf(name, sizeof(name), "24-kanji-odd-%d", (int)i);
+        shot(app, name);
+        press(app, HidNpadButton_B);
+    }
+}
+
+static void listScreens(App *app)
+{
+    tap(app, HIT_TAB, TAB_FAVORITES);
+    expect(app->tab == TAB_FAVORITES && app->order_count == app->favorites.count, "a tap opens Favorites");
+    int count = app->favorites.count;
+    shot(app, "30-favorites");
+    press(app, HidNpadButton_Minus);
+    expect(app->prefs.favorites_by_reading, "- changes the order");
+    press(app, HidNpadButton_Plus);
+    shot(app, "31-favorites-menu");
+    press(app, HidNpadButton_B);
+    tap(app, HIT_ROW_STAR, 0);
+    expect(app->favorites.count == count - 1, "its star takes a favorite off");
+    tap(app, HIT_TAB, TAB_HISTORY);
+    expect(app->history.count > 3, "the history has the words opened");
+    shot(app, "32-history");
+    count = app->history.count;
+    press(app, HidNpadButton_A);
+    expect(app->view == VIEW_WORD, "A opens a word of the history");
+    press(app, HidNpadButton_R);
+    expect(app->history_list.cursor == 1, "R goes to the next of the history");
+    press(app, HidNpadButton_B);
+    expect(app->history.count == count, "walking the history doesn't change it");
+    press(app, HidNpadButton_X);
+    expect(app->history.count == count - 1, "X removes one");
+    tap(app, HIT_ROW_REMOVE, 0);
+    expect(app->history.count == count - 2, "its x removes one");
+    for (int i = uiHitCount() - 1; i >= 0; i--)
+        if (uiHitAt(i)->kind == HIT_ROW_WORD && uiHitAt(i)->arg == 0) {
+            int before = app->favorites.count;
+            touchAt(app, uiHitAt(i)->x + 40, uiHitAt(i)->y + 20, 700000000ull);
+            expect(app->favorites.count != before, "holding a word changes its star");
+            break;
+        }
+    press(app, HidNpadButton_Plus);
+    MenuItem rows[MENU_COUNT];
+    int n = appMenuRows(app, rows);
+    for (int i = 0; i < n; i++)
+        if (rows[i] == MENU_CLEAR_HISTORY)
+            tap(app, HIT_MENU_ITEM, i);
+    expect(app->panel == PANEL_CONFIRM, "clearing asks first");
+    shot(app, "33-confirm");
+    press(app, HidNpadButton_A);
+    expect(app->history.count > 0, "Cancel is the first choice");
+    appMenuChoose(app, MENU_CLEAR_HISTORY);
+    tap(app, HIT_CONFIRM_ITEM, 0);
+    expect(app->history.count == 0, "the history is cleared");
+    shot(app, "34-history-empty");
+}
+
+static void settingsScreens(App *app)
+{
+    static const char *const NAMES[] = {"41-settings-search", "42-settings-display", "43-settings-data", "44-settings-about"};
+    press(app, HidNpadButton_Plus);
+    shot(app, "40-menu");
+    press(app, HidNpadButton_Plus);
+    expect(app->panel == PANEL_EXIT, "+ again asks to exit");
+    shot(app, "40-exit");
+    press(app, HidNpadButton_B);
+    appMenuChoose(app, MENU_SETTINGS);
+    shot(app, "40-settings");
+    for (int page = 0; page < 4; page++) {
+        app->settings_cursor = page;
+        press(app, HidNpadButton_A);
+        shot(app, NAMES[page]);
+        press(app, HidNpadButton_B);
+        expect(app->settings_page == SET_MAIN && app->settings_cursor == page, "B goes back to its row");
+    }
+    tap(app, HIT_ROW, 3);
+    for (int i = 0; i < 2; i++) {
+        tap(app, HIT_ROW, i);
+        shot(app, i ? "46-credits" : "45-sources");
+        tap(app, HIT_PANEL_BACK, -2);
+        expect(app->settings_page == SET_ABOUT && app->settings_cursor == i, "Back by touch");
+    }
+    press(app, HidNpadButton_B);
+    tap(app, HIT_ROW, 2);
+    tap(app, HIT_ROW, 4);
+    expect(app->opened && app->status[0] == KD_DB_OK, "Look again opens the databases again");
+    tap(app, HIT_PANEL_BACK, -2);
+    tap(app, HIT_ROW, 0);
+    bool english = app->prefs.start_english;
+    tap(app, HIT_ROW_STEP, 1);
+    expect(app->prefs.start_english != english, "a tap changes a value");
+    press(app, HidNpadButton_Left);
+    expect(app->prefs.start_english == english, "left changes it back");
+    tap(app, HIT_PANEL_BACK, -2);
+    tap(app, HIT_ROW, 1);
+    int accent = app->prefs.accent;
+    app->settings_cursor = 1;
+    press(app, HidNpadButton_Right);
+    expect(app->prefs.accent != accent, "right changes the color");
+    press(app, HidNpadButton_Left);
+    tap(app, HIT_ROW, 0);
+    expect(app->panel == PANEL_PICK, "a tap opens the languages");
+    shot(app, "47-language");
+    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_B);
+    expect(app->panel == PANEL_NONE, "B closes Settings");
+    tap(app, HIT_MENU_BUTTON, -2);
+    expect(app->panel == PANEL_MENU, "the title opens the menu");
+    tap(app, HIT_OVERLAY_OUT, -2);
+    expect(app->panel == PANEL_NONE, "a tap outside closes it");
+    tap(app, HIT_EXIT, -2);
+    tap(app, HIT_EXIT_ITEM, 1);
+    expect(!app->quit && app->panel == PANEL_NONE, "Cancel stays");
+}
+
+static void textSizes(App *app)
+{
+    for (int size = 0; size < PREFS_TEXT_SIZES; size += 2) {
+        app->prefs.text_size = size;
+        type(app, "掛ける");
+        press(app, HidNpadButton_A);
+        shot(app, size ? "51-text-large" : "50-text-small");
+        press(app, HidNpadButton_B);
+    }
+    app->prefs.text_size = 1;
+}
+
+// Every key at random, and taps all over: nothing may break.
+static void monkey(App *app, int rounds)
+{
+    static const uint64_t KEYS[] = {HidNpadButton_A, HidNpadButton_B, HidNpadButton_X, HidNpadButton_Y, HidNpadButton_L,
+                                    HidNpadButton_R, HidNpadButton_ZL, HidNpadButton_ZR, HidNpadButton_Plus,
+                                    HidNpadButton_Minus, HidNpadButton_Left, HidNpadButton_Right, HidNpadButton_Up,
+                                    HidNpadButton_Down, HidNpadButton_StickRDown, HidNpadButton_StickRUp};
+    static const char *const TEXTS[] = {"kanji", "か", "water", "食べました", "sal", "人", "\xFF\xE3", "a"};
+    srand(7);
+    for (int i = 0; i < rounds; i++) {
+        g_now += 40000000ull;
+        if (rand() % 6 == 0)
+            g_preview_typed = TEXTS[rand() % 8];
+        if (rand() % 3)
+            appHandleButtons(app, KEYS[rand() % 16], g_now);
+        else {
+            int x = rand() % 1280, y = rand() % 720;
+            appHandleTouch(app, true, x, y, g_now);
+            if (rand() % 3 == 0)
+                appHandleTouch(app, true, x, y + rand() % 300 - 150, g_now + 16000000);
+            appHandleTouch(app, false, x, y, g_now + 60000000);
+        }
+        turn(app);
+        if (i % 3 == 0)
+            draw(app);
+        app->quit = false;
+    }
+}
+
+static void run(App *app, const char *language)
+{
+    snprintf(app->prefs.language, sizeof(app->prefs.language), "%s", language);
+    expect(languageUse(language), "the language loads");
+    settle(app);
+    app->view = VIEW_HOME;
+    app->tab = TAB_SEARCH;
+    app->grid = app->found_list = (List){0, 0};
+    app->prefs.favorites_by_reading = false;
+    searchScreens(app);
+    wordScreens(app);
+    longWordScreens(app);
+    kanjiScreens(app);
+    listScreens(app);
+    settingsScreens(app);
+    textSizes(app);
+}
+
+static void withoutData(void)
+{
+    static App app;
+    mkdir("home/empty", 0777);
+    mkdir("home/empty/config", 0777);
+    appInit(&app, "home/empty/config");
+    settle(&app);
+    shot(&app, "60-no-data");
+    tap(&app, HIT_RETRY, -2);
+    expect(app.opened && app.status[0] == KD_DB_MISSING, "it looks again");
+    g_preview_typed = "taberu";
+    press(&app, HidNpadButton_Y);
+    press(&app, HidNpadButton_ZR);
+    shot(&app, "61-no-data-kanji");
+    press(&app, HidNpadButton_ZR);
+    shot(&app, "62-no-favorites");
+    appFree(&app);
+}
+
+int main(int argc, char **argv)
+{
+    static App app;
+    if (argc < 3)
+        return 2;
+    g_dir = argv[1];
+    mkdir("home", 0777);
+    mkdir(HOME_FOLDER, 0777);
+    mkdir(CONFIG, 0777);
+    remove(CONFIG "/settings.txt");
+    remove(CONFIG "/favorites.txt");
+    remove(CONFIG "/history.txt");
+    unlink(HOME_FOLDER "/data");  // A link of the last time.
+    if (symlink(argv[2], HOME_FOLDER "/data") != 0)
+        printf("(the data could not be linked)\n");
+    if (!fontInit())
+        return 3;
+    printf("Japanese fonts: %d\n", fontFallbackCount());
+    appInit(&app, CONFIG);
+    app.sys = (SysInfo){true, 21, 47, true, 80, false};
+    settle(&app);
+    expect(app.status[0] == KD_DB_OK && app.status[1] == KD_DB_OK && app.status[2] == KD_DB_OK, "the databases open");
+    run(&app, "en");
+    g_prefix = "es-";
+    run(&app, "es");
+    monkey(&app, 4000);
+    appFree(&app);
+    withoutData();
+    fontExit();
+    printf("%d checks, %d targets, %d problems\n", g_checks, g_targets, g_problems);
+    return g_problems ? 1 : 0;
+}

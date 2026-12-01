@@ -330,6 +330,46 @@ static void testWorkerRequests(KdWorker *w)
     CHECK(kdWorkerTakeResults(w) == NULL);
 }
 
+static void testWorkerKanji(KdWorker *w)
+{
+    uint32_t ticket = kdWorkerKanji(w, 0x98DF);
+    KdKanjiPage *p = NULL;
+    KdKanjiIndex *index = NULL;
+    KdKanjiFound *f = NULL;
+    for (int i = 0; i < 5000 && !(p = kdWorkerTakeKanji(w)); i++)
+        pause1ms();
+    CHECK(p && p->ticket == ticket && p->found && p->drawing.count == 2 && p->word_count == 2);
+    CHECK(p && strcmp(p->spanish.senses[0].glosses[0].text, "comida") == 0);
+    kdKanjiPageFree(p);
+    kdWorkerKanji(w, 'x');
+    for (int i = 0; i < 5000 && !(p = kdWorkerTakeKanji(w)); i++)
+        pause1ms();
+    CHECK(p && !p->found);
+    kdKanjiPageFree(p);
+    kdWorkerIndex(w);
+    for (int i = 0; i < 5000 && !(index = kdWorkerTakeIndex(w)); i++)
+        pause1ms();
+    CHECK(index && index->components.count == 4 && index->kanji_count == 2);
+    if (index) {
+        uint32_t list[2] = {0x6A4B, 0x98DF};
+        kdKanjiSort(index->kanji, index->kanji_count, list, 2);
+        CHECK(list[0] == 0x98DF && kdKanjiInfo(index->kanji, index->kanji_count, 0x6A4B)->strokes == 16);
+        CHECK(!kdKanjiInfo(index->kanji, index->kanji_count, 'x') && !kdKanjiInfo(NULL, 0, 'x'));
+    }
+    kdKanjiIndexFree(index);
+    kdWorkerReading(w, "taberu");
+    for (int i = 0; i < 5000 && !(f = kdWorkerTakeReading(w)); i++)
+        pause1ms();
+    CHECK(f && f->count == 1 && f->found[0] == 0x98DF);
+    kdKanjiFoundFree(f);
+    kdWorkerReading(w, "ショク");
+    f = NULL;
+    for (int i = 0; i < 5000 && !(f = kdWorkerTakeReading(w)); i++)
+        pause1ms();
+    CHECK(f && f->count == 1);
+    kdKanjiFoundFree(f);
+}
+
 void testWorker(void)
 {
     const char *const FILES[KD_PACKAGES] = {"kd-core-20261201.db", "kd-examples-20261201.db", "kd-spanish-20261201.db"};
@@ -339,8 +379,10 @@ void testWorker(void)
     CHECK(w != NULL);
     while (!kdWorkerStatus(w, status))
         pause1ms();
-    CHECK(status[0] == KD_DB_OK && status[1] == KD_DB_OK && status[2] == KD_DB_OK && kdWorkerCore(w) != NULL);
+    CHECK(status[0] == KD_DB_OK && status[1] == KD_DB_OK && status[2] == KD_DB_OK && kdWorkerDb(w, KD_PACKAGE_CORE) != NULL);
     testWorkerRequests(w);
+    testWorkerKanji(w);
+    kdWorkerIndex(w);
     kdWorkerSearch(w, KD_ASK_ENGLISH, "eat");
     kdWorkerFree(w);  // With work pending.
     w = kdWorkerNew(FIXTURES, NONE);
@@ -348,7 +390,7 @@ void testWorker(void)
     KdResults *r = waitResults(w);
     CHECK(r && r->failed && r->count == 0);
     kdResultsFree(r);
-    CHECK(kdWorkerStatus(w, status) && status[0] == KD_DB_MISSING && kdWorkerCore(w) == NULL);
+    CHECK(kdWorkerStatus(w, status) && status[0] == KD_DB_MISSING && kdWorkerDb(w, KD_PACKAGE_CORE) == NULL);
     kdWorkerFree(w);
     kdWorkerFree(NULL);
 }

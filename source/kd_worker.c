@@ -11,9 +11,21 @@
 #include "kd_text.h"
 
 #define STACK_SIZE (512 * 1024)
+#define KANJI_WORDS 60
+
+// In the order they're served when several wait.
+typedef enum { JOB_DETAIL, JOB_KANJI, JOB_READING, JOB_SEARCH, JOB_INDEX, JOBS } Job;
+
+typedef struct {
+    Job job;
+    uint32_t ticket;
+    KdAsk ask;
+    int number;  // An entry, or a kanji.
+    char text[KD_QUERY_MAX];
+} Request;
 
 struct KdWorker {
-    // Only the thread's, except that kdWorkerCore gives core's tags once opened is set.
+    // Only the thread's, except that kdWorkerDb gives them, for what doesn't change, once opened is set.
     KdDb *dbs[KD_PACKAGES];
     KdSearch *search;
     KdHits hits;
@@ -29,13 +41,9 @@ struct KdWorker {
     bool opened;
     KdDbStatus status[KD_PACKAGES];
     uint32_t tickets;
-    bool has_search, has_detail;
-    KdAsk ask;
-    char query[KD_QUERY_MAX];
-    uint32_t search_ticket, detail_ticket;
-    int detail_entry;
-    KdResults *results;
-    KdDetail *detail;
+    bool waiting[JOBS];
+    Request requests[JOBS];  // The last of each; its ticket says which answer is still good.
+    void *answers[JOBS];
 };
 
 void kdResultsFree(KdResults *results)
@@ -54,6 +62,43 @@ void kdDetailFree(KdDetail *detail)
     kdEntryFree(&detail->spanish);
     kdExamplesFree(&detail->examples);
     free(detail);
+}
+
+void kdKanjiPageFree(KdKanjiPage *page)
+{
+    if (!page)
+        return;
+    kdKanjiFree(&page->kanji);
+    kdDrawingFree(&page->drawing);
+    kdEntryFree(&page->spanish);
+    free(page->words);
+    free(page);
+}
+
+void kdKanjiIndexFree(KdKanjiIndex *index)
+{
+    if (!index)
+        return;
+    kdComponentsFree(&index->components);
+    free(index->kanji);
+    free(index);
+}
+
+void kdKanjiFoundFree(KdKanjiFound *found)
+{
+    free(found);
+}
+
+static void freeAnswer(Job job, void *answer)
+{
+    switch (job) {
+        case JOB_DETAIL: kdDetailFree(answer); break;
+        case JOB_KANJI: kdKanjiPageFree(answer); break;
+        case JOB_READING: kdKanjiFoundFree(answer); break;
+        case JOB_SEARCH: kdResultsFree(answer); break;
+        case JOB_INDEX: kdKanjiIndexFree(answer); break;
+        case JOBS: break;
+    }
 }
 
 static bool mustStop(void *data)
@@ -138,92 +183,165 @@ static bool fillRows(KdWorker *w, KdResults *r)
     return !mustStop(w);
 }
 
-static void doSearch(KdWorker *w, KdAsk ask, const char *query, uint32_t ticket)
+static void setStop(KdWorker *w, bool on)
+{
+    for (int i = 0; i < KD_PACKAGES; i++)
+        if (w->dbs[i])
+            kdDbSetStop(w->dbs[i], on ? mustStop : NULL, w);
+}
+
+// NULL when a newer search stopped it.
+static KdResults *doSearch(KdWorker *w, const Request *q)
 {
     KdResults *r = calloc(1, sizeof(*r));
     if (!r)
-        return;
-    r->ticket = ticket;
-    r->ask = ask;
-    w->running = ticket;
-    for (int i = 0; i < KD_PACKAGES; i++)
-        if (w->dbs[i])
-            kdDbSetStop(w->dbs[i], mustStop, w);
-    runQuery(w, ask, query);
+        return NULL;
+    r->ticket = q->ticket;
+    r->ask = q->ask;
+    w->running = q->ticket;
+    setStop(w, true);
+    runQuery(w, q->ask, q->text);
     r->more = w->hits.more;
     bool complete = !mustStop(w);
     if (complete) {
         r->failed = w->hits.stopped || !w->dbs[KD_PACKAGE_CORE] ||
-                    (ask == KD_ASK_SPANISH && !w->dbs[KD_PACKAGE_SPANISH]);
+                    (q->ask == KD_ASK_SPANISH && !w->dbs[KD_PACKAGE_SPANISH]);
         complete = r->failed || fillRows(w, r);
     }
-    for (int i = 0; i < KD_PACKAGES; i++)
-        if (w->dbs[i])
-            kdDbSetStop(w->dbs[i], NULL, NULL);
-    pthread_mutex_lock(&w->lock);
-    if (complete && ticket == w->search_ticket) {
-        KdResults *old = w->results;
-        w->results = r;
-        r = old;
-    }
-    pthread_mutex_unlock(&w->lock);
+    setStop(w, false);
+    if (complete)
+        return r;
     kdResultsFree(r);
+    return NULL;
 }
 
-static void doDetail(KdWorker *w, int entry, uint32_t ticket)
+static KdDetail *doDetail(KdWorker *w, const Request *q)
 {
     KdDetail *d = calloc(1, sizeof(*d));
     if (!d)
-        return;
-    d->ticket = ticket;
+        return NULL;
+    d->ticket = q->ticket;
     if (w->dbs[KD_PACKAGE_CORE])
-        d->found = kdEntryLoad(w->dbs[KD_PACKAGE_CORE], entry, &d->entry);
+        d->found = kdEntryLoad(w->dbs[KD_PACKAGE_CORE], q->number, &d->entry);
     if (d->found && w->dbs[KD_PACKAGE_SPANISH])
-        kdEntryLoadSpanish(w->dbs[KD_PACKAGE_SPANISH], entry, &d->spanish);
+        kdEntryLoadSpanish(w->dbs[KD_PACKAGE_SPANISH], q->number, &d->spanish);
     if (d->found && w->dbs[KD_PACKAGE_EXAMPLES])
-        kdExamplesLoad(w->dbs[KD_PACKAGE_EXAMPLES], entry, &d->examples);
-    pthread_mutex_lock(&w->lock);
-    if (ticket == w->detail_ticket) {
-        KdDetail *old = w->detail;
-        w->detail = d;
-        d = old;
-    }
-    pthread_mutex_unlock(&w->lock);
-    kdDetailFree(d);
+        kdExamplesLoad(w->dbs[KD_PACKAGE_EXAMPLES], q->number, &d->examples);
+    return d;
 }
 
-// Waits for a request and does it; a word's detail goes before a search. False to end.
-static bool serve(KdWorker *w)
+static KdKanjiPage *doKanji(KdWorker *w, const Request *q)
 {
-    char query[KD_QUERY_MAX];
+    KdKanjiPage *p = calloc(1, sizeof(*p));
+    KdDb *core = w->dbs[KD_PACKAGE_CORE];
+    if (!p)
+        return NULL;
+    p->ticket = q->ticket;
+    uint32_t cp = (uint32_t)q->number;
+    p->found = core && kdKanjiLoad(core, cp, &p->kanji);
+    if (!p->found)
+        return p;
+    kdDrawingLoad(core, cp, &p->drawing);
+    if (w->dbs[KD_PACKAGE_SPANISH])
+        kdKanjiLoadSpanish(w->dbs[KD_PACKAGE_SPANISH], cp, &p->spanish);
+    int words[KANJI_WORDS], count = kdKanjiWords(core, cp, words, KANJI_WORDS);
+    p->words = calloc((size_t)count + 1, sizeof(*p->words));
+    for (int i = 0; p->words && i < count; i++) {
+        KdEntry entry;
+        if (!kdEntryLoad(core, words[i], &entry))
+            continue;
+        KdRow *row = &p->words[p->word_count++];
+        row->hit.entry = words[i];
+        fillRow(w, KD_ASK_JAPANESE, &entry, row);
+        kdEntryFree(&entry);
+    }
+    return p;
+}
+
+static KdKanjiIndex *doIndex(KdWorker *w, const Request *q)
+{
+    KdKanjiIndex *index = calloc(1, sizeof(*index));
+    KdDb *core = w->dbs[KD_PACKAGE_CORE];
+    if (!index)
+        return NULL;
+    index->ticket = q->ticket;
+    if (core) {
+        kdComponentsLoad(core, &index->components);
+        index->kanji = kdKanjiInfos(core, &index->kanji_count);
+    }
+    return index;
+}
+
+static KdKanjiFound *doReading(KdWorker *w, const Request *q)
+{
+    KdKanjiFound *f = calloc(1, sizeof(*f));
+    if (!f)
+        return NULL;
+    f->ticket = q->ticket;
+    char kana[KD_ROMAJI_MAX][KD_WORD_MAX], key[KD_WORD_MAX];
+    bool romaji = kdLooksRomaji(q->text);
+    int readings = romaji ? kdRomajiToKana(q->text, kana) : 1;
+    for (int i = 0; i < readings && f->count == 0 && w->dbs[KD_PACKAGE_CORE]; i++) {
+        const char *text = romaji ? kana[i] : q->text;
+        if (kdNormalize(text, strlen(text), key) > 0)
+            f->count = kdKanjiByReading(w->dbs[KD_PACKAGE_CORE], key, f->found);
+    }
+    return f;
+}
+
+static void *work(KdWorker *w, const Request *q)
+{
+    switch (q->job) {
+        case JOB_DETAIL: return doDetail(w, q);
+        case JOB_KANJI: return doKanji(w, q);
+        case JOB_READING: return doReading(w, q);
+        case JOB_SEARCH: return doSearch(w, q);
+        case JOB_INDEX: return doIndex(w, q);
+        case JOBS: break;
+    }
+    return NULL;
+}
+
+// Waits for a request and takes it; false to end.
+static bool takeRequest(KdWorker *w, Request *out)
+{
+    int job = JOBS;
     pthread_mutex_lock(&w->lock);
-    while (!atomic_load(&w->quit) && !w->has_search && !w->has_detail)
+    while (!atomic_load(&w->quit)) {
+        for (job = 0; job < JOBS && !w->waiting[job];)
+            job++;
+        if (job < JOBS)
+            break;
         pthread_cond_wait(&w->wake, &w->lock);
-    bool quit = atomic_load(&w->quit), detail = w->has_detail;
-    KdAsk ask = w->ask;
-    int entry = w->detail_entry;
-    uint32_t ticket = detail ? w->detail_ticket : w->search_ticket;
-    memcpy(query, w->query, sizeof(query));
-    if (detail)
-        w->has_detail = false;
-    else
-        w->has_search = false;
+    }
+    bool go = !atomic_load(&w->quit);
+    if (go) {
+        w->waiting[job] = false;
+        *out = w->requests[job];
+    }
     pthread_mutex_unlock(&w->lock);
-    if (quit)
-        return false;
-    if (detail)
-        doDetail(w, entry, ticket);
-    else
-        doSearch(w, ask, query, ticket);
-    return true;
+    return go;
+}
+
+static void giveAnswer(KdWorker *w, const Request *q, void *answer)
+{
+    pthread_mutex_lock(&w->lock);
+    if (answer && q->ticket == w->requests[q->job].ticket) {
+        void *old = w->answers[q->job];
+        w->answers[q->job] = answer;
+        answer = old;
+    }
+    pthread_mutex_unlock(&w->lock);
+    freeAnswer(q->job, answer);
 }
 
 static void *workerMain(void *data)
 {
     KdWorker *w = data;
+    Request request;
     openAll(w);
-    while (serve(w))
-        ;
+    while (takeRequest(w, &request))
+        giveAnswer(w, &request, work(w, &request));
     for (int i = 0; i < KD_PACKAGES; i++)
         kdDbClose(w->dbs[i]);
     return NULL;
@@ -274,8 +392,8 @@ void kdWorkerFree(KdWorker *worker)
     pthread_join(worker->thread, NULL);
     pthread_cond_destroy(&worker->wake);
     pthread_mutex_destroy(&worker->lock);
-    kdResultsFree(worker->results);
-    kdDetailFree(worker->detail);
+    for (int job = 0; job < JOBS; job++)
+        freeAnswer((Job)job, worker->answers[job]);
     kdSearchFree(worker->search);
     free(worker);
 }
@@ -289,60 +407,90 @@ bool kdWorkerStatus(KdWorker *worker, KdDbStatus status[KD_PACKAGES])
     return opened;
 }
 
-const KdDb *kdWorkerCore(KdWorker *worker)
+const KdDb *kdWorkerDb(KdWorker *worker, KdPackage package)
 {
     pthread_mutex_lock(&worker->lock);
-    const KdDb *core = worker->opened ? worker->dbs[KD_PACKAGE_CORE] : NULL;
+    const KdDb *db = worker->opened ? worker->dbs[package] : NULL;
     pthread_mutex_unlock(&worker->lock);
-    return core;
+    return db;
+}
+
+static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char *text)
+{
+    pthread_mutex_lock(&w->lock);
+    Request *q = &w->requests[job];
+    q->job = job;
+    q->ticket = ++w->tickets;
+    q->ask = ask;
+    q->number = number;
+    kdCopy(q->text, sizeof(q->text), text, strlen(text));
+    w->waiting[job] = true;
+    void *old = w->answers[job];
+    w->answers[job] = NULL;
+    if (job == JOB_SEARCH)
+        atomic_store(&w->wanted, q->ticket);
+    uint32_t ticket = q->ticket;
+    pthread_cond_signal(&w->wake);
+    pthread_mutex_unlock(&w->lock);
+    freeAnswer(job, old);
+    return ticket;
 }
 
 uint32_t kdWorkerSearch(KdWorker *worker, KdAsk ask, const char *text)
 {
-    pthread_mutex_lock(&worker->lock);
-    uint32_t ticket = ++worker->tickets;
-    worker->ask = ask;
-    kdCopy(worker->query, sizeof(worker->query), text, strlen(text));
-    worker->search_ticket = ticket;
-    worker->has_search = true;
-    KdResults *old = worker->results;
-    worker->results = NULL;
-    atomic_store(&worker->wanted, ticket);
-    pthread_cond_signal(&worker->wake);
-    pthread_mutex_unlock(&worker->lock);
-    kdResultsFree(old);
-    return ticket;
+    return request(worker, JOB_SEARCH, ask, 0, text);
 }
 
 uint32_t kdWorkerDetail(KdWorker *worker, int entry)
 {
-    pthread_mutex_lock(&worker->lock);
-    uint32_t ticket = ++worker->tickets;
-    worker->detail_entry = entry;
-    worker->detail_ticket = ticket;
-    worker->has_detail = true;
-    KdDetail *old = worker->detail;
-    worker->detail = NULL;
-    pthread_cond_signal(&worker->wake);
-    pthread_mutex_unlock(&worker->lock);
-    kdDetailFree(old);
-    return ticket;
+    return request(worker, JOB_DETAIL, KD_ASK_JAPANESE, entry, "");
+}
+
+uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp)
+{
+    return request(worker, JOB_KANJI, KD_ASK_JAPANESE, (int)cp, "");
+}
+
+uint32_t kdWorkerIndex(KdWorker *worker)
+{
+    return request(worker, JOB_INDEX, KD_ASK_JAPANESE, 0, "");
+}
+
+uint32_t kdWorkerReading(KdWorker *worker, const char *text)
+{
+    return request(worker, JOB_READING, KD_ASK_JAPANESE, 0, text);
+}
+
+static void *take(KdWorker *w, Job job)
+{
+    pthread_mutex_lock(&w->lock);
+    void *answer = w->answers[job];
+    w->answers[job] = NULL;
+    pthread_mutex_unlock(&w->lock);
+    return answer;
 }
 
 KdResults *kdWorkerTakeResults(KdWorker *worker)
 {
-    pthread_mutex_lock(&worker->lock);
-    KdResults *results = worker->results;
-    worker->results = NULL;
-    pthread_mutex_unlock(&worker->lock);
-    return results;
+    return take(worker, JOB_SEARCH);
 }
 
 KdDetail *kdWorkerTakeDetail(KdWorker *worker)
 {
-    pthread_mutex_lock(&worker->lock);
-    KdDetail *detail = worker->detail;
-    worker->detail = NULL;
-    pthread_mutex_unlock(&worker->lock);
-    return detail;
+    return take(worker, JOB_DETAIL);
+}
+
+KdKanjiPage *kdWorkerTakeKanji(KdWorker *worker)
+{
+    return take(worker, JOB_KANJI);
+}
+
+KdKanjiIndex *kdWorkerTakeIndex(KdWorker *worker)
+{
+    return take(worker, JOB_INDEX);
+}
+
+KdKanjiFound *kdWorkerTakeReading(KdWorker *worker)
+{
+    return take(worker, JOB_READING);
 }

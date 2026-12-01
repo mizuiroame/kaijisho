@@ -3,6 +3,7 @@
 #pragma once
 
 #include "kd_entry.h"
+#include "kd_kanji.h"
 #include "kd_search.h"
 
 #define KD_PATH_MAX 512
@@ -38,6 +39,30 @@ typedef struct {
     KdExamples examples;
 } KdDetail;
 
+typedef struct {
+    uint32_t ticket;
+    bool found;
+    KdKanji kanji;
+    KdDrawing drawing;  // Without strokes: KanjiVG doesn't have it.
+    KdEntry spanish;    // Its Spanish meanings, as a sense's glosses.
+    KdRow *words;       // Written with it, the commonest first.
+    int word_count;
+} KdKanjiPage;
+
+// What the Kanji screen needs, read once: it's all in memory after that.
+typedef struct {
+    uint32_t ticket;
+    KdComponents components;
+    KdKanjiInfo *kanji;  // All of them, by their number.
+    int kanji_count;
+} KdKanjiIndex;
+
+typedef struct {
+    uint32_t ticket;
+    uint32_t found[KD_KANJI_HITS_MAX];
+    int count;
+} KdKanjiFound;
+
 typedef struct KdWorker KdWorker;
 
 // folder: where the databases are; file: names of each package in it (NULL or "" without it).
@@ -45,14 +70,23 @@ KdWorker *kdWorkerNew(const char *folder, const char *const files[KD_PACKAGES]);
 void kdWorkerFree(KdWorker *worker);
 // How each package opened; false until the thread has tried.
 bool kdWorkerStatus(KdWorker *worker, KdDbStatus status[KD_PACKAGES]);
-// The thread's core database, only for its tags (they don't change). NULL until kdWorkerStatus is true.
-const KdDb *kdWorkerCore(KdWorker *worker);
+// The thread's databases, only for their tags and dates (they don't change). NULL until kdWorkerStatus is true.
+const KdDb *kdWorkerDb(KdWorker *worker, KdPackage package);
 
-// Both give a ticket, that the answer has; an earlier one not answered yet is dropped.
+// Each gives a ticket, that the answer has; an earlier one of its kind not answered yet is dropped.
 uint32_t kdWorkerSearch(KdWorker *worker, KdAsk ask, const char *text);
 uint32_t kdWorkerDetail(KdWorker *worker, int entry);
-// The answer to the last request, once; NULL while there's none.
+uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp);
+uint32_t kdWorkerIndex(KdWorker *worker);
+uint32_t kdWorkerReading(KdWorker *worker, const char *text);  // Kanji by a reading in kana or romaji.
+// The answer to the last request of that kind, once; NULL while there's none.
 KdResults *kdWorkerTakeResults(KdWorker *worker);
 KdDetail *kdWorkerTakeDetail(KdWorker *worker);
+KdKanjiPage *kdWorkerTakeKanji(KdWorker *worker);
+KdKanjiIndex *kdWorkerTakeIndex(KdWorker *worker);
+KdKanjiFound *kdWorkerTakeReading(KdWorker *worker);
 void kdResultsFree(KdResults *results);
 void kdDetailFree(KdDetail *detail);
+void kdKanjiPageFree(KdKanjiPage *page);
+void kdKanjiIndexFree(KdKanjiIndex *index);
+void kdKanjiFoundFree(KdKanjiFound *found);

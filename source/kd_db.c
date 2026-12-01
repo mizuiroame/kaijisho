@@ -43,6 +43,7 @@ static const char *const SQL[KD_SQLS] = {
                       "ORDER BY rank, length(norm), norm, entry LIMIT ?3",
     [KD_SQL_GLOSS] = NULL,  // By package: see glossSql.
     [KD_SQL_KANJI] = "SELECT body FROM kanji WHERE cp=?1",
+    [KD_SQL_KANJI_ALL] = "SELECT cp, body FROM kanji ORDER BY cp",
     [KD_SQL_KANJI_READING] = "SELECT cp, kind FROM kanji_reading WHERE norm=?1 ORDER BY kind, cp",
     [KD_SQL_KANJI_WORD] = "SELECT entry FROM kanji_word WHERE cp=?1 ORDER BY rank, entry LIMIT ?2",
     [KD_SQL_COMPONENTS] = "SELECT part, shape, strokes, members FROM component ORDER BY id",

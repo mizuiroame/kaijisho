@@ -18,8 +18,8 @@ WARN    := -std=gnu11 -Wall -Wextra -Wshadow -pthread -fwrapv
 CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -pthread -lm
 CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
-                               kd_search.c kd_gloss.c kd_worker.c applog.c)
-TESTS   := test_main.c test_words.c test_data.c test_vfs.c
+                               kd_search.c kd_gloss.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c)
+TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c
 WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R
@@ -30,7 +30,7 @@ REAL    := ../data/out
 
 run: $(OBJDIR)/test_main $(OBJDIR)/fixtures/kd-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./test_main
-	cd $(OBJDIR) && gcovr -r ../.. --object-directory . --filter '../../source/kd_' --txt 2>/dev/null | tail -20
+	cd $(OBJDIR) && gcovr -r ../.. --object-directory . --filter '../../source/' --txt 2>/dev/null | tail -20
 
 tsan: $(OBJDIR)/test_tsan $(OBJDIR)/fixtures/kd-core-20261201.db
 	cd $(OBJDIR) && $(NOASLR) ./test_tsan

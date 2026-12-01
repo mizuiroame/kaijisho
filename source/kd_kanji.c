@@ -165,6 +165,85 @@ int kdKanjiWords(KdDb *core, uint32_t cp, int *entries, int max)
     return count;
 }
 
+#define INFOS_MAX 60000
+
+KdKanjiInfo *kdKanjiInfos(KdDb *core, int *count)
+{
+    sqlite3_stmt *stmt = kdDbStatement(core, KD_SQL_KANJI_ALL);
+    KdKanjiInfo *infos = NULL;
+    int room = 0, step = SQLITE_DONE;
+    *count = 0;
+    while (stmt && *count < INFOS_MAX && (step = sqlite3_step(stmt)) == SQLITE_ROW) {
+        if (*count == room) {
+            room = room ? room * 2 : 1024;
+            KdKanjiInfo *grown = realloc(infos, (size_t)room * sizeof(*grown));
+            if (!grown)
+                break;
+            infos = grown;
+        }
+        const uint8_t *bytes;
+        size_t size;
+        if (!kdDbUnpack(core, KD_RECORD_KANJI, stmt, 1, &bytes, &size))
+            break;
+        KdReader r = {.at = bytes, .end = bytes + size};
+        KdKanjiInfo *info = &infos[(*count)++];
+        info->cp = (uint32_t)sqlite3_column_int64(stmt, 0);
+        info->grade = (uint8_t)kdReadNumber(&r);
+        info->strokes = (uint8_t)kdReadNumber(&r);
+        info->frequency = (uint16_t)kdReadNumber(&r);
+    }
+    if (stmt)
+        sqlite3_reset(stmt);
+    if (stmt && step == SQLITE_DONE && infos)
+        return infos;
+    free(infos);
+    *count = 0;
+    return NULL;
+}
+
+static int compareInfos(const void *a, const void *b)
+{
+    uint32_t x = ((const KdKanjiInfo *)a)->cp, y = ((const KdKanjiInfo *)b)->cp;
+    return x < y ? -1 : x > y;
+}
+
+const KdKanjiInfo *kdKanjiInfo(const KdKanjiInfo *infos, int count, uint32_t cp)
+{
+    KdKanjiInfo key = {.cp = cp};
+    return count > 0 ? bsearch(&key, infos, (size_t)count, sizeof(key), compareInfos) : NULL;
+}
+
+// Smaller goes first.
+static uint32_t orderOf(const KdKanjiInfo *info)
+{
+    if (!info)
+        return UINT32_MAX;
+    if (info->frequency)
+        return info->frequency;
+    return (info->grade ? 100000u : 200000u) + info->strokes;
+}
+
+static int compareOrders(const void *a, const void *b)
+{
+    const uint32_t *x = a, *y = b;
+    return x[0] != y[0] ? (x[0] < y[0] ? -1 : 1) : x[1] < y[1] ? -1 : x[1] > y[1];
+}
+
+void kdKanjiSort(const KdKanjiInfo *infos, int count, uint32_t *kanji, int kanji_count)
+{
+    uint32_t pairs[KD_KANJI_HITS_MAX][2];
+    if (kanji_count > KD_KANJI_HITS_MAX)
+        return;
+    for (int i = 0; i < kanji_count; i++) {
+        pairs[i][0] = orderOf(kdKanjiInfo(infos, count, kanji[i]));
+        pairs[i][1] = kanji[i];
+    }
+    if (kanji_count > 1)
+        qsort(pairs, (size_t)kanji_count, sizeof(pairs[0]), compareOrders);
+    for (int i = 0; i < kanji_count; i++)
+        kanji[i] = pairs[i][1];
+}
+
 static char *copyColumn(KdArena *arena, sqlite3_stmt *stmt, int column)
 {
     const unsigned char *text = sqlite3_column_text(stmt, column);

@@ -45,6 +45,19 @@ typedef struct {
     int count;
 } KdComponents;
 
+// What orders a list of kanji.
+typedef struct {
+    uint32_t cp;
+    uint16_t frequency;  // Its place among the commonest; 0: not among them.
+    uint8_t strokes, grade;
+} KdKanjiInfo;
+
+// Every kanji, by its number (free it). NULL if they can't be read.
+KdKanjiInfo *kdKanjiInfos(KdDb *core, int *count);
+const KdKanjiInfo *kdKanjiInfo(const KdKanjiInfo *infos, int count, uint32_t cp);
+// Puts kanji in order: the commonest, then those taught at school, then by strokes.
+void kdKanjiSort(const KdKanjiInfo *infos, int count, uint32_t *kanji, int kanji_count);
+
 bool kdKanjiLoad(KdDb *core, uint32_t cp, KdKanji *out);
 void kdKanjiFree(KdKanji *kanji);
 // Its Spanish meanings, from the Spanish package; free them with kdEntryFree (they're one sense's glosses).
