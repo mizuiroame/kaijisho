@@ -57,7 +57,11 @@ From the [latest release](https://github.com/mizuiroame/kaijisho/releases/latest
    `kd2-core-DATE.db` (the dictionary) and `kd2-examples-DATE.db` (the example sentences; it works without it).
 3. Open KaiJisho from hbmenu. Y opens the keyboard.
 
-From 0.1.0: replace the `.nro` and unzip the new data, which 0.2.0 needs. The old `kd-*.db` files can then be deleted.
+From 0.2.0: replace the `.nro` (or let Settings > About install it). 0.2.0's data still works; unzip the new zip over it
+to get example sentences in the app's language too.
+
+From 0.1.0: replace the `.nro` and unzip the new data, which 0.2.0 and later need. The old `kd-*.db` files can then be
+deleted.
 
 The `data` folder is always next to `config`, in the app's own folder: with the `.nro` in `sdmc:/brewstore/apps/kaijisho/`
 it's `sdmc:/brewstore/apps/kaijisho/data/`. Settings > Data says which one, and what's in it. Don't take the microSD card
