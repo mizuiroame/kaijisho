@@ -6,6 +6,7 @@
 #   perf      times and reads of the real databases
 #   fuzz      damaged databases
 #   hand      how well writing is recognized (KIND=synthetic or tomoe)
+#   apkg      the favorites' deck opened with Python (and with Anki where it's installed: the kaicards-host image)
 CC      ?= gcc
 SRC     := ../source
 TP      := ../third_party
@@ -20,15 +21,15 @@ CFLAGS  := $(WARN) -g -O1 $(INC)
 LIBS    := -lzstd -ljansson -pthread -lm
 CORE    := $(addprefix $(SRC)/,update.c updaterelease.c kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
                                kd_search.c kd_gloss.c kd_hand.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c \
-                               kd_sha256.c datarelease.c datawrite.c)
-TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c test_hand.c test_update.c test_download.c
+                               kd_sha256.c datarelease.c datawrite.c kd_sha1.c kd_zip.c apkg.c)
+TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c test_hand.c test_update.c test_download.c test_apkg.c
 WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R
 DATE    ?= 20261201
 REAL    := ../data/out
 
-.PHONY: run tsan pytest real perf fuzz hand copycheck
+.PHONY: run tsan pytest real perf fuzz hand copycheck apkg
 
 # COPY: the folder with what goes in sdmc:/switch; NRO: the .nro's path in it.
 copycheck: copycheck.c $(OBJDIR)/sqlite_fast.o
@@ -81,6 +82,12 @@ $(OBJDIR)/perf: perf.c ../sdtest/source/bench.c $(CORE) $(HEADERS) $(OBJDIR)/sql
 
 $(OBJDIR)/hand_cli: hand_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 hand_cli.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
+
+apkg: $(OBJDIR)/apkg_cli
+	$(NOASLR) python3 -I apkg_check.py $(OBJDIR)/apkg_cli $(OBJDIR)/apkg_check
+
+$(OBJDIR)/apkg_cli: apkg_cli.c $(SRC)/apkg.c $(SRC)/kd_sha1.c $(SRC)/kd_zip.c $(SRC)/kd_vfs.c $(HEADERS) $(OBJDIR)/sqlite_san.o
+	$(CC) $(CFLAGS) $(SAN) apkg_cli.c $(SRC)/apkg.c $(SRC)/kd_sha1.c $(SRC)/kd_zip.c $(SRC)/kd_vfs.c $(SRC)/applog.c $(OBJDIR)/sqlite_san.o -o $@ -lm -pthread
 
 $(OBJDIR)/fuzz_db: fuzz_db.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_san.o
 	$(CC) $(CFLAGS) $(SAN) fuzz_db.c $(CORE) $(OBJDIR)/sqlite_san.o -o $@ $(LIBS)

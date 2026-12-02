@@ -1433,3 +1433,9 @@ zoology
 
 zuru verb
 ズル動詞
+Save them as a deck (.apkg)
+デッキとして保存（.apkg）
+The deck for KaiCards and Anki couldn't be written on the SD card.
+KaiCardsとAnki用のデッキをSDカードに書き込めませんでした。
+%d favorites saved for KaiCards and Anki in %s.
+お気に入り%d語をKaiCardsとAnki用に%sへ保存しました。

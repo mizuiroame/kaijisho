@@ -310,6 +310,12 @@ PAIRS = {
         "No se instaló: A lo intenta de nuevo",
     "Save them for Anki":
         "Guardarlos para Anki",
+    "Save them as a deck (.apkg)":
+        "Guardarlos como mazo (.apkg)",
+    "The deck for KaiCards and Anki couldn't be written on the SD card.":
+        "No se pudo escribir el mazo para KaiCards y Anki en la tarjeta SD.",
+    "%d favorites saved for KaiCards and Anki in %s.":
+        "%d favoritos guardados para KaiCards y Anki en %s.",
     "The download didn't match GitHub's checksum: nothing was changed.":
         "La descarga no coincidió con la suma de verificación de GitHub: no se cambió nada.",
     "The file for Anki couldn't be written on the SD card.":

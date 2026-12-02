@@ -514,6 +514,7 @@ static void listScreens(App *app)
     expect(app->prefs.favorites_by_reading, "- changes the order");
     press(app, HidNpadButton_Plus);
     shot(app, "31-favorites-menu");
+    deckScreens(app);
     press(app, HidNpadButton_B);
     tap(app, HIT_ROW_STAR, 0);
     expect(app->favorites.count == count - 1, "its star takes a favorite off");
@@ -673,6 +674,7 @@ static void noticeTexts(App *app)
         N_("The network can't be used."), N_("The new version couldn't be downloaded."),
         N_("The download didn't match GitHub's checksum: nothing was changed."),
         N_("The new version couldn't be written to the card: nothing was changed."),
+        N_("The deck for KaiCards and Anki couldn't be written on the SD card."),
     };
     static const char *const VERSIONED[] = {
         N_("KaiJisho %s is out, with new dictionary files: update it in Brewstore."),
@@ -680,7 +682,7 @@ static void noticeTexts(App *app)
         N_("KaiJisho %s is out, on its GitHub page."), N_("KaiJisho %s is installed: it runs from the next start."),
     };
     char line[NOTICE_TEXT_MAX];
-    for (size_t i = 0; i < sizeof(PLAIN) / sizeof(PLAIN[0]) + sizeof(VERSIONED) / sizeof(VERSIONED[0]) + 2; i++) {
+    for (size_t i = 0; i < sizeof(PLAIN) / sizeof(PLAIN[0]) + sizeof(VERSIONED) / sizeof(VERSIONED[0]) + 3; i++) {
         size_t v = i - sizeof(PLAIN) / sizeof(PLAIN[0]);
         if (i < sizeof(PLAIN) / sizeof(PLAIN[0]))
             snprintf(line, sizeof(line), "%s", T(PLAIN[i]));
@@ -691,9 +693,12 @@ static void noticeTexts(App *app)
                      T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page "
                        "(github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then."),
                      "10.10.10");
-        else
+        else if (v == sizeof(VERSIONED) / sizeof(VERSIONED[0]) + 1)
             snprintf(line, sizeof(line), T("%d favorites saved for Anki in %s. On a PC: Anki, File, Import."), 5000,
                      "sdmc:/brewstore/apps/kaijisho/favorites-anki.txt");
+        else
+            snprintf(line, sizeof(line), T("%d favorites saved for KaiCards and Anki in %s."), 5000,
+                     "sdmc:/brewstore/apps/kaijisho/kaijisho-favorites-999.apkg");
         app->notices = (Notices){0};
         appNotice(app, NOTICE_INFO, line);
         uiTextsCut();

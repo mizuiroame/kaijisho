@@ -14,7 +14,7 @@
 #define KANJI_WORDS 60
 
 // In the order they're served when several wait.
-typedef enum { JOB_DETAIL, JOB_KANJI, JOB_READING, JOB_HAND, JOB_SEARCH, JOB_INDEX, JOBS } Job;
+typedef enum { JOB_DETAIL, JOB_KANJI, JOB_READING, JOB_HAND, JOB_SEARCH, JOB_INDEX, JOB_TASK, JOBS } Job;
 
 typedef struct {
     Job job;
@@ -22,7 +22,7 @@ typedef struct {
     KdAsk ask;
     int number;  // An entry, or a kanji.
     char text[KD_QUERY_MAX];
-    KdInk *ink;  // JOB_HAND: the request's own.
+    void *own;  // The request's own, freed after it: JOB_HAND's KdInk, JOB_TASK's KdTask.
 } Request;
 
 struct KdWorker {
@@ -105,6 +105,7 @@ static void freeAnswer(Job job, void *answer)
         case JOB_HAND: kdHandFoundFree(answer); break;
         case JOB_SEARCH: kdResultsFree(answer); break;
         case JOB_INDEX: kdKanjiIndexFree(answer); break;
+        case JOB_TASK: free(answer); break;
         case JOBS: break;
     }
 }
@@ -312,10 +313,22 @@ static KdHandFound *doHand(KdWorker *w, const Request *q)
         free(infos);
     }
     KdHandHit hits[KD_HAND_HITS];
-    f->count = w->hand && q->ink ? kdHandRecognize(w->hand, q->ink, hits) : 0;
+    f->count = w->hand && q->own ? kdHandRecognize(w->hand, q->own, hits) : 0;
     for (int i = 0; i < f->count; i++)
         f->found[i] = hits[i].cp;
     return f;
+}
+
+// Something else that needs SQLite, which has no locks: it runs on this thread, after the queries waiting.
+static KdTaskDone *doTask(const Request *q)
+{
+    KdTaskDone *done = calloc(1, sizeof(*done));
+    if (!done)
+        return NULL;
+    done->ticket = q->ticket;
+    KdTask *task = q->own;
+    done->ok = task && task->run(task);
+    return done;
 }
 
 static void *work(KdWorker *w, const Request *q)
@@ -327,6 +340,7 @@ static void *work(KdWorker *w, const Request *q)
         case JOB_HAND: return doHand(w, q);
         case JOB_SEARCH: return doSearch(w, q);
         case JOB_INDEX: return doIndex(w, q);
+        case JOB_TASK: return doTask(q);
         case JOBS: break;
     }
     return NULL;
@@ -348,7 +362,7 @@ static bool takeRequest(KdWorker *w, Request *out)
     if (go) {
         w->waiting[job] = false;
         *out = w->requests[job];
-        w->requests[job].ink = NULL;  // It's out's now.
+        w->requests[job].own = NULL;  // It's out's now.
     }
     pthread_mutex_unlock(&w->lock);
     return go;
@@ -373,7 +387,7 @@ static void *workerMain(void *data)
     openAll(w);
     while (takeRequest(w, &request)) {
         giveAnswer(w, &request, work(w, &request));
-        free(request.ink);
+        free(request.own);
     }
     kdHandFree(w->hand);
     for (int i = 0; i < KD_PACKAGES; i++)
@@ -428,7 +442,7 @@ void kdWorkerFree(KdWorker *worker)
     pthread_mutex_destroy(&worker->lock);
     for (int job = 0; job < JOBS; job++) {
         freeAnswer((Job)job, worker->answers[job]);
-        free(worker->requests[job].ink);
+        free(worker->requests[job].own);
     }
     kdSearchFree(worker->search);
     free(worker);
@@ -451,12 +465,12 @@ const KdDb *kdWorkerDb(KdWorker *worker, KdPackage package)
     return db;
 }
 
-static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char *text, KdInk *ink)
+static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char *text, void *own)
 {
     pthread_mutex_lock(&w->lock);
     Request *q = &w->requests[job];
-    KdInk *old_ink = q->ink;
-    q->ink = ink;
+    void *old_own = q->own;
+    q->own = own;
     q->job = job;
     q->ticket = ++w->tickets;
     q->ask = ask;
@@ -471,7 +485,7 @@ static uint32_t request(KdWorker *w, Job job, KdAsk ask, int number, const char 
     pthread_cond_signal(&w->wake);
     pthread_mutex_unlock(&w->lock);
     freeAnswer(job, old);
-    free(old_ink);
+    free(old_own);
     return ticket;
 }
 
@@ -545,4 +559,14 @@ KdKanjiFound *kdWorkerTakeReading(KdWorker *worker)
 KdHandFound *kdWorkerTakeHand(KdWorker *worker)
 {
     return take(worker, JOB_HAND);
+}
+
+uint32_t kdWorkerTask(KdWorker *worker, KdTask *task)
+{
+    return request(worker, JOB_TASK, KD_ASK_JAPANESE, 0, "", task);
+}
+
+KdTaskDone *kdWorkerTakeTask(KdWorker *worker)
+{
+    return take(worker, JOB_TASK);
 }

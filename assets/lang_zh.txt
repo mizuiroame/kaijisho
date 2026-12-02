@@ -1433,3 +1433,9 @@ zoology
 
 zuru verb
 zuru动词
+Save them as a deck (.apkg)
+保存为卡组（.apkg）
+The deck for KaiCards and Anki couldn't be written on the SD card.
+无法把KaiCards和Anki的卡组写入SD卡。
+%d favorites saved for KaiCards and Anki in %s.
+已将%d个收藏保存为KaiCards和Anki的卡组：%s。

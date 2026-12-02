@@ -25,3 +25,5 @@ void type(App *app, const char *text);
 // preview_data.c: downloading the dictionary.
 void dataScreens(App *app);
 void noDataScreens(const char *language);
+// preview_deck.c: the favorites as a deck (.apkg).
+void deckScreens(App *app);

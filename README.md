@@ -20,7 +20,8 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
 - **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading,
   with meanings, readings, school grade and frequency, their strokes drawn one by one, and the words written with them.
 - **JLPT levels** (N5 to N1) of words and kanji, as estimates: there have been no official lists since 2010.
-- **Favorites and history**, kept on the SD card; the favorites can be saved as a file that Anki imports.
+- **Favorites and history**, kept on the SD card; the favorites can be saved as a deck (`.apkg`) that KaiCards and
+  Anki open, or as a text file that Anki imports.
 - The app in **9 languages**: English, Español, Deutsch, Français, Italiano, Português, 日本語, 한국어 and 中文 (Settings >
   Display > Language; English by default). **The meanings are in English in every language**: JMdict's glosses in
   other languages have owners of their own and no permission for an app ([docs/legal.md](docs/legal.md)). The example

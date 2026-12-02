@@ -36,6 +36,7 @@ void appOpenData(App *app)
 {
     kdWorkerFree(app->worker);
     app->worker = NULL;
+    app->deck_ticket = 0;  // A deck not written yet went with the worker.
     app->opened = app->index_asked = app->searching = false;
     kdKanjiIndexFree(app->index);
     app->index = NULL;
@@ -142,6 +143,7 @@ void appUpdate(App *app, uint64_t now_ns)
         appKanjiEnter(app);
     appUpdatesTick(app);
     appDataTick(app);
+    appDeckTick(app);
     appTakeResults(app);
     appTakePages(app);
     appKanjiTake(app);

@@ -1433,3 +1433,9 @@ zoology
 
 zuru verb
 zuru 동사
+Save them as a deck (.apkg)
+덱으로 저장 (.apkg)
+The deck for KaiCards and Anki couldn't be written on the SD card.
+KaiCards와 Anki용 덱을 SD 카드에 쓰지 못했습니다.
+%d favorites saved for KaiCards and Anki in %s.
+즐겨찾기 %d개를 KaiCards와 Anki용으로 %s에 저장했습니다.

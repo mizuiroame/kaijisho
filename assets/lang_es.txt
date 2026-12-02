@@ -4,6 +4,8 @@ language = Español (Latinoamérica)
 %d favorites saved for Anki in %s. On a PC: Anki, File, Import.
 %d favoritos guardados para Anki en %s. En una PC: Anki, Archivo, Importar.
 
+%d favorites saved for KaiCards and Anki in %s.
+%d favoritos guardados para KaiCards y Anki en %s.
 
 %d MB: A downloads
 %d MB: A la descarga
@@ -1094,6 +1096,8 @@ grosero
 Ryuukyuu dialect
 dialecto de Ryuukyuu
 
+Save them as a deck (.apkg)
+Guardarlos como mazo (.apkg)
 
 Save them for Anki
 Guardarlos para Anki
@@ -1221,6 +1225,8 @@ El color de la fila elegida y de las marcas.
 The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
 Los archivos convertidos están bajo CC BY-SA 4.0 (su texto: creativecommons.org/licenses/by-sa/4.0). Reglas de conjugación: Yomitan, (c) Yomitan Authors, GPL 3.0 o posterior. Datos de caracteres: Unicode, Inc. (Unicode License V3).
 
+The deck for KaiCards and Anki couldn't be written on the SD card.
+No se pudo escribir el mazo para KaiCards y Anki en la tarjeta SD.
 
 The dictionary can't be opened.
 No se puede abrir el diccionario.

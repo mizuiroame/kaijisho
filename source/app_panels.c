@@ -44,6 +44,7 @@ int appMenuRows(const App *app, MenuItem *out)
     if (app->view == VIEW_HOME && app->tab == TAB_FAVORITES && app->favorites.count) {
         out[n++] = MENU_SORT_FAVORITES;
         out[n++] = MENU_EXPORT_FAVORITES;
+        out[n++] = MENU_EXPORT_DECK;
         out[n++] = MENU_CLEAR_FAVORITES;
     }
     if (app->view == VIEW_HOME && app->tab == TAB_HISTORY && app->history.count)
@@ -78,6 +79,7 @@ void appMenuChoose(App *app, MenuItem item)
             appSaveSettings(app);
             break;
         case MENU_EXPORT_FAVORITES: appExportFavorites(app); break;
+        case MENU_EXPORT_DECK: appExportDeck(app); break;
         case MENU_CLEAR_FAVORITES: confirm(app, CONFIRM_FAVORITES); break;
         case MENU_CLEAR_HISTORY: confirm(app, CONFIRM_HISTORY); break;
         case MENU_SETTINGS:

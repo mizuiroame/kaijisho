@@ -31,3 +31,4 @@ void testHand(void);
 void testUpdate(void);
 void testDownload(void);
 void testWorker(void);
+void testApkg(void);

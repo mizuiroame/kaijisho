@@ -1433,3 +1433,9 @@ zoologia
 
 zuru verb
 verbo zuru
+Save them as a deck (.apkg)
+Salvali come mazzo (.apkg)
+The deck for KaiCards and Anki couldn't be written on the SD card.
+Non è stato possibile scrivere il mazzo per KaiCards e Anki sulla scheda SD.
+%d favorites saved for KaiCards and Anki in %s.
+%d preferiti salvati per KaiCards e Anki in %s.

@@ -40,6 +40,7 @@ static const char *menuLabel(const App *app, MenuItem item)
         case MENU_CLEAR_FAVORITES: return T("Remove all the favorites");
         case MENU_SORT_FAVORITES: return app->prefs.favorites_by_reading ? T("Order: newest first") : T("Order: by reading");
         case MENU_EXPORT_FAVORITES: return T("Save them for Anki");
+        case MENU_EXPORT_DECK: return T("Save them as a deck (.apkg)");
         case MENU_SETTINGS: return T("Settings");
         case MENU_EXIT: return T("Exit KaiJisho");
         case MENU_COUNT: break;

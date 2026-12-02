@@ -71,6 +71,17 @@ typedef struct {
     int count;
 } KdHandFound;
 
+// Work of the app's own that uses SQLite (which has no locks: SQLITE_THREADSAFE=0), done on the worker's thread.
+// The task is one block from malloc, its run first: the worker frees it after running it, or if another replaces it.
+typedef struct KdTask {
+    bool (*run)(struct KdTask *task);
+} KdTask;
+
+typedef struct {
+    uint32_t ticket;
+    bool ok;  // What run returned.
+} KdTaskDone;
+
 typedef struct KdWorker KdWorker;
 
 // folder: where the databases are; file: names of each package in it (NULL or "" without it).
@@ -97,6 +108,10 @@ KdKanjiPage *kdWorkerTakeKanji(KdWorker *worker);
 KdKanjiIndex *kdWorkerTakeIndex(KdWorker *worker);
 KdKanjiFound *kdWorkerTakeReading(KdWorker *worker);
 KdHandFound *kdWorkerTakeHand(KdWorker *worker);
+// The task's ticket; its KdTaskDone, freed with free(), comes from kdWorkerTakeTask. A task not started yet is
+// replaced by the next one. NULL task: answered with ok false.
+uint32_t kdWorkerTask(KdWorker *worker, KdTask *task);
+KdTaskDone *kdWorkerTakeTask(KdWorker *worker);
 void kdHandFoundFree(KdHandFound *found);
 void kdResultsFree(KdResults *results);
 void kdDetailFree(KdDetail *detail);

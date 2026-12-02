@@ -49,6 +49,7 @@ typedef enum {
     MENU_CLEAR_FAVORITES,
     MENU_SORT_FAVORITES,
     MENU_EXPORT_FAVORITES,
+    MENU_EXPORT_DECK,
     MENU_SETTINGS,
     MENU_EXIT,
     MENU_COUNT,
@@ -163,6 +164,9 @@ typedef struct App {
     bool data_told;        // Newer data found by the daily look was said.
     DataRelease data_release;  // The latest release's dictionary files, once read.
     bool data_known;
+    uint32_t deck_ticket;  // The .apkg being written by the worker (app_deck.c), 0 for none.
+    int deck_count;
+    char deck_path[APP_FOLDER_MAX + 48];
 } App;
 
 // app.c
@@ -205,6 +209,9 @@ void appSortFavorites(App *app);
 void appSaveList(App *app, const WordList *list);
 // Writes the favorites, in their order on screen, as a file for Anki next to the config folder, and says where.
 void appExportFavorites(App *app);
+// The favorites as a deck for KaiCards and Anki (.apkg), written by the worker; appDeckTick says when it's done.
+void appExportDeck(App *app);
+void appDeckTick(App *app);
 
 // app_search.c
 void appStartSearch(App *app, const char *query, KdAsk ask);
