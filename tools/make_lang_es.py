@@ -19,8 +19,6 @@ PAIRS = {
     "This dictionary is from another version.": "Este diccionario es de otra versión.",
     "The example sentences' file is from another version of KaiJisho: they won't be shown.":
         "El archivo de oraciones de ejemplo es de otra versión de KaiJisho: no se mostrarán.",
-    "The Spanish file is from another version of KaiJisho: it won't be used.":
-        "El archivo de español es de otra versión de KaiJisho: no se usará.",
     "[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":
         "[A] Elegir  [R] Encontrados  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú",
     "[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu":
@@ -105,7 +103,8 @@ PAIRS = {
     "and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html":
         "JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan "
         "conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html",
-    "KaiJisho's own. Meanings are in English.": "El de KaiJisho. Los significados están en inglés.",
+    "KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.":
+        "El idioma de KaiJisho. Los significados quedan en inglés; las oraciones de ejemplo lo usan cuando Tatoeba las tiene.",
     "Kanji": "Kanji",
     "JLPT levels": "Niveles JLPT",
     "Estimates: there are no official lists. See About, Sources.": "Son estimados: no hay listas oficiales. Ver Acerca de, Fuentes.",
@@ -156,15 +155,12 @@ PAIRS = {
     "secondary school": "secundaria",
     "See": "Ver",
     "Settings": "Configuración",
-    "Shown after the English ones.": "Se muestran después de los ingleses.",
     "Small": "Pequeño",
     "Sources": "Fuentes",
-    "Spanish": "Español",
-    "Spanish meanings": "Significados en español",
-    "SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), Noto Sans (SIL OFL 1.1) and the "
-    "console's fonts. Also libnx, libounce and Mesa.":
-        "SQLite (dominio público), Zstandard (BSD), stb_image y stb_truetype (dominio público o MIT), Noto Sans (SIL OFL 1.1) y las "
-        "fuentes de la consola. También libnx, libounce y Mesa.",
+    "SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), "
+    "zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa.":
+        "SQLite (dominio público), Zstandard (BSD), stb_image y stb_truetype (dominio público o MIT), curl, Jansson (MIT), "
+        "zlib, Noto Sans (SIL OFL 1.1) y las fuentes de la consola. También libnx, libounce y Mesa.",
     "Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net":
         "Trazos: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net",
     "Text size": "Tamaño del texto",
@@ -204,6 +200,76 @@ PAIRS = {
     "Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.":
         "Escribe en japonés, en romaji (taberu, kōhī) o en inglés. También se encuentran las palabras conjugadas.",
     "X on a word, or holding a finger on it, keeps it here.": "X sobre una palabra, o mantener el dedo en ella, la guarda aquí.",
+    "%d favorites saved for Anki in %s. On a PC: Anki, File, Import.":
+        "%d favoritos guardados para Anki en %s. En una PC: Anki, Archivo, Importar.",
+    "%s installed: open KaiJisho again":
+        "%s instalada: abre KaiJisho de nuevo",
+    "%s is out":
+        "Salió la %s",
+    "%s is out, in Brewstore":
+        "Salió la %s, en Brewstore",
+    "%s is out, with new data: A says how":
+        "Salió la %s, con datos nuevos: A dice cómo",
+    "%s is out: A installs it":
+        "Salió la %s: A la instala",
+    "%s is out: A looks again":
+        "Salió la %s: A vuelve a buscar",
+    "A looks for one now, or installs the one found (checked against GitHub's SHA-256).":
+        "A busca una ahora, o instala la encontrada (comprobada con el SHA-256 de GitHub).",
+    "Already on it.":
+        "Ya está en eso.",
+    "Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.":
+        "Pregunta a GitHub una vez al día si hay un KaiJisho más nuevo, y lo dice. No se envía nada más.",
+    "Close KaiJisho and open it again to use the new version.":
+        "Cierra KaiJisho y ábrelo de nuevo para usar la versión nueva.",
+    "Couldn't look: A tries again":
+        "No se pudo buscar: A lo intenta de nuevo",
+    "Downloading %s... %d%%":
+        "Descargando la %s... %d%%",
+    "GitHub couldn't be reached.":
+        "No se pudo conectar con GitHub.",
+    "GitHub's answer about the latest version couldn't be used.":
+        "No se pudo usar la respuesta de GitHub sobre la última versión.",
+    "KaiJisho %s is installed: it runs from the next start.":
+        "KaiJisho %s está instalado: se usa desde el próximo inicio.",
+    "KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.":
+        "Salió KaiJisho %s y necesita archivos de diccionario nuevos: descarga KaiJisho.nro y %s de su página de GitHub (github.com/mizuiroame/kaijisho). Mientras tanto esta versión sigue funcionando.",
+    "KaiJisho %s is out, on its GitHub page.":
+        "Salió KaiJisho %s, en su página de GitHub.",
+    "KaiJisho %s is out, with new dictionary files: update it in Brewstore.":
+        "Salió KaiJisho %s, con archivos de diccionario nuevos: actualízalo en Brewstore.",
+    "KaiJisho %s is out: Settings > About installs it.":
+        "Salió KaiJisho %s: Configuración > Acerca de lo instala.",
+    "KaiJisho %s is out: update it in Brewstore.":
+        "Salió KaiJisho %s: actualízalo en Brewstore.",
+    "KaiJisho is up to date.":
+        "KaiJisho está al día.",
+    "Look for new versions":
+        "Buscar versiones nuevas",
+    "Looking...":
+        "Buscando...",
+    "New version":
+        "Versión nueva",
+    "Not installed: A tries again":
+        "No se instaló: A lo intenta de nuevo",
+    "Save them for Anki":
+        "Guardarlos para Anki",
+    "The download didn't match GitHub's checksum: nothing was changed.":
+        "La descarga no coincidió con la suma de verificación de GitHub: no se cambió nada.",
+    "The file for Anki couldn't be written on the SD card.":
+        "No se pudo escribir el archivo para Anki en la tarjeta SD.",
+    "The network can't be used.":
+        "No se puede usar la red.",
+    "The new version couldn't be downloaded.":
+        "No se pudo descargar la versión nueva.",
+    "The new version couldn't be written to the card: nothing was changed.":
+        "No se pudo escribir la versión nueva en la tarjeta: no se cambió nada.",
+    "This is %s: A looks now":
+        "Esta es la %s: A busca ahora",
+    "Up to date":
+        "Al día",
+    "Update it in Brewstore.":
+        "Actualízalo en Brewstore.",
 }
 
 

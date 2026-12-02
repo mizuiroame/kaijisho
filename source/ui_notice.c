@@ -21,30 +21,12 @@
 #define NOTICE_SHADOW_COLOR GFX_RGB(0x06, 0x06, 0x08)
 #define NOTICE_EDGE_COLOR GFX_RGB(0x3A, 0x3A, 0x44)
 
-// Splits text into at most two lines of max_w: the first ends at the last space
-// that fits; the second holds the rest (clipped when drawn). True if two.
-static bool wrap(const char *text, int max_w, char *first, char *second, size_t size)
+#define NOTICE_LINES 3  // A longer text is cut at the end of the last (the preview fails on it).
+
+// The lines of a bubble's text: broken at spaces, or anywhere in a text without them (Chinese, Japanese).
+static int wrap(const char *text, int max_w, char lines[NOTICE_LINES][160])
 {
-    snprintf(first, size, "%s", text);
-    second[0] = '\0';
-    if (fontTextWidth(FONT_REGULAR, NOTICE_TEXT_PX, text) <= max_w)
-        return false;
-    size_t cut = 0;
-    for (size_t i = 1; text[i] && i < size; i++) {
-        if (text[i] != ' ')
-            continue;
-        snprintf(first, size, "%.*s", (int)i, text);
-        if (fontTextWidth(FONT_REGULAR, NOTICE_TEXT_PX, first) > max_w)
-            break;
-        cut = i;
-    }
-    if (!cut) {  // No space that fits (a long word, or CJK text): the line is clipped as it is.
-        snprintf(first, size, "%s", text);
-        return false;
-    }
-    snprintf(first, size, "%.*s", (int)cut, text);
-    snprintf(second, size, "%s", text + cut + 1);
-    return true;
+    return uiWrapLines(FONT_REGULAR, NOTICE_TEXT_PX, text, max_w, lines, NOTICE_LINES);
 }
 
 static void drawIcon(NoticeKind kind, int cx, int cy)
@@ -62,20 +44,19 @@ static void drawIcon(NoticeKind kind, int cx, int cy)
 #define NOTICE_ROW_GAP 10               // Between stacked bubbles.
 #define NOTICE_ONE_LINE_H (NOTICE_ICON + 2 * 12)
 
-// A bubble's size for its text: w, h, and whether it takes two lines (first, second).
-static void measure(const Notice *n, int *w, int *h, bool *two, char *first, char *second, size_t size)
+// A bubble's size for its text, and its lines.
+static void measure(const Notice *n, int *w, int *h, int *count, char lines[NOTICE_LINES][160])
 {
-    int text_max = NOTICE_W_MAX - 2 * NOTICE_PAD - NOTICE_ICON - NOTICE_GAP;
-    *two = wrap(n->text, text_max, first, second, size);
-    int text_w = fontTextWidth(FONT_REGULAR, NOTICE_TEXT_PX, first);
-    if (*two) {
-        int w2 = fontTextWidth(FONT_REGULAR, NOTICE_TEXT_PX, second);
-        text_w = w2 > text_w ? w2 : text_w;
+    int text_max = NOTICE_W_MAX - 2 * NOTICE_PAD - NOTICE_ICON - NOTICE_GAP, text_w = 0;
+    *count = wrap(n->text, text_max, lines);
+    for (int i = 0; i < *count; i++) {
+        int line_w = fontTextWidth(FONT_REGULAR, NOTICE_TEXT_PX, lines[i]);
+        text_w = line_w > text_w ? line_w : text_w;
     }
     text_w = text_w > text_max ? text_max : text_w;
     *w = 2 * NOTICE_PAD + NOTICE_ICON + NOTICE_GAP + text_w;
     *w = *w < NOTICE_W_MIN ? NOTICE_W_MIN : *w;
-    *h = 2 * NOTICE_PAD - 8 + (*two ? 2 : 1) * NOTICE_LINE_H;
+    *h = 2 * NOTICE_PAD - 8 + (*count > 1 ? *count : 1) * NOTICE_LINE_H;
     *h = *h < NOTICE_ONE_LINE_H ? NOTICE_ONE_LINE_H : *h;
 }
 
@@ -85,8 +66,7 @@ static float ease(float slide)
     return 1.0f - t * t * t;
 }
 
-static void drawBubble(const NoticeView *v, int y_place, int w, int h, bool two, const char *first,
-                       const char *second)
+static void drawBubble(const NoticeView *v, int y_place, int w, int h, int count, char lines[NOTICE_LINES][160])
 {
     const Notice *n = v->notice;
     float eased = ease(v->slide < 0.0f ? 0.0f : v->slide > 1.0f ? 1.0f : v->slide);
@@ -103,11 +83,9 @@ static void drawBubble(const NoticeView *v, int y_place, int w, int h, bool two,
     int text_x = x + NOTICE_PAD + NOTICE_ICON + NOTICE_GAP;
     float middle = (float)y + (float)h / 2.0f;
     gfxSetClip(text_x, y, text_max, h);  // A line too long for the bubble is cut at its edge.
-    if (two) {
-        fontDrawMiddle(FONT_REGULAR, NOTICE_TEXT_PX, text_x, middle - NOTICE_LINE_H / 2.0f, first, COLOR_TEXT);
-        fontDrawMiddle(FONT_REGULAR, NOTICE_TEXT_PX, text_x, middle + NOTICE_LINE_H / 2.0f, second, COLOR_TEXT);
-    } else {
-        fontDrawMiddle(FONT_REGULAR, NOTICE_TEXT_PX, text_x, middle, first, COLOR_TEXT);
+    for (int i = 0; i < count; i++) {
+        float line_y = middle + ((float)i - (float)(count - 1) / 2.0f) * NOTICE_LINE_H;
+        fontDrawMiddle(FONT_REGULAR, NOTICE_TEXT_PX, text_x, line_y, lines[i], COLOR_TEXT);
     }
     gfxResetClip();
     if (v->slide >= 1.0f && !v->leaving)  // Fully in: a tap sends it away.
@@ -118,23 +96,21 @@ void uiDrawNotices(const NoticeView *views, int count)
 {
     int heights[NOTICE_STACK + 1];
     for (int i = 0; i < count; i++) {
-        int w;
-        bool two;
-        char first[NOTICE_TEXT_MAX], second[NOTICE_TEXT_MAX];
-        measure(views[i].notice, &w, &heights[i], &two, first, second, sizeof(first));
+        int w, line_count;
+        char lines[NOTICE_LINES][160];
+        measure(views[i].notice, &w, &heights[i], &line_count, lines);
     }
     // Oldest first, so the newer ones are drawn over them while they move.
     for (int i = count - 1; i >= 0; i--) {
         const NoticeView *v = &views[i];
-        int w, h;
-        bool two;
-        char first[NOTICE_TEXT_MAX], second[NOTICE_TEXT_MAX];
-        measure(v->notice, &w, &h, &two, first, second, sizeof(first));
+        int w, h, line_count;
+        char lines[NOTICE_LINES][160];
+        measure(v->notice, &w, &h, &line_count, lines);
         // A row is a one-line bubble and its gap; two-line bubbles above push it further down.
         float y = (float)NOTICE_TOP + v->row * (float)(NOTICE_ONE_LINE_H + NOTICE_ROW_GAP);
         for (int j = 0; j < count; j++)
             if (j != i && views[j].row < v->row - 0.01f && !views[j].leaving)
                 y += (float)(heights[j] - NOTICE_ONE_LINE_H) * (v->row - views[j].row < 1.0f ? v->row - views[j].row : 1.0f);
-        drawBubble(v, (int)y, w, h, two, first, second);
+        drawBubble(v, (int)y, w, h, line_count, lines);
     }
 }

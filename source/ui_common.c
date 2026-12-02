@@ -62,6 +62,20 @@ int uiDrawHeader(const char *title)
     return MARGIN + 34 + title_w;
 }
 
+static int g_cut;  // Texts left unfinished since the last uiTextsCut.
+
+void uiNoteCut(void)
+{
+    g_cut++;
+}
+
+int uiTextsCut(void)
+{
+    int cut = g_cut;
+    g_cut = 0;
+    return cut;
+}
+
 int uiWrapLines(FontFace face, int px, const char *text, int w, char lines[][160], int max_lines)
 {
     int n = 0;
@@ -90,6 +104,8 @@ int uiWrapLines(FontFace face, int px, const char *text, int w, char lines[][160
         snprintf(lines[n++], 160, "%.*s", (int)best, s);
         s += best;
     }
+    if (s[strspn(s, " ")])
+        uiNoteCut();
     return n;
 }
 

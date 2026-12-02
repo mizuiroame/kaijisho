@@ -15,22 +15,37 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
   English meaning, the likeliest words first.
 - **Conjugated words** lead to their dictionary form, with the steps between: 食べさせられた is 食べる, causative, passive, past.
 - **Words**: every form and reading with its marks, the meanings with their parts of speech, fields and notes, references
-  to other words, and example sentences, each with its author.
+  to other words, and example sentences, each with its author and a translation in your language when Tatoeba has one
+  (English otherwise).
 - **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading,
   with meanings, readings, school grade and frequency, their strokes drawn one by one, and the words written with them.
 - **JLPT levels** (N5 to N1) of words and kanji, as estimates: there have been no official lists since 2010.
-- **Favorites and history**, kept on the SD card.
-- English and Spanish (the app; meanings are in English), by buttons and by touch, 1080p and sharper on a 4K TV.
+- **Favorites and history**, kept on the SD card; the favorites can be saved as a file that Anki imports.
+- The app in **9 languages**: English, Español, Deutsch, Français, Italiano, Português, 日本語, 한국어 and 中文 (Settings >
+  Display > Language; English by default). **The meanings are in English in every language**: JMdict's glosses in
+  other languages have owners of their own and no permission for an app ([docs/legal.md](docs/legal.md)). The example
+  sentences come in your language when Tatoeba has them.
+- By buttons and by touch, 1080p and sharper on a 4K TV.
 
-It's an app of its own, without network: nothing you look up leaves the console.
+It's an app of its own: **nothing you look up leaves the console**. The only thing it sends is a question to GitHub, at
+most once a day, whether there's a newer KaiJisho (Settings > About > Look for new versions turns it off).
+
+## Updates
+
+Settings > About > New version says whether there's a newer KaiJisho. Installed with Brewstore
+(`sdmc:/brewstore/apps/kaijisho/`), Brewstore updates it, with its data. Copied by hand to `sdmc:/switch/`, A installs
+the new `KaiJisho.nro` in place of this one (never any other file), after checking its SHA-256 against GitHub's; it
+runs from the next start. A version that needs dictionary files of another format isn't installed from the app, so
+that it never leaves you with an app that can't open its data: it says which data zip to get, and this version keeps
+working until you copy both.
 
 ## What it doesn't do (yet)
 
-- Download or update its data by itself: the files are copied by hand.
 - Names of people and places, or pitch accents.
 - Make flashcards.
-- Meanings in other languages than English: the Spanish ones of JMdict have their own owners, and it isn't clear they can be
-  used here.
+- Meanings in other languages than English: JMdict's German, French, Spanish and other glosses, and KANJIDIC2's
+  French, Spanish and Portuguese meanings, have their own owners, and no permission for an app is known.
+- Download the dictionary's data by itself (an update only says which zip to get).
 
 ## Install
 
@@ -61,9 +76,10 @@ Settings > Data > Look again (the newest date is used). Anyone can also make the
 
 ## Building
 
-With [ounce-devkit](https://github.com/ouncebrew/ounce-devkit)'s Docker image (`ounce-devkit`):
+With [ounce-devkit](https://github.com/ouncebrew/ounce-devkit)'s Docker image and devkitPro's curl, Jansson and
+mbedTLS for the Switch (the `kaijisho-devkit` image has them, as KaiCards'):
 
-    docker run --rm -v "$PWD:/src" -w /src ounce-devkit make        # KaiJisho.nro
+    DEVKIT=kaijisho-devkit sh tools/build_nro.sh        # KaiJisho.nro
 
 Tests, in the image of `tests/Dockerfile.host`:
 
@@ -72,10 +88,10 @@ Tests, in the image of `tests/Dockerfile.host`:
     MEM=3g sh tools/run.sh make -C tests run              # unit tests, ASan and UBSan
     MEM=3g sh tools/run.sh make -C tests tsan             # the same, ThreadSanitizer
     MEM=3g sh tools/run.sh make -C tests fuzz             # damaged databases
-    python3 tools/lang_check.py assets/lang_es.txt
+    for l in es de fr it pt ja ko zh; do python3 tools/lang_check.py assets/lang_$l.txt; done
 
 With the sources downloaded (docs/data.md): `make -C tests real` and `perf`, and `sh tools/preview.sh`, which draws every
-screen and tries every control.
+screen in the nine languages, tries every control and fails on a text that doesn't fit (`PREVIEW_LANG=de` for one).
 
 | Files | What they do |
 |---|---|

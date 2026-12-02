@@ -1,0 +1,1348 @@
+# KaiJisho 简体中文。
+# 每行英文后面是其译文，每对之间空一行。
+# %d、%s 等占位符保持原样，顺序不变。详见 source/lang.h。
+language = 简体中文
+
+%d favorites saved for Anki in %s. On a PC: Anki, File, Import.
+已将%d个收藏保存为Anki文件：%s。在电脑上：Anki，文件，导入。
+
+%d strokes
+%d画
+
+%s installed: open KaiJisho again
+%s已安装：请重新打开KaiJisho
+
+%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s
+%s用于更新的KaiJisho。请更新应用，或下载KaiJisho %s的数据zip（%s）。文件放在%s
+
+%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s
+%s用于更旧的KaiJisho。请下载KaiJisho %s的数据zip（%s），并把文件复制到%s
+
+%s is out
+%s 已发布
+
+%s is out, in Brewstore
+%s 已发布，在 Brewstore 中
+
+%s is out, with new data: A says how
+%s已发布，需要新数据：按A查看方法
+
+%s is out: A installs it
+%s 已发布：按 A 安装
+
+%s is out: A looks again
+%s 已发布：按 A 重新检查
+
+12-hour
+12小时制
+
+24-hour
+24小时制
+
+[<>] Change  [A] Choose  [B] Back
+[<>] 更改  [A] 选择  [B] 返回
+
+[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
+[^v] 滚动  [<>] 链接  [A] 打开链接  [X] 收藏  [L][R] 单词  [Y] 搜索  [B] 返回  [+] 菜单
+
+[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 单词  [A] 打开  [X] 重放笔顺  [Y] 搜索  [B] 返回  [+] 菜单
+
+[A] Choose  [B] Back
+[A] 选择  [B] 返回
+
+[A] Choose  [B] Close
+[A] 选择  [B] 关闭
+
+[A] Choose  [B] Close  [+] Exit
+[A] 选择  [B] 关闭  [+] 退出
+
+[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 选择  [R] 找到的汉字  [X] 清空  [Y] 按读音  [-] 手写  [ZL][ZR] 标签  [+] 菜单
+
+[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
+[A] 按住书写  [X] 撤销  [Y] 清空  [R] 找到的汉字  [-] 部件  [ZL][ZR] 标签
+
+[A] Open  [B] Close
+[A] 打开  [B] 关闭
+
+[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [L] 部件  [X] 清空  [Y] 按读音  [-] 手写  [ZL][ZR] 标签  [+] 菜单
+
+[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [X] 移除  [-] 顺序  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
+
+[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [X] 移除  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 打开  [X] 含此字的词  [L] 纸  [Y] 清空  [-] 部件  [ZL][ZR] 标签
+
+[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [Y] 搜索  [X] 收藏  [L][R] 语言  [ZL][ZR] 标签  [+] 菜单
+
+[B] Back
+[B] 返回
+
+[ZL][ZR] Tabs  [+] Menu
+[ZL][ZR] 标签  [+] 菜单
+
+A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
+用于Switch 2自制软件的日语词典，作者Mizuiro。GNU AGPL 3.0或更高版本下的自由软件。
+
+A list of words couldn't be read from the SD card.
+无法从SD卡读取单词列表。
+
+A looks for one now, or installs the one found (checked against GitHub's SHA-256).
+按A立即检查，或安装已找到的版本（用GitHub的SHA-256校验）。
+
+A meaning
+释义
+
+A new search
+新的搜索
+
+A reading, in kana or romaji
+读音（假名或罗马字）
+
+abbreviation
+缩写
+
+About
+关于
+
+Accent color
+强调色
+
+Added to favorites.
+已加入收藏。
+
+adverb
+副词
+
+adverb with to
+带to的副词
+
+adverbial noun
+副词性名词
+
+After copying files to the folder.
+把文件复制到文件夹之后。
+
+agriculture
+农业
+
+Already on it.
+已在进行中。
+
+Amber
+琥珀色
+
+anatomy
+解剖学
+
+and such (tari)
+之类（tari）
+
+Another file
+另一个文件
+
+archaic
+古语
+
+archeology
+考古学
+
+architecture
+建筑
+
+art
+艺术
+
+Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
+每天向GitHub询问一次是否有更新的KaiJisho，并告诉你。不会发送其他任何内容。
+
+astronomy
+天文学
+
+ateji
+当て字
+
+audiovisual
+视听
+
+auxiliary
+助词性
+
+auxiliary adjective
+补助形容词
+
+auxiliary verb
+助动词
+
+aviation
+航空
+
+Back
+返回
+
+baseball
+棒球
+
+biochemistry
+生物化学
+
+biology
+生物学
+
+Blue
+蓝色
+
+botany
+植物学
+
+boxing
+拳击
+
+Brazilian
+巴西
+
+Buddhism
+佛教
+
+business
+商务
+
+By reading
+按读音
+
+Cancel
+取消
+
+card games
+纸牌游戏
+
+causative
+使役
+
+character
+角色
+
+chemistry
+化学
+
+children's language
+儿语
+
+Chinese mythology
+中国神话
+
+Choose the components of a kanji
+选择汉字的部件
+
+Christianity
+基督教
+
+civil engineering
+土木工程
+
+Clear
+清空
+
+Clear it
+清空
+
+Clear the history
+清空历史记录
+
+Clear the whole history?
+清空全部历史记录？
+
+Clock
+时钟
+
+Close KaiJisho and open it again to use the new version.
+关闭KaiJisho再重新打开，即可使用新版本。
+
+clothing
+服装
+
+colloquial
+口语
+
+common
+常用
+
+company
+公司
+
+Components
+部件
+
+computing
+计算机
+
+conjunction
+连词
+
+copula
+系词
+
+Copy kd2-core-DATE.db to this folder: %s
+请把kd2-core-DATE.db复制到此文件夹：%s
+
+Couldn't look: A tries again
+无法检查：按 A 重试
+
+counter
+量词
+
+creature
+生物
+
+Credits and licenses
+致谢和许可证
+
+crystallography
+晶体学
+
+Cyan
+青色
+
+Damaged
+已损坏
+
+Data
+数据
+
+dated
+过时
+
+deity
+神祇
+
+dentistry
+牙科
+
+derogatory
+贬义
+
+Dictionary
+词典
+
+Display
+显示
+
+document
+文献
+
+don't (slang)
+不（俚语）
+
+Downloading %s... %d%%
+正在下载 %s... %d%%
+
+ecology
+生态学
+
+economics
+经济学
+
+electricity
+电学
+
+electronics
+电子学
+
+embryology
+胚胎学
+
+engineering
+工程
+
+English
+英语
+
+entomology
+昆虫学
+
+Estimates: there are no official lists. See About, Sources.
+估计值：没有官方列表。见“关于”，“来源”。
+
+euphemism
+委婉语
+
+event
+事件
+
+Every license: github.com/mizuiroame/kaijisho, docs/legal.md
+所有许可证：github.com/mizuiroame/kaijisho，docs/legal.md
+
+Example sentences
+例句
+
+Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org
+例句：Tatoeba，CC BY 2.0 FR，作者见各句：tatoeba.org
+
+Exit
+退出
+
+Exit KaiJisho
+退出KaiJisho
+
+Exit KaiJisho?
+要退出KaiJisho吗？
+
+explanation
+说明
+
+expression
+表达
+
+familiar
+亲昵
+
+Favorites
+收藏
+
+fiction
+虚构
+
+figuratively
+比喻
+
+figure skating
+花样滑冰
+
+film
+电影
+
+finance
+金融
+
+fishing
+钓鱼
+
+Folder
+文件夹
+
+food, cooking
+食物、烹饪
+
+For a newer KaiJisho
+用于更新的KaiJisho
+
+For an older KaiJisho
+用于更旧的KaiJisho
+
+formal or literary
+正式或书面
+
+four-kanji word
+四字熟语
+
+gardening
+园艺
+
+genetics
+遗传学
+
+geography
+地理
+
+geology
+地质学
+
+geometry
+几何
+
+GitHub couldn't be reached.
+无法连接到 GitHub。
+
+GitHub's answer about the latest version couldn't be used.
+无法使用 GitHub 关于最新版本的回复。
+
+given name
+名字
+
+go (game)
+围棋
+
+godan verb
+五段动词
+
+godan verb (-aru)
+五段动词（-aru）
+
+godan verb (iku)
+五段动词（iku）
+
+godan verb (irregular ru)
+五段动词（不规则ru）
+
+godan verb (special u)
+五段动词（特殊u）
+
+godan verb (uru)
+五段动词（uru）
+
+golf
+高尔夫
+
+grammar
+语法
+
+Greek mythology
+希腊神话
+
+group
+团体
+
+hanafuda
+花札
+
+historical
+历史
+
+History
+历史记录
+
+Hokkaido dialect
+北海道方言
+
+honorific
+尊敬语
+
+horse racing
+赛马
+
+How words are looked for, and what a word's page shows.
+单词的查找方式，以及单词页面显示的内容。
+
+humble
+谦让语
+
+i-adjective
+い形容词
+
+i-adjective (yoi/ii)
+い形容词（yoi/ii）
+
+ichidan verb
+一段动词
+
+ichidan verb (kureru)
+一段动词（kureru）
+
+idiom
+惯用语
+
+if (ba)
+假定（ba）
+
+if (tara)
+假定（tara）
+
+imperative
+命令形
+
+In names
+名乘
+
+interjection
+感叹词
+
+Internet
+互联网
+
+Internet slang
+网络俚语
+
+intransitive
+不及物
+
+irregular kana
+不规则假名
+
+irregular kanji
+不规则汉字
+
+irregular nu verb
+nu不规则动词
+
+irregular okurigana
+不规则送假名
+
+irregular ru verb
+ru不规则动词
+
+Japanese
+日语
+
+Japanese mythology
+日本神话
+
+Japanese, romaji or a meaning
+日语、罗马字或释义
+
+JLPT levels
+JLPT级别
+
+JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.
+JLPT级别是估计值（没有官方列表）：Jonathan Waller的JLPT Resources，CC BY：tanos.co.uk/jlpt。单词由yomitan-jlpt-vocab对应（CC BY-SA 4.0）；汉字列表为OpenJLPT保存的版本。
+
+JLPT N%d (estimate)
+JLPT N%d（估计）
+
+JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict、KANJIDIC2和RADKFILE/KRADFILE是Electronic Dictionary Research and Development Group的财产，依照该组织的许可（CC BY-SA 4.0）使用：www.edrdg.org/edrdg/licence.html
+
+jocular
+戏谑
+
+kabuki
+歌舞伎
+
+KaiJisho %s is installed: it runs from the next start.
+KaiJisho %s已安装：下次启动时生效。
+
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
+KaiJisho %s已发布，需要新的词典文件：请从其GitHub页面（github.com/mizuiroame/kaijisho）下载KaiJisho.nro和%s。在此之前，此版本仍可使用。
+
+KaiJisho %s is out, on its GitHub page.
+KaiJisho %s已发布，见其GitHub页面。
+
+KaiJisho %s is out, with new dictionary files: update it in Brewstore.
+KaiJisho %s已发布，带新的词典文件：请在Brewstore中更新。
+
+KaiJisho %s is out: Settings > About installs it.
+KaiJisho %s已发布：在“设置”>“关于”中安装。
+
+KaiJisho %s is out: update it in Brewstore.
+KaiJisho %s已发布：请在Brewstore中更新。
+
+KaiJisho is up to date.
+KaiJisho已是最新版本。
+
+KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.
+KaiJisho的界面语言。释义保持英语；Tatoeba有该语言的例句时，例句使用该语言。
+
+Kanji
+汉字
+
+Kansai adverb
+关西副词
+
+Kansai dialect
+关西方言
+
+Kansai if (tara)
+关西：假定（tara）
+
+Kansai negative
+关西否定
+
+Kansai past
+关西过去
+
+Kansai tari
+关西：tari
+
+Kansai te form
+关西：te形
+
+Kantou dialect
+关东方言
+
+kari adjective (archaic)
+kari形容词（古语）
+
+Keeps the words you open, on the SD card.
+在SD卡上保存你打开的单词。
+
+ku adjective (archaic)
+ku形容词（古语）
+
+Kun'yomi
+训读
+
+kuru verb
+kuru动词
+
+Kyoto dialect
+京都方言
+
+Kyuushuu dialect
+九州方言
+
+Language
+语言
+
+Language, colors, text size and clock.
+语言、颜色、字号和时钟。
+
+Large
+大
+
+law
+法律
+
+legend
+传说
+
+linguistics
+语言学
+
+literally
+字面上
+
+logic
+逻辑
+
+Look again
+重新查找
+
+Look for new versions
+检查新版本
+
+Look for the dictionary again
+重新查找词典
+
+Looking...
+正在检查...
+
+Made by
+制作者
+
+mahjong
+麻将
+
+manga
+漫画
+
+manga slang
+漫画俚语
+
+martial arts
+武术
+
+mathematics
+数学
+
+mechanical engineering
+机械工程
+
+medicine
+医学
+
+Medium
+中
+
+men's language
+男性用语
+
+meteorology
+气象学
+
+military
+军事
+
+mineralogy
+矿物学
+
+mining
+采矿
+
+motorsport
+赛车
+
+music
+音乐
+
+mythology
+神话
+
+n (slang)
+n（俚语）
+
+na-adjective
+な形容词
+
+Nagano dialect
+长野方言
+
+nari adjective (archaic)
+nari形容词（古语）
+
+negative
+否定
+
+New version
+新版本
+
+nidan verb (archaic)
+二段动词（古语）
+
+No favorites yet.
+还没有收藏。
+
+No kanji is read so.
+没有这样读的汉字。
+
+No words found.
+没有找到单词。
+
+No words yet.
+还没有单词。
+
+noh
+能剧
+
+Not affiliated with any of them, nor with Nintendo.
+与它们以及任天堂均无关联。
+
+Not installed: A tries again
+未安装：按 A 重试
+
+Not there
+不存在
+
+noun
+名词
+
+noun (-sa)
+名词（-sa）
+
+noun as a prefix
+作前缀的名词
+
+noun as a suffix
+作后缀的名词
+
+noun before another
+修饰名词的名词
+
+noun of time
+时间名词
+
+noun with no
+带no的名词
+
+number
+数词
+
+number %d in newspapers
+报纸中第%d位
+
+object
+物品
+
+obsolete
+废弃
+
+Of a word's page.
+单词页面的。
+
+Off
+关
+
+old kana
+旧假名
+
+old kanji
+旧汉字
+
+On
+开
+
+On a word's page, with their authors.
+在单词页面上，附作者。
+
+On'yomi
+音读
+
+ongoing
+进行
+
+only %s
+仅%s
+
+onomatopoeia
+拟声拟态词
+
+Open
+打开
+
+Open source (AGPL 3.0)  ·  by Mizuiro
+开源（AGPL 3.0）  ·  作者Mizuiro
+
+Opening...
+正在打开...
+
+Opposite
+反义词
+
+Order: by reading
+顺序：按读音
+
+Order: newest first
+顺序：最新在前
+
+organization
+组织
+
+ornithology
+鸟类学
+
+Osaka dialect
+大阪方言
+
+other
+其他
+
+paleontology
+古生物学
+
+particle
+助词
+
+passive
+被动
+
+past
+过去
+
+pathology
+病理学
+
+person
+人物
+
+pharmacology
+药理学
+
+philosophy
+哲学
+
+photography
+摄影
+
+physics
+物理学
+
+physiology
+生理学
+
+Pink
+粉色
+
+place
+地名
+
+poetic
+诗歌用语
+
+polite
+礼貌语
+
+politics
+政治
+
+potential
+可能
+
+potential or passive
+可能或被动
+
+pre-noun adjective
+连体词
+
+prefix
+前缀
+
+printing
+印刷
+
+product
+产品
+
+professional wrestling
+职业摔角
+
+pronoun
+代词
+
+proper noun
+专有名词
+
+proverb
+谚语
+
+psychiatry
+精神病学
+
+psychoanalysis
+精神分析
+
+psychology
+心理学
+
+Purple
+紫色
+
+quotation
+引语
+
+railway station
+火车站
+
+railways
+铁路
+
+rare
+罕见
+
+rare kana
+罕见假名
+
+rare kanji
+罕见汉字
+
+Read %s: %d
+读作%s的汉字：%d
+
+religion
+宗教
+
+Remove all the favorites
+移除全部收藏
+
+Remove all the favorites?
+要移除全部收藏吗？
+
+Remove them
+移除
+
+Removed from favorites.
+已从收藏中移除。
+
+Romaji
+罗马字
+
+Roman mythology
+罗马神话
+
+rude
+粗鲁
+
+Ryuukyuu dialect
+琉球方言
+
+Save them for Anki
+保存为Anki文件
+
+school grade %d
+%d年级
+
+Search
+搜索
+
+search only
+仅用于搜索
+
+secondary school
+中学
+
+See
+参见
+
+seems
+似乎
+
+sensitive
+敏感
+
+service
+服务
+
+Settings
+设置
+
+shiku adjective (archaic)
+shiku形容词（古语）
+
+Shinto
+神道
+
+ship
+船
+
+shogi
+将棋
+
+short causative
+短使役
+
+skiing
+滑雪
+
+slang
+俚语
+
+Small
+小
+
+Sources
+来源
+
+special reading
+特殊读音
+
+sports
+体育
+
+SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa.
+SQLite（公有领域）、Zstandard（BSD）、stb_image和stb_truetype（公有领域或MIT）、curl、Jansson（MIT）、zlib、Noto Sans（SIL OFL 1.1）以及主机字体。还有libnx、libounce和Mesa。
+
+statistics
+统计学
+
+stem
+连用形
+
+stock market
+股市
+
+Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+笔顺：KanjiVG，(c) Ulrich Apel，CC BY-SA 3.0：kanjivg.tagaini.net
+
+su verb (archaic)
+su动词（古语）
+
+suffix
+后缀
+
+sumo
+相扑
+
+surgery
+外科
+
+surname
+姓
+
+suru verb
+suru动词
+
+suru verb (special)
+suru动词（特殊）
+
+takes suru
+可接suru
+
+taru adjective
+taru形容词
+
+te form
+te形
+
+telecommunications
+电信
+
+television
+电视
+
+Text size
+字号
+
+That language couldn't be read.
+无法读取该语言。
+
+The color of the chosen row and the marks.
+选中行和标记的颜色。
+
+The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+转换后的文件采用CC BY-SA 4.0，附有许可证文本。活用规则：Yomitan，(c) Yomitan Authors，GPL 3.0或更高版本。字符数据：Unicode, Inc.（Unicode License V3）。
+
+The dictionary can't be opened.
+无法打开词典。
+
+The dictionary couldn't be read.
+无法读取词典。
+
+The dictionary couldn't be started.
+无法启动词典。
+
+The dictionary isn't on the SD card yet.
+SD卡上还没有词典。
+
+The dictionary's files are made from these sources. They aren't part of the app.
+词典文件由这些来源制作，不属于应用本身。
+
+The dictionary's files on the SD card.
+SD卡上的词典文件。
+
+The download didn't match GitHub's checksum: nothing was changed.
+下载内容与 GitHub 的校验和不符：未做任何更改。
+
+The example sentences' file is from another version of KaiJisho: they won't be shown.
+例句文件属于另一个版本的KaiJisho：不会显示例句。
+
+The favorites are full.
+收藏已满。
+
+The file for Anki couldn't be written on the SD card.
+无法把Anki文件写入SD卡。
+
+The file's date is that of the JMdict it was made from.
+文件日期是其所用JMdict的日期。
+
+The keyboard couldn't be opened.
+无法打开键盘。
+
+The list couldn't be saved on the SD card.
+无法把列表保存到SD卡。
+
+The network can't be used.
+无法使用网络。
+
+The new version couldn't be downloaded.
+无法下载新版本。
+
+The new version couldn't be written to the card: nothing was changed.
+无法将新版本写入SD卡：未做任何更改。
+
+The settings couldn't be saved on the SD card.
+无法把设置保存到SD卡。
+
+The time at the top right.
+右上角的时间。
+
+The version, where the dictionary comes from, and licenses.
+版本、词典来源和许可证。
+
+The words you open are kept here.
+你打开的单词保存在这里。
+
+This dictionary is from another version.
+此词典属于另一个版本。
+
+This is %s: A looks now
+当前为 %s：按 A 立即检查
+
+This kanji isn't in the dictionary.
+词典中没有这个汉字。
+
+This word isn't in the dictionary.
+词典中没有这个单词。
+
+too much
+过于
+
+Tosa dialect
+土佐方言
+
+Touhoku dialect
+东北方言
+
+trademark
+商标
+
+transitive
+及物
+
+Try another spelling, or the other language.
+试试别的写法，或另一种语言。
+
+Tsugaru dialect
+津轻方言
+
+unclassified
+未分类
+
+unclassified name
+未分类名称
+
+Undo
+撤销
+
+Up to date
+已是最新
+
+Update it in Brewstore.
+请在 Brewstore 中更新。
+
+used in names
+用于名字
+
+usually in kana
+通常用假名
+
+verb
+动词
+
+Vermilion
+朱红
+
+veterinary
+兽医学
+
+video games
+电子游戏
+
+volitional
+意志形
+
+volitional (slang)
+意志形（俚语）
+
+vulgar
+粗俗
+
+want to
+想要
+
+What KaiJisho is made with.
+KaiJisho用到的东西。
+
+What letters typed are taken as first. Japanese letters are always Japanese.
+输入的字母先被当作什么。日文字符始终按日语处理。
+
+Where the dictionary comes from.
+词典的来源。
+
+Where the files are looked for.
+查找文件的位置。
+
+With a finger, or with the left stick while holding A
+用手指，或按住A用左摇杆
+
+With these components: %d
+含这些部件的汉字：%d
+
+women's language
+女性用语
+
+work
+作品
+
+Write
+手写
+
+Write a kanji or a kana
+写一个汉字或假名
+
+Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.
+用日语、罗马字（taberu、kōhī）或英语输入。也能找到活用后的词。
+
+X on a word, or holding a finger on it, keeps it here.
+在单词上按X或长按，就会保存在这里。
+
+yodan verb (archaic)
+四段动词（古语）
+
+zoology
+动物学
+
+zuru verb
+zuru动词

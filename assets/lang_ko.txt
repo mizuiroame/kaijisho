@@ -1,0 +1,1348 @@
+# KaiJisho 한국어.
+# 영어 줄 다음에 번역 줄이 오고, 쌍 사이에는 빈 줄이 하나 있습니다.
+# %d, %s 등은 그대로, 같은 순서로 둡니다. source/lang.h 참고.
+language = 한국어
+
+%d favorites saved for Anki in %s. On a PC: Anki, File, Import.
+즐겨찾기 %d개를 Anki용으로 %s에 저장했습니다. PC의 Anki에서 파일 > 가져오기.
+
+%d strokes
+%d획
+
+%s installed: open KaiJisho again
+%s 설치됨: KaiJisho를 다시 여세요
+
+%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s
+%s은(는) 더 새로운 KaiJisho용입니다. 앱을 업데이트하거나 KaiJisho %s의 데이터 zip을 %s에서 받으세요. 파일 위치: %s
+
+%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s
+%s은(는) 더 오래된 KaiJisho용입니다. KaiJisho %s의 데이터 zip을 %s에서 받아 파일을 %s에 복사하세요
+
+%s is out
+%s 출시됨
+
+%s is out, in Brewstore
+%s 출시됨, Brewstore에서
+
+%s is out, with new data: A says how
+%s 출시됨, 새 데이터 필요: A로 방법 보기
+
+%s is out: A installs it
+%s 출시됨: A로 설치
+
+%s is out: A looks again
+%s 출시됨: A로 다시 확인
+
+12-hour
+12시간제
+
+24-hour
+24시간제
+
+[<>] Change  [A] Choose  [B] Back
+[<>] 변경  [A] 선택  [B] 뒤로
+
+[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
+[^v] 스크롤  [<>] 링크  [A] 링크 열기  [X] 즐겨찾기  [L][R] 단어  [Y] 검색  [B] 뒤로  [+] 메뉴
+
+[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 단어  [A] 열기  [X] 획순 다시  [Y] 검색  [B] 뒤로  [+] 메뉴
+
+[A] Choose  [B] Back
+[A] 선택  [B] 뒤로
+
+[A] Choose  [B] Close
+[A] 선택  [B] 닫기
+
+[A] Choose  [B] Close  [+] Exit
+[A] 선택  [B] 닫기  [+] 종료
+
+[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 선택  [R] 찾은 한자  [X] 지우기  [Y] 읽기로  [-] 손글씨  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
+[A] 누른 채 쓰기  [X] 되돌리기  [Y] 지우기  [R] 찾은 한자  [-] 부수  [ZL][ZR] 탭
+
+[A] Open  [B] Close
+[A] 열기  [B] 닫기
+
+[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [L] 부수  [X] 지우기  [Y] 읽기로  [-] 손글씨  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [X] 제거  [-] 순서  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [X] 제거  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 열기  [X] 이 한자의 단어  [L] 용지  [Y] 지우기  [-] 부수  [ZL][ZR] 탭
+
+[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [Y] 검색  [X] 즐겨찾기  [L][R] 언어  [ZL][ZR] 탭  [+] 메뉴
+
+[B] Back
+[B] 뒤로
+
+[ZL][ZR] Tabs  [+] Menu
+[ZL][ZR] 탭  [+] 메뉴
+
+A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
+Switch 2 홈브루용 일본어 사전. 만든 이: Mizuiro. GNU AGPL 3.0 이상의 자유 소프트웨어입니다.
+
+A list of words couldn't be read from the SD card.
+SD 카드에서 단어 목록을 읽지 못했습니다.
+
+A looks for one now, or installs the one found (checked against GitHub's SHA-256).
+A로 지금 확인하거나, 찾은 버전을 설치합니다(GitHub의 SHA-256으로 확인).
+
+A meaning
+뜻
+
+A new search
+새 검색
+
+A reading, in kana or romaji
+읽기(가나 또는 로마자)
+
+abbreviation
+약어
+
+About
+정보
+
+Accent color
+강조 색상
+
+Added to favorites.
+즐겨찾기에 추가했습니다.
+
+adverb
+부사
+
+adverb with to
+to가 붙는 부사
+
+adverbial noun
+부사적 명사
+
+After copying files to the folder.
+폴더에 파일을 복사한 뒤에.
+
+agriculture
+농업
+
+Already on it.
+이미 진행 중입니다.
+
+Amber
+호박색
+
+anatomy
+해부학
+
+and such (tari)
+~하거나 (tari)
+
+Another file
+다른 파일
+
+archaic
+고어
+
+archeology
+고고학
+
+architecture
+건축
+
+art
+미술
+
+Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
+더 새로운 KaiJisho가 있는지 하루에 한 번 GitHub에 묻고 알려 줍니다. 그 밖에는 아무것도 보내지 않습니다.
+
+astronomy
+천문학
+
+ateji
+아테지
+
+audiovisual
+시청각
+
+auxiliary
+보조어
+
+auxiliary adjective
+보조 형용사
+
+auxiliary verb
+조동사
+
+aviation
+항공
+
+Back
+뒤로
+
+baseball
+야구
+
+biochemistry
+생화학
+
+biology
+생물학
+
+Blue
+파란색
+
+botany
+식물학
+
+boxing
+권투
+
+Brazilian
+브라질
+
+Buddhism
+불교
+
+business
+비즈니스
+
+By reading
+읽기로
+
+Cancel
+취소
+
+card games
+카드 게임
+
+causative
+사역
+
+character
+캐릭터
+
+chemistry
+화학
+
+children's language
+유아어
+
+Chinese mythology
+중국 신화
+
+Choose the components of a kanji
+한자의 부수를 고르세요
+
+Christianity
+기독교
+
+civil engineering
+토목 공학
+
+Clear
+지우기
+
+Clear it
+지우기
+
+Clear the history
+기록 지우기
+
+Clear the whole history?
+기록을 모두 지울까요?
+
+Clock
+시계
+
+Close KaiJisho and open it again to use the new version.
+새 버전을 쓰려면 KaiJisho를 닫고 다시 여세요.
+
+clothing
+의복
+
+colloquial
+구어
+
+common
+상용
+
+company
+회사
+
+Components
+부수
+
+computing
+컴퓨터
+
+conjunction
+접속사
+
+copula
+계사
+
+Copy kd2-core-DATE.db to this folder: %s
+kd2-core-DATE.db를 이 폴더에 복사하세요: %s
+
+Couldn't look: A tries again
+확인하지 못했습니다: A로 다시 시도
+
+counter
+조수사
+
+creature
+생물
+
+Credits and licenses
+크레딧과 라이선스
+
+crystallography
+결정학
+
+Cyan
+청록색
+
+Damaged
+손상됨
+
+Data
+데이터
+
+dated
+예스러운 말
+
+deity
+신
+
+dentistry
+치과
+
+derogatory
+비하어
+
+Dictionary
+사전
+
+Display
+표시
+
+document
+문서
+
+don't (slang)
+~지 않다 (속어)
+
+Downloading %s... %d%%
+%s 내려받는 중... %d%%
+
+ecology
+생태학
+
+economics
+경제학
+
+electricity
+전기
+
+electronics
+전자 공학
+
+embryology
+발생학
+
+engineering
+공학
+
+English
+영어
+
+entomology
+곤충학
+
+Estimates: there are no official lists. See About, Sources.
+추정치입니다(공식 목록은 없음). 정보 > 출처를 보세요.
+
+euphemism
+완곡어
+
+event
+사건
+
+Every license: github.com/mizuiroame/kaijisho, docs/legal.md
+모든 라이선스: github.com/mizuiroame/kaijisho, docs/legal.md
+
+Example sentences
+예문
+
+Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org
+예문: Tatoeba, CC BY 2.0 FR, 각 문장에 적힌 작성자: tatoeba.org
+
+Exit
+종료
+
+Exit KaiJisho
+KaiJisho 종료
+
+Exit KaiJisho?
+KaiJisho를 종료하시겠습니까?
+
+explanation
+설명
+
+expression
+표현
+
+familiar
+친근한 말
+
+Favorites
+즐겨찾기
+
+fiction
+픽션
+
+figuratively
+비유적으로
+
+figure skating
+피겨 스케이팅
+
+film
+영화
+
+finance
+금융
+
+fishing
+낚시
+
+Folder
+폴더
+
+food, cooking
+음식, 요리
+
+For a newer KaiJisho
+더 새로운 KaiJisho용
+
+For an older KaiJisho
+더 오래된 KaiJisho용
+
+formal or literary
+격식체 또는 문어
+
+four-kanji word
+사자성어
+
+gardening
+원예
+
+genetics
+유전학
+
+geography
+지리
+
+geology
+지질학
+
+geometry
+기하학
+
+GitHub couldn't be reached.
+GitHub에 연결할 수 없었습니다.
+
+GitHub's answer about the latest version couldn't be used.
+최신 버전에 대한 GitHub의 응답을 쓸 수 없었습니다.
+
+given name
+이름
+
+go (game)
+바둑
+
+godan verb
+5단 동사
+
+godan verb (-aru)
+5단 동사 (-aru)
+
+godan verb (iku)
+5단 동사 (iku)
+
+godan verb (irregular ru)
+5단 동사 (불규칙 ru)
+
+godan verb (special u)
+5단 동사 (특수 u)
+
+godan verb (uru)
+5단 동사 (uru)
+
+golf
+골프
+
+grammar
+문법
+
+Greek mythology
+그리스 신화
+
+group
+단체
+
+hanafuda
+화투
+
+historical
+역사적
+
+History
+기록
+
+Hokkaido dialect
+홋카이도 방언
+
+honorific
+존경어
+
+horse racing
+경마
+
+How words are looked for, and what a word's page shows.
+단어를 찾는 방법과 단어 페이지에 보이는 내용.
+
+humble
+겸양어
+
+i-adjective
+い형용사
+
+i-adjective (yoi/ii)
+い형용사 (yoi/ii)
+
+ichidan verb
+1단 동사
+
+ichidan verb (kureru)
+1단 동사 (kureru)
+
+idiom
+관용구
+
+if (ba)
+가정 (ba)
+
+if (tara)
+가정 (tara)
+
+imperative
+명령형
+
+In names
+이름에서
+
+interjection
+감탄사
+
+Internet
+인터넷
+
+Internet slang
+인터넷 속어
+
+intransitive
+자동사
+
+irregular kana
+불규칙 가나
+
+irregular kanji
+불규칙 한자
+
+irregular nu verb
+nu 불규칙 동사
+
+irregular okurigana
+불규칙 오쿠리가나
+
+irregular ru verb
+ru 불규칙 동사
+
+Japanese
+일본어
+
+Japanese mythology
+일본 신화
+
+Japanese, romaji or a meaning
+일본어, 로마자 또는 뜻
+
+JLPT levels
+JLPT 급수
+
+JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.
+JLPT 급수는 추정치입니다(공식 목록은 없음): Jonathan Waller의 JLPT Resources, CC BY: tanos.co.uk/jlpt. 단어 대응은 yomitan-jlpt-vocab(CC BY-SA 4.0), 한자 목록은 OpenJLPT가 보관한 것.
+
+JLPT N%d (estimate)
+JLPT N%d (추정)
+
+JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, KANJIDIC2, RADKFILE/KRADFILE은 Electronic Dictionary Research and Development Group의 자산이며, 이 그룹의 라이선스(CC BY-SA 4.0)에 따라 사용합니다: www.edrdg.org/edrdg/licence.html
+
+jocular
+농담조
+
+kabuki
+가부키
+
+KaiJisho %s is installed: it runs from the next start.
+KaiJisho %s 설치됨: 다음 실행부터 쓰입니다.
+
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
+KaiJisho %s 출시, 새 사전 파일이 필요합니다: GitHub 페이지(github.com/mizuiroame/kaijisho)에서 KaiJisho.nro와 %s을(를) 받으세요. 그때까지 이 버전은 계속 작동합니다.
+
+KaiJisho %s is out, on its GitHub page.
+KaiJisho %s 출시, GitHub 페이지에서.
+
+KaiJisho %s is out, with new dictionary files: update it in Brewstore.
+KaiJisho %s 출시, 새 사전 파일 포함: Brewstore에서 업데이트하세요.
+
+KaiJisho %s is out: Settings > About installs it.
+KaiJisho %s 출시: 설정 > 정보에서 설치합니다.
+
+KaiJisho %s is out: update it in Brewstore.
+KaiJisho %s 출시: Brewstore에서 업데이트하세요.
+
+KaiJisho is up to date.
+KaiJisho가 최신입니다.
+
+KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.
+KaiJisho의 언어. 뜻은 영어 그대로이며, 예문은 Tatoeba에 있으면 이 언어로 나옵니다.
+
+Kanji
+한자
+
+Kansai adverb
+간사이 부사
+
+Kansai dialect
+간사이 방언
+
+Kansai if (tara)
+간사이: 가정 (tara)
+
+Kansai negative
+간사이 부정
+
+Kansai past
+간사이 과거
+
+Kansai tari
+간사이: tari
+
+Kansai te form
+간사이: te형
+
+Kantou dialect
+간토 방언
+
+kari adjective (archaic)
+kari 형용사 (고어)
+
+Keeps the words you open, on the SD card.
+연 단어를 SD 카드에 기록합니다.
+
+ku adjective (archaic)
+ku 형용사 (고어)
+
+Kun'yomi
+훈독
+
+kuru verb
+kuru 동사
+
+Kyoto dialect
+교토 방언
+
+Kyuushuu dialect
+규슈 방언
+
+Language
+언어
+
+Language, colors, text size and clock.
+언어, 색, 글자 크기, 시계.
+
+Large
+크게
+
+law
+법률
+
+legend
+전설
+
+linguistics
+언어학
+
+literally
+문자 그대로
+
+logic
+논리학
+
+Look again
+다시 찾기
+
+Look for new versions
+새 버전 확인
+
+Look for the dictionary again
+사전 다시 찾기
+
+Looking...
+확인 중...
+
+Made by
+제작
+
+mahjong
+마작
+
+manga
+만화
+
+manga slang
+만화 속어
+
+martial arts
+무술
+
+mathematics
+수학
+
+mechanical engineering
+기계 공학
+
+medicine
+의학
+
+Medium
+보통
+
+men's language
+남성어
+
+meteorology
+기상학
+
+military
+군사
+
+mineralogy
+광물학
+
+mining
+광업
+
+motorsport
+모터스포츠
+
+music
+음악
+
+mythology
+신화
+
+n (slang)
+n (속어)
+
+na-adjective
+な형용사
+
+Nagano dialect
+나가노 방언
+
+nari adjective (archaic)
+nari 형용사 (고어)
+
+negative
+부정
+
+New version
+새 버전
+
+nidan verb (archaic)
+2단 동사 (고어)
+
+No favorites yet.
+아직 즐겨찾기가 없습니다.
+
+No kanji is read so.
+그렇게 읽는 한자가 없습니다.
+
+No words found.
+단어를 찾지 못했습니다.
+
+No words yet.
+아직 단어가 없습니다.
+
+noh
+노
+
+Not affiliated with any of them, nor with Nintendo.
+그 누구와도, 닌텐도와도 관련이 없습니다.
+
+Not installed: A tries again
+설치하지 못했습니다: A로 다시 시도
+
+Not there
+없음
+
+noun
+명사
+
+noun (-sa)
+명사 (-sa)
+
+noun as a prefix
+접두 명사
+
+noun as a suffix
+접미 명사
+
+noun before another
+다른 명사 앞의 명사
+
+noun of time
+시간 명사
+
+noun with no
+no가 붙는 명사
+
+number
+수사
+
+number %d in newspapers
+신문에서 %d위
+
+object
+물건
+
+obsolete
+폐어
+
+Of a word's page.
+단어 페이지의.
+
+Off
+끔
+
+old kana
+옛 가나
+
+old kanji
+옛 한자
+
+On
+켬
+
+On a word's page, with their authors.
+단어 페이지에, 작성자와 함께.
+
+On'yomi
+음독
+
+ongoing
+진행
+
+only %s
+%s만
+
+onomatopoeia
+의성어·의태어
+
+Open
+열기
+
+Open source (AGPL 3.0)  ·  by Mizuiro
+오픈 소스 (AGPL 3.0)  ·  Mizuiro
+
+Opening...
+여는 중...
+
+Opposite
+반대말
+
+Order: by reading
+순서: 읽기순
+
+Order: newest first
+순서: 최신순
+
+organization
+조직
+
+ornithology
+조류학
+
+Osaka dialect
+오사카 방언
+
+other
+기타
+
+paleontology
+고생물학
+
+particle
+조사
+
+passive
+수동
+
+past
+과거
+
+pathology
+병리학
+
+person
+인물
+
+pharmacology
+약리학
+
+philosophy
+철학
+
+photography
+사진
+
+physics
+물리학
+
+physiology
+생리학
+
+Pink
+분홍색
+
+place
+장소
+
+poetic
+시어
+
+polite
+공손어
+
+politics
+정치
+
+potential
+가능
+
+potential or passive
+가능 또는 수동
+
+pre-noun adjective
+연체사
+
+prefix
+접두사
+
+printing
+인쇄
+
+product
+제품
+
+professional wrestling
+프로레슬링
+
+pronoun
+대명사
+
+proper noun
+고유 명사
+
+proverb
+속담
+
+psychiatry
+정신 의학
+
+psychoanalysis
+정신 분석
+
+psychology
+심리학
+
+Purple
+보라색
+
+quotation
+인용
+
+railway station
+역
+
+railways
+철도
+
+rare
+드묾
+
+rare kana
+드문 가나
+
+rare kanji
+드문 한자
+
+Read %s: %d
+읽기 %s: %d
+
+religion
+종교
+
+Remove all the favorites
+즐겨찾기 모두 제거
+
+Remove all the favorites?
+즐겨찾기를 모두 제거할까요?
+
+Remove them
+제거
+
+Removed from favorites.
+즐겨찾기에서 제거했습니다.
+
+Romaji
+로마자
+
+Roman mythology
+로마 신화
+
+rude
+무례
+
+Ryuukyuu dialect
+류큐 방언
+
+Save them for Anki
+Anki용으로 저장
+
+school grade %d
+%d학년
+
+Search
+검색
+
+search only
+검색 전용
+
+secondary school
+중고등학교
+
+See
+참조
+
+seems
+~인 것 같다
+
+sensitive
+민감한 말
+
+service
+서비스
+
+Settings
+설정
+
+shiku adjective (archaic)
+shiku 형용사 (고어)
+
+Shinto
+신토
+
+ship
+배
+
+shogi
+쇼기
+
+short causative
+짧은 사역
+
+skiing
+스키
+
+slang
+속어
+
+Small
+작게
+
+Sources
+출처
+
+special reading
+특수 읽기
+
+sports
+스포츠
+
+SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa.
+SQLite(퍼블릭 도메인), Zstandard(BSD), stb_image와 stb_truetype(퍼블릭 도메인 또는 MIT), curl, Jansson(MIT), zlib, Noto Sans(SIL OFL 1.1), 본체 글꼴. 그리고 libnx, libounce, Mesa.
+
+statistics
+통계학
+
+stem
+연용형
+
+stock market
+주식 시장
+
+Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+획순: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+
+su verb (archaic)
+su 동사 (고어)
+
+suffix
+접미사
+
+sumo
+스모
+
+surgery
+외과
+
+surname
+성
+
+suru verb
+suru 동사
+
+suru verb (special)
+suru 동사 (특수)
+
+takes suru
+suru가 붙음
+
+taru adjective
+taru 형용사
+
+te form
+te형
+
+telecommunications
+전기 통신
+
+television
+텔레비전
+
+Text size
+글자 크기
+
+That language couldn't be read.
+그 언어를 읽지 못했습니다.
+
+The color of the chosen row and the marks.
+선택한 줄과 표시의 색.
+
+The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+변환한 파일은 CC BY-SA 4.0이며 라이선스 문서가 함께 있습니다. 활용 규칙: Yomitan, (c) Yomitan Authors, GPL 3.0 이상. 문자 데이터: Unicode, Inc.(Unicode License V3).
+
+The dictionary can't be opened.
+사전을 열 수 없습니다.
+
+The dictionary couldn't be read.
+사전을 읽지 못했습니다.
+
+The dictionary couldn't be started.
+사전을 시작하지 못했습니다.
+
+The dictionary isn't on the SD card yet.
+사전이 아직 SD 카드에 없습니다.
+
+The dictionary's files are made from these sources. They aren't part of the app.
+사전 파일은 이 출처들로 만들어집니다. 앱에 포함되지 않습니다.
+
+The dictionary's files on the SD card.
+SD 카드에 있는 사전 파일.
+
+The download didn't match GitHub's checksum: nothing was changed.
+내려받은 파일이 GitHub의 체크섬과 맞지 않습니다: 아무것도 바꾸지 않았습니다.
+
+The example sentences' file is from another version of KaiJisho: they won't be shown.
+예문 파일이 다른 버전의 KaiJisho용입니다: 예문을 표시하지 않습니다.
+
+The favorites are full.
+즐겨찾기가 가득 찼습니다.
+
+The file for Anki couldn't be written on the SD card.
+Anki용 파일을 SD 카드에 쓰지 못했습니다.
+
+The file's date is that of the JMdict it was made from.
+파일의 날짜는 바탕이 된 JMdict의 날짜입니다.
+
+The keyboard couldn't be opened.
+키보드를 열지 못했습니다.
+
+The list couldn't be saved on the SD card.
+목록을 SD 카드에 저장하지 못했습니다.
+
+The network can't be used.
+네트워크를 사용할 수 없습니다.
+
+The new version couldn't be downloaded.
+새 버전을 내려받을 수 없었습니다.
+
+The new version couldn't be written to the card: nothing was changed.
+새 버전을 SD 카드에 쓸 수 없었습니다: 아무것도 바꾸지 않았습니다.
+
+The settings couldn't be saved on the SD card.
+설정을 SD 카드에 저장하지 못했습니다.
+
+The time at the top right.
+오른쪽 위의 시각.
+
+The version, where the dictionary comes from, and licenses.
+버전, 사전의 출처, 라이선스.
+
+The words you open are kept here.
+연 단어는 여기에 기록됩니다.
+
+This dictionary is from another version.
+이 사전은 다른 버전의 것입니다.
+
+This is %s: A looks now
+현재 %s: A로 지금 확인
+
+This kanji isn't in the dictionary.
+이 한자는 사전에 없습니다.
+
+This word isn't in the dictionary.
+이 단어는 사전에 없습니다.
+
+too much
+너무 ~하다
+
+Tosa dialect
+도사 방언
+
+Touhoku dialect
+도호쿠 방언
+
+trademark
+상표
+
+transitive
+타동사
+
+Try another spelling, or the other language.
+다른 표기나 다른 언어로 해 보세요.
+
+Tsugaru dialect
+쓰가루 방언
+
+unclassified
+미분류
+
+unclassified name
+미분류 이름
+
+Undo
+되돌리기
+
+Up to date
+최신
+
+Update it in Brewstore.
+Brewstore에서 업데이트하세요.
+
+used in names
+이름에 쓰임
+
+usually in kana
+보통 가나로 씀
+
+verb
+동사
+
+Vermilion
+주홍
+
+veterinary
+수의학
+
+video games
+비디오 게임
+
+volitional
+의지형
+
+volitional (slang)
+의지형 (속어)
+
+vulgar
+비속어
+
+want to
+~하고 싶다
+
+What KaiJisho is made with.
+KaiJisho를 이루는 것들.
+
+What letters typed are taken as first. Japanese letters are always Japanese.
+입력한 라틴 문자를 먼저 무엇으로 볼지. 일본 문자는 항상 일본어로 봅니다.
+
+Where the dictionary comes from.
+사전의 출처.
+
+Where the files are looked for.
+파일을 찾는 곳.
+
+With a finger, or with the left stick while holding A
+손가락으로, 또는 A를 누른 채 왼쪽 스틱으로
+
+With these components: %d
+이 부수가 든 한자: %d
+
+women's language
+여성어
+
+work
+작품
+
+Write
+손글씨
+
+Write a kanji or a kana
+한자나 가나를 쓰세요
+
+Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.
+일본어, 로마자(taberu, kōhī), 영어로 입력하세요. 활용된 단어도 찾습니다.
+
+X on a word, or holding a finger on it, keeps it here.
+단어에서 X를 누르거나 길게 누르면 여기에 저장됩니다.
+
+yodan verb (archaic)
+4단 동사 (고어)
+
+zoology
+동물학
+
+zuru verb
+zuru 동사

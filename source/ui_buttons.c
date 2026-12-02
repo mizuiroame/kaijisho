@@ -135,8 +135,10 @@ void uiDrawHelp(int x, float cy, int max_width, const char *help)
         const char *end = strstr(help, "  ");
         size_t len = end ? (size_t)(end - help) : strlen(help);
         int w = helpItem(help, len, x + used, cy, false);
-        if (used + w > max_width)
+        if (used + w > max_width) {
+            uiNoteCut();
             return;
+        }
         helpItem(help, len, x + used, cy, true);
         used += w + ITEM_GAP;
         help += len;

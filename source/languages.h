@@ -1,7 +1,7 @@
-// The languages KaiJisho can be shown in: English, Spanish (in the app) (assets/lang_*.txt), and
-// any language file put in config/lang (a .txt, see lang.h), by its name.
-// Chosen in Settings > Display > Language and kept as its id: "en", "es" or
-// the file's name.
+// The languages KaiJisho can be shown in: English and, in the app (assets/lang_*.txt), Spanish, French,
+// Italian, Portuguese, German, Japanese, Chinese and Korean, as the other Kai apps; and any language file put
+// in config/lang (a .txt, see lang.h), by its name. Chosen in Settings > Display > Language and kept as its
+// id: "en", "es"... or the file's name. The dictionary's meanings stay English (docs/legal.md).
 #pragma once
 
 #include <stdbool.h>

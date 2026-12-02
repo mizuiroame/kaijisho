@@ -1,0 +1,1348 @@
+# KaiJisho auf Deutsch.
+# Auf jede englische Zeile folgt ihre Übersetzung, mit einer Leerzeile
+# zwischen den Paaren. %d, %s und Ähnliches bleiben gleich und in derselben Reihenfolge. Siehe source/lang.h.
+language = Deutsch
+
+%d favorites saved for Anki in %s. On a PC: Anki, File, Import.
+%d Favoriten für Anki gespeichert in %s. Am PC: Anki, Datei, Importieren.
+
+%d strokes
+%d Striche
+
+%s installed: open KaiJisho again
+%s installiert: KaiJisho neu öffnen
+
+%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s
+%s ist für ein neueres KaiJisho. Aktualisiere die App oder lade das Daten-Zip von KaiJisho %s von %s. Die Dateien kommen nach %s
+
+%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s
+%s ist für ein älteres KaiJisho. Lade das Daten-Zip von KaiJisho %s von %s und kopiere die Dateien nach %s
+
+%s is out
+%s ist da
+
+%s is out, in Brewstore
+%s ist da, in Brewstore
+
+%s is out, with new data: A says how
+%s ist da, mit neuen Daten: A sagt, wie
+
+%s is out: A installs it
+%s ist da: A installiert sie
+
+%s is out: A looks again
+%s ist da: A sucht erneut
+
+12-hour
+12 Stunden
+
+24-hour
+24 Stunden
+
+[<>] Change  [A] Choose  [B] Back
+[<>] Ändern  [A] Wählen  [B] Zurück
+
+[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
+[^v] Blättern  [<>] Link  [A] Link öffnen  [X] Favorit  [L][R] Wort  [Y] Suchen  [B] Zurück  [+] Menü
+
+[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] Wort  [A] Öffnen  [X] Striche erneut  [Y] Suchen  [B] Zurück  [+] Menü
+
+[A] Choose  [B] Back
+[A] Wählen  [B] Zurück
+
+[A] Choose  [B] Close
+[A] Wählen  [B] Schließen
+
+[A] Choose  [B] Close  [+] Exit
+[A] Wählen  [B] Schließen  [+] Beenden
+
+[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] Wählen  [R] Gefunden  [X] Leeren  [Y] Nach Lesung  [-] Schreiben  [ZL][ZR] Tabs  [+] Menü
+
+[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
+[A] Halten zum Schreiben  [X] Rückgängig  [Y] Leeren  [R] Gefunden  [-] Komponenten  [ZL][ZR] Tabs
+
+[A] Open  [B] Close
+[A] Öffnen  [B] Schließen
+
+[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [L] Komponenten  [X] Leeren  [Y] Nach Lesung  [-] Schreiben  [ZL][ZR] Tabs  [+] Menü
+
+[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [X] Entfernen  [-] Reihenfolge  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
+
+[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [X] Entfernen  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] Öffnen  [X] Wörter damit  [L] Papier  [Y] Leeren  [-] Komponenten  [ZL][ZR] Tabs
+
+[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [Y] Suchen  [X] Favorit  [L][R] Sprache  [ZL][ZR] Tabs  [+] Menü
+
+[B] Back
+[B] Zurück
+
+[ZL][ZR] Tabs  [+] Menu
+[ZL][ZR] Tabs  [+] Menü
+
+A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
+Ein japanisches Wörterbuch für Switch-2-Homebrew, von Mizuiro. Freie Software unter der GNU AGPL 3.0 oder neuer.
+
+A list of words couldn't be read from the SD card.
+Eine Wortliste konnte nicht von der SD-Karte gelesen werden.
+
+A looks for one now, or installs the one found (checked against GitHub's SHA-256).
+A sucht jetzt nach einer oder installiert die gefundene (geprüft mit GitHubs SHA-256).
+
+A meaning
+Eine Bedeutung
+
+A new search
+Eine neue Suche
+
+A reading, in kana or romaji
+Eine Lesung, in Kana oder Romaji
+
+abbreviation
+Abkürzung
+
+About
+Info
+
+Accent color
+Akzentfarbe
+
+Added to favorites.
+Zu den Favoriten hinzugefügt.
+
+adverb
+Adverb
+
+adverb with to
+Adverb mit to
+
+adverbial noun
+adverbiales Substantiv
+
+After copying files to the folder.
+Nach dem Kopieren von Dateien in den Ordner.
+
+agriculture
+Landwirtschaft
+
+Already on it.
+Läuft schon.
+
+Amber
+Bernstein
+
+anatomy
+Anatomie
+
+and such (tari)
+und so weiter (tari)
+
+Another file
+Eine andere Datei
+
+archaic
+archaisch
+
+archeology
+Archäologie
+
+architecture
+Architektur
+
+art
+Kunst
+
+Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
+Fragt GitHub einmal am Tag, ob es ein neueres KaiJisho gibt, und sagt es. Sonst wird nichts gesendet.
+
+astronomy
+Astronomie
+
+ateji
+Ateji
+
+audiovisual
+Audiovisuelles
+
+auxiliary
+Hilfswort
+
+auxiliary adjective
+Hilfsadjektiv
+
+auxiliary verb
+Hilfsverb
+
+aviation
+Luftfahrt
+
+Back
+Zurück
+
+baseball
+Baseball
+
+biochemistry
+Biochemie
+
+biology
+Biologie
+
+Blue
+Blau
+
+botany
+Botanik
+
+boxing
+Boxen
+
+Brazilian
+brasilianisch
+
+Buddhism
+Buddhismus
+
+business
+Wirtschaft
+
+By reading
+Nach Lesung
+
+Cancel
+Abbrechen
+
+card games
+Kartenspiele
+
+causative
+Kausativ
+
+character
+Figur
+
+chemistry
+Chemie
+
+children's language
+Kindersprache
+
+Chinese mythology
+chinesische Mythologie
+
+Choose the components of a kanji
+Wähle die Komponenten eines Kanji
+
+Christianity
+Christentum
+
+civil engineering
+Bauingenieurwesen
+
+Clear
+Leeren
+
+Clear it
+Leeren
+
+Clear the history
+Verlauf leeren
+
+Clear the whole history?
+Den ganzen Verlauf leeren?
+
+Clock
+Uhr
+
+Close KaiJisho and open it again to use the new version.
+Schließe KaiJisho und öffne es erneut, um die neue Version zu nutzen.
+
+clothing
+Kleidung
+
+colloquial
+umgangssprachlich
+
+common
+häufig
+
+company
+Firma
+
+Components
+Komponenten
+
+computing
+Informatik
+
+conjunction
+Konjunktion
+
+copula
+Kopula
+
+Copy kd2-core-DATE.db to this folder: %s
+Kopiere kd2-core-DATE.db in diesen Ordner: %s
+
+Couldn't look: A tries again
+Suche fehlgeschlagen: A versucht es erneut
+
+counter
+Zählwort
+
+creature
+Lebewesen
+
+Credits and licenses
+Mitwirkende und Lizenzen
+
+crystallography
+Kristallografie
+
+Cyan
+Cyan
+
+Damaged
+Beschädigt
+
+Data
+Daten
+
+dated
+veraltet
+
+deity
+Gottheit
+
+dentistry
+Zahnmedizin
+
+derogatory
+abwertend
+
+Dictionary
+Wörterbuch
+
+Display
+Anzeige
+
+document
+Dokument
+
+don't (slang)
+nicht (Slang)
+
+Downloading %s... %d%%
+%s wird geladen... %d%%
+
+ecology
+Ökologie
+
+economics
+Volkswirtschaft
+
+electricity
+Elektrizität
+
+electronics
+Elektronik
+
+embryology
+Embryologie
+
+engineering
+Ingenieurwesen
+
+English
+Englisch
+
+entomology
+Entomologie
+
+Estimates: there are no official lists. See About, Sources.
+Schätzungen: Es gibt keine offiziellen Listen. Siehe Info, Quellen.
+
+euphemism
+Euphemismus
+
+event
+Ereignis
+
+Every license: github.com/mizuiroame/kaijisho, docs/legal.md
+Alle Lizenzen: github.com/mizuiroame/kaijisho, docs/legal.md
+
+Example sentences
+Beispielsätze
+
+Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org
+Beispielsätze: Tatoeba, CC BY 2.0 FR, vom jeweils genannten Autor: tatoeba.org
+
+Exit
+Beenden
+
+Exit KaiJisho
+KaiJisho beenden
+
+Exit KaiJisho?
+KaiJisho beenden?
+
+explanation
+Erklärung
+
+expression
+Ausdruck
+
+familiar
+vertraut
+
+Favorites
+Favoriten
+
+fiction
+Fiktion
+
+figuratively
+übertragen
+
+figure skating
+Eiskunstlauf
+
+film
+Film
+
+finance
+Finanzen
+
+fishing
+Angeln
+
+Folder
+Ordner
+
+food, cooking
+Essen, Kochen
+
+For a newer KaiJisho
+Für ein neueres KaiJisho
+
+For an older KaiJisho
+Für ein älteres KaiJisho
+
+formal or literary
+förmlich oder literarisch
+
+four-kanji word
+Vier-Kanji-Wort
+
+gardening
+Gartenbau
+
+genetics
+Genetik
+
+geography
+Geografie
+
+geology
+Geologie
+
+geometry
+Geometrie
+
+GitHub couldn't be reached.
+GitHub ist nicht erreichbar.
+
+GitHub's answer about the latest version couldn't be used.
+Die Antwort von GitHub zur neuesten Version war nicht verwendbar.
+
+given name
+Vorname
+
+go (game)
+Go (Spiel)
+
+godan verb
+Godan-Verb
+
+godan verb (-aru)
+Godan-Verb (-aru)
+
+godan verb (iku)
+Godan-Verb (iku)
+
+godan verb (irregular ru)
+Godan-Verb (unregelmäßiges ru)
+
+godan verb (special u)
+Godan-Verb (besonderes u)
+
+godan verb (uru)
+Godan-Verb (uru)
+
+golf
+Golf
+
+grammar
+Grammatik
+
+Greek mythology
+griechische Mythologie
+
+group
+Gruppe
+
+hanafuda
+Hanafuda
+
+historical
+historisch
+
+History
+Verlauf
+
+Hokkaido dialect
+Hokkaido-Dialekt
+
+honorific
+ehrend
+
+horse racing
+Pferderennen
+
+How words are looked for, and what a word's page shows.
+Wie Wörter gesucht werden und was die Seite eines Wortes zeigt.
+
+humble
+bescheiden
+
+i-adjective
+i-Adjektiv
+
+i-adjective (yoi/ii)
+i-Adjektiv (yoi/ii)
+
+ichidan verb
+Ichidan-Verb
+
+ichidan verb (kureru)
+Ichidan-Verb (kureru)
+
+idiom
+Redewendung
+
+if (ba)
+wenn (ba)
+
+if (tara)
+wenn (tara)
+
+imperative
+Imperativ
+
+In names
+In Namen
+
+interjection
+Interjektion
+
+Internet
+Internet
+
+Internet slang
+Internet-Slang
+
+intransitive
+intransitiv
+
+irregular kana
+unregelmäßige Kana
+
+irregular kanji
+unregelmäßige Kanji
+
+irregular nu verb
+unregelmäßiges nu-Verb
+
+irregular okurigana
+unregelmäßige Okurigana
+
+irregular ru verb
+unregelmäßiges ru-Verb
+
+Japanese
+Japanisch
+
+Japanese mythology
+japanische Mythologie
+
+Japanese, romaji or a meaning
+Japanisch, Romaji oder eine Bedeutung
+
+JLPT levels
+JLPT-Stufen
+
+JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.
+JLPT-Stufen sind Schätzungen (es gibt keine offiziellen Listen): Jonathan Wallers JLPT Resources, CC BY: tanos.co.uk/jlpt. Wörter zugeordnet von yomitan-jlpt-vocab (CC BY-SA 4.0); Kanji-Listen wie von OpenJLPT gepflegt.
+
+JLPT N%d (estimate)
+JLPT N%d (geschätzt)
+
+JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, KANJIDIC2 und RADKFILE/KRADFILE sind Eigentum der Electronic Dictionary Research and Development Group und werden gemäß der Lizenz der Gruppe genutzt (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+
+jocular
+scherzhaft
+
+kabuki
+Kabuki
+
+KaiJisho %s is installed: it runs from the next start.
+KaiJisho %s ist installiert: Es läuft ab dem nächsten Start.
+
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
+KaiJisho %s ist da und braucht neue Wörterbuchdateien: Lade KaiJisho.nro und %s von seiner GitHub-Seite (github.com/mizuiroame/kaijisho). Bis dahin funktioniert diese Version weiter.
+
+KaiJisho %s is out, on its GitHub page.
+KaiJisho %s ist da, auf seiner GitHub-Seite.
+
+KaiJisho %s is out, with new dictionary files: update it in Brewstore.
+KaiJisho %s ist da, mit neuen Wörterbuchdateien: Aktualisiere es in Brewstore.
+
+KaiJisho %s is out: Settings > About installs it.
+KaiJisho %s ist da: Einstellungen > Info installiert es.
+
+KaiJisho %s is out: update it in Brewstore.
+KaiJisho %s ist da: Aktualisiere es in Brewstore.
+
+KaiJisho is up to date.
+KaiJisho ist auf dem neuesten Stand.
+
+KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.
+Die Sprache von KaiJisho. Bedeutungen bleiben Englisch; Beispielsätze nutzen sie, wenn Tatoeba sie hat.
+
+Kanji
+Kanji
+
+Kansai adverb
+Kansai-Adverb
+
+Kansai dialect
+Kansai-Dialekt
+
+Kansai if (tara)
+Kansai: wenn (tara)
+
+Kansai negative
+Kansai-Verneinung
+
+Kansai past
+Kansai-Vergangenheit
+
+Kansai tari
+Kansai: tari
+
+Kansai te form
+Kansai: te-Form
+
+Kantou dialect
+Kantou-Dialekt
+
+kari adjective (archaic)
+kari-Adjektiv (archaisch)
+
+Keeps the words you open, on the SD card.
+Behält die Wörter, die du öffnest, auf der SD-Karte.
+
+ku adjective (archaic)
+ku-Adjektiv (archaisch)
+
+Kun'yomi
+Kun'yomi
+
+kuru verb
+kuru-Verb
+
+Kyoto dialect
+Kyoto-Dialekt
+
+Kyuushuu dialect
+Kyuushuu-Dialekt
+
+Language
+Sprache
+
+Language, colors, text size and clock.
+Sprache, Farben, Schriftgröße und Uhr.
+
+Large
+Groß
+
+law
+Recht
+
+legend
+Legende
+
+linguistics
+Linguistik
+
+literally
+wörtlich
+
+logic
+Logik
+
+Look again
+Erneut suchen
+
+Look for new versions
+Nach neuen Versionen suchen
+
+Look for the dictionary again
+Wörterbuch erneut suchen
+
+Looking...
+Suche...
+
+Made by
+Erstellt von
+
+mahjong
+Mahjong
+
+manga
+Manga
+
+manga slang
+Manga-Slang
+
+martial arts
+Kampfkunst
+
+mathematics
+Mathematik
+
+mechanical engineering
+Maschinenbau
+
+medicine
+Medizin
+
+Medium
+Mittel
+
+men's language
+Männersprache
+
+meteorology
+Meteorologie
+
+military
+Militär
+
+mineralogy
+Mineralogie
+
+mining
+Bergbau
+
+motorsport
+Motorsport
+
+music
+Musik
+
+mythology
+Mythologie
+
+n (slang)
+n (Slang)
+
+na-adjective
+na-Adjektiv
+
+Nagano dialect
+Nagano-Dialekt
+
+nari adjective (archaic)
+nari-Adjektiv (archaisch)
+
+negative
+Verneinung
+
+New version
+Neue Version
+
+nidan verb (archaic)
+Nidan-Verb (archaisch)
+
+No favorites yet.
+Noch keine Favoriten.
+
+No kanji is read so.
+Kein Kanji wird so gelesen.
+
+No words found.
+Keine Wörter gefunden.
+
+No words yet.
+Noch keine Wörter.
+
+noh
+Nō
+
+Not affiliated with any of them, nor with Nintendo.
+Mit keinem von ihnen verbunden, auch nicht mit Nintendo.
+
+Not installed: A tries again
+Nicht installiert: A versucht es erneut
+
+Not there
+Nicht da
+
+noun
+Substantiv
+
+noun (-sa)
+Substantiv (-sa)
+
+noun as a prefix
+Substantiv als Präfix
+
+noun as a suffix
+Substantiv als Suffix
+
+noun before another
+Substantiv vor einem anderen
+
+noun of time
+Zeitsubstantiv
+
+noun with no
+Substantiv mit no
+
+number
+Zahl
+
+number %d in newspapers
+Nummer %d in Zeitungen
+
+object
+Gegenstand
+
+obsolete
+veraltet
+
+Of a word's page.
+Der Seite eines Wortes.
+
+Off
+Aus
+
+old kana
+alte Kana
+
+old kanji
+alte Kanji
+
+On
+An
+
+On a word's page, with their authors.
+Auf der Seite eines Wortes, mit ihren Autoren.
+
+On'yomi
+On'yomi
+
+ongoing
+Verlaufsform
+
+only %s
+nur %s
+
+onomatopoeia
+Lautmalerei
+
+Open
+Öffnen
+
+Open source (AGPL 3.0)  ·  by Mizuiro
+Open Source (AGPL 3.0)  ·  von Mizuiro
+
+Opening...
+Wird geöffnet...
+
+Opposite
+Gegenteil
+
+Order: by reading
+Reihenfolge: nach Lesung
+
+Order: newest first
+Reihenfolge: neueste zuerst
+
+organization
+Organisation
+
+ornithology
+Ornithologie
+
+Osaka dialect
+Osaka-Dialekt
+
+other
+sonstiges
+
+paleontology
+Paläontologie
+
+particle
+Partikel
+
+passive
+Passiv
+
+past
+Vergangenheit
+
+pathology
+Pathologie
+
+person
+Person
+
+pharmacology
+Pharmakologie
+
+philosophy
+Philosophie
+
+photography
+Fotografie
+
+physics
+Physik
+
+physiology
+Physiologie
+
+Pink
+Rosa
+
+place
+Ort
+
+poetic
+poetisch
+
+polite
+höflich
+
+politics
+Politik
+
+potential
+Potential
+
+potential or passive
+Potential oder Passiv
+
+pre-noun adjective
+pränominales Adjektiv
+
+prefix
+Präfix
+
+printing
+Druck
+
+product
+Produkt
+
+professional wrestling
+Wrestling
+
+pronoun
+Pronomen
+
+proper noun
+Eigenname
+
+proverb
+Sprichwort
+
+psychiatry
+Psychiatrie
+
+psychoanalysis
+Psychoanalyse
+
+psychology
+Psychologie
+
+Purple
+Lila
+
+quotation
+Zitat
+
+railway station
+Bahnhof
+
+railways
+Eisenbahn
+
+rare
+selten
+
+rare kana
+seltene Kana
+
+rare kanji
+seltene Kanji
+
+Read %s: %d
+Lesung %s: %d
+
+religion
+Religion
+
+Remove all the favorites
+Alle Favoriten entfernen
+
+Remove all the favorites?
+Alle Favoriten entfernen?
+
+Remove them
+Entfernen
+
+Removed from favorites.
+Aus den Favoriten entfernt.
+
+Romaji
+Romaji
+
+Roman mythology
+römische Mythologie
+
+rude
+unhöflich
+
+Ryuukyuu dialect
+Ryuukyuu-Dialekt
+
+Save them for Anki
+Für Anki speichern
+
+school grade %d
+Schuljahr %d
+
+Search
+Suche
+
+search only
+nur für die Suche
+
+secondary school
+Oberschule
+
+See
+Siehe
+
+seems
+scheint
+
+sensitive
+heikel
+
+service
+Dienst
+
+Settings
+Einstellungen
+
+shiku adjective (archaic)
+shiku-Adjektiv (archaisch)
+
+Shinto
+Shintō
+
+ship
+Schiff
+
+shogi
+Shōgi
+
+short causative
+kurzer Kausativ
+
+skiing
+Skifahren
+
+slang
+Slang
+
+Small
+Klein
+
+Sources
+Quellen
+
+special reading
+besondere Lesung
+
+sports
+Sport
+
+SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa.
+SQLite (gemeinfrei), Zstandard (BSD), stb_image und stb_truetype (gemeinfrei oder MIT), curl, Jansson (MIT), zlib, Noto Sans (SIL OFL 1.1) und die Schriften der Konsole. Außerdem libnx, libounce und Mesa.
+
+statistics
+Statistik
+
+stem
+Stamm
+
+stock market
+Börse
+
+Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+Striche: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+
+su verb (archaic)
+su-Verb (archaisch)
+
+suffix
+Suffix
+
+sumo
+Sumō
+
+surgery
+Chirurgie
+
+surname
+Familienname
+
+suru verb
+suru-Verb
+
+suru verb (special)
+suru-Verb (besonderes)
+
+takes suru
+mit suru
+
+taru adjective
+taru-Adjektiv
+
+te form
+te-Form
+
+telecommunications
+Telekommunikation
+
+television
+Fernsehen
+
+Text size
+Schriftgröße
+
+That language couldn't be read.
+Diese Sprache konnte nicht gelesen werden.
+
+The color of the chosen row and the marks.
+Die Farbe der gewählten Zeile und der Markierungen.
+
+The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+Die umgewandelten Dateien stehen unter CC BY-SA 4.0; die Lizenztexte liegen bei. Konjugationsregeln: Yomitan, (c) Yomitan Authors, GPL 3.0 oder neuer. Zeichendaten: Unicode, Inc. (Unicode License V3).
+
+The dictionary can't be opened.
+Das Wörterbuch kann nicht geöffnet werden.
+
+The dictionary couldn't be read.
+Das Wörterbuch konnte nicht gelesen werden.
+
+The dictionary couldn't be started.
+Das Wörterbuch konnte nicht gestartet werden.
+
+The dictionary isn't on the SD card yet.
+Das Wörterbuch ist noch nicht auf der SD-Karte.
+
+The dictionary's files are made from these sources. They aren't part of the app.
+Die Dateien des Wörterbuchs werden aus diesen Quellen erstellt. Sie sind nicht Teil der App.
+
+The dictionary's files on the SD card.
+Die Dateien des Wörterbuchs auf der SD-Karte.
+
+The download didn't match GitHub's checksum: nothing was changed.
+Der Download passte nicht zur Prüfsumme von GitHub: Nichts wurde geändert.
+
+The example sentences' file is from another version of KaiJisho: they won't be shown.
+Die Datei der Beispielsätze ist von einer anderen Version von KaiJisho: Sie werden nicht gezeigt.
+
+The favorites are full.
+Die Favoriten sind voll.
+
+The file for Anki couldn't be written on the SD card.
+Die Datei für Anki konnte nicht auf die SD-Karte geschrieben werden.
+
+The file's date is that of the JMdict it was made from.
+Das Datum der Datei ist das des JMdict, aus dem sie erstellt wurde.
+
+The keyboard couldn't be opened.
+Die Tastatur konnte nicht geöffnet werden.
+
+The list couldn't be saved on the SD card.
+Die Liste konnte nicht auf der SD-Karte gespeichert werden.
+
+The network can't be used.
+Das Netzwerk kann nicht genutzt werden.
+
+The new version couldn't be downloaded.
+Die neue Version konnte nicht geladen werden.
+
+The new version couldn't be written to the card: nothing was changed.
+Die neue Version konnte nicht auf die Karte geschrieben werden: Nichts wurde geändert.
+
+The settings couldn't be saved on the SD card.
+Die Einstellungen konnten nicht auf der SD-Karte gespeichert werden.
+
+The time at the top right.
+Die Uhrzeit oben rechts.
+
+The version, where the dictionary comes from, and licenses.
+Die Version, woher das Wörterbuch kommt, und Lizenzen.
+
+The words you open are kept here.
+Die Wörter, die du öffnest, werden hier behalten.
+
+This dictionary is from another version.
+Dieses Wörterbuch ist von einer anderen Version.
+
+This is %s: A looks now
+Dies ist %s: A sucht jetzt
+
+This kanji isn't in the dictionary.
+Dieses Kanji ist nicht im Wörterbuch.
+
+This word isn't in the dictionary.
+Dieses Wort ist nicht im Wörterbuch.
+
+too much
+zu viel
+
+Tosa dialect
+Tosa-Dialekt
+
+Touhoku dialect
+Touhoku-Dialekt
+
+trademark
+Marke
+
+transitive
+transitiv
+
+Try another spelling, or the other language.
+Versuche eine andere Schreibung oder die andere Sprache.
+
+Tsugaru dialect
+Tsugaru-Dialekt
+
+unclassified
+nicht eingeordnet
+
+unclassified name
+nicht eingeordneter Name
+
+Undo
+Rückgängig
+
+Up to date
+Aktuell
+
+Update it in Brewstore.
+Aktualisiere es in Brewstore.
+
+used in names
+in Namen verwendet
+
+usually in kana
+meist in Kana
+
+verb
+Verb
+
+Vermilion
+Zinnoberrot
+
+veterinary
+Tiermedizin
+
+video games
+Videospiele
+
+volitional
+Volitional
+
+volitional (slang)
+Volitional (Slang)
+
+vulgar
+vulgär
+
+want to
+wollen
+
+What KaiJisho is made with.
+Womit KaiJisho gemacht ist.
+
+What letters typed are taken as first. Japanese letters are always Japanese.
+Wie getippte Buchstaben zuerst gelesen werden. Japanische Zeichen sind immer Japanisch.
+
+Where the dictionary comes from.
+Woher das Wörterbuch kommt.
+
+Where the files are looked for.
+Wo nach den Dateien gesucht wird.
+
+With a finger, or with the left stick while holding A
+Mit dem Finger oder mit dem linken Stick, während A gehalten wird
+
+With these components: %d
+Mit diesen Komponenten: %d
+
+women's language
+Frauensprache
+
+work
+Werk
+
+Write
+Schreiben
+
+Write a kanji or a kana
+Schreibe ein Kanji oder ein Kana
+
+Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.
+Schreibe auf Japanisch, in Romaji (taberu, kōhī) oder auf Englisch. Auch konjugierte Wörter werden gefunden.
+
+X on a word, or holding a finger on it, keeps it here.
+X auf einem Wort oder ein langer Fingerdruck darauf behält es hier.
+
+yodan verb (archaic)
+Yodan-Verb (archaisch)
+
+zoology
+Zoologie
+
+zuru verb
+zuru-Verb

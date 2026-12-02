@@ -1,0 +1,1348 @@
+# KaiJisho 日本語版。
+# 英語の行の次の行がその訳で、組ごとに空行を入れます。
+# %d、%s などはそのまま、同じ順番で残します。source/lang.h を参照。
+language = 日本語
+
+%d favorites saved for Anki in %s. On a PC: Anki, File, Import.
+お気に入り%d語をAnki用に%sへ保存しました。PCのAnkiで「ファイル」→「読み込む」。
+
+%d strokes
+%d画
+
+%s installed: open KaiJisho again
+%sをインストールしました：KaiJishoを開き直してください
+
+%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s
+%sは新しいKaiJisho用です。アプリを更新するか、KaiJisho %sのデータzipを%sから入手してください。ファイルの置き場所：%s
+
+%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s
+%sは古いKaiJisho用です。KaiJisho %sのデータzipを%sから入手し、ファイルを%sにコピーしてください
+
+%s is out
+%s が出ました
+
+%s is out, in Brewstore
+%s が出ました（Brewstore）
+
+%s is out, with new data: A says how
+%sが出ました（新しいデータ付き）：Aで方法を表示
+
+%s is out: A installs it
+%s が出ました：Aでインストール
+
+%s is out: A looks again
+%s が出ました：Aでもう一度確認
+
+12-hour
+12時間制
+
+24-hour
+24時間制
+
+[<>] Change  [A] Choose  [B] Back
+[<>] 変更  [A] 決定  [B] 戻る
+
+[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
+[^v] スクロール  [<>] リンク  [A] リンクを開く  [X] お気に入り  [L][R] 単語  [Y] 検索  [B] 戻る  [+] メニュー
+
+[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 単語  [A] 開く  [X] 筆順を再生  [Y] 検索  [B] 戻る  [+] メニュー
+
+[A] Choose  [B] Back
+[A] 決定  [B] 戻る
+
+[A] Choose  [B] Close
+[A] 決定  [B] 閉じる
+
+[A] Choose  [B] Close  [+] Exit
+[A] 決定  [B] 閉じる  [+] 終了
+
+[A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 決定  [R] 見つかった漢字  [X] クリア  [Y] 読みで  [-] 手書き  [ZL][ZR] タブ  [+] メニュー
+
+[A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
+[A] 押しながら書く  [X] 1画戻す  [Y] クリア  [R] 見つかった漢字  [-] 部首  [ZL][ZR] タブ
+
+[A] Open  [B] Close
+[A] 開く  [B] 閉じる
+
+[A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [L] 部首  [X] クリア  [Y] 読みで  [-] 手書き  [ZL][ZR] タブ  [+] メニュー
+
+[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [X] 外す  [-] 並び順  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
+
+[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [X] 外す  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 開く  [X] この字の単語  [L] 用紙  [Y] クリア  [-] 部首  [ZL][ZR] タブ
+
+[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [Y] 検索  [X] お気に入り  [L][R] 言語  [ZL][ZR] タブ  [+] メニュー
+
+[B] Back
+[B] 戻る
+
+[ZL][ZR] Tabs  [+] Menu
+[ZL][ZR] タブ  [+] メニュー
+
+A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
+Switch 2 homebrew用の和英辞書。作者：Mizuiro。GNU AGPL 3.0以降のフリーソフトウェアです。
+
+A list of words couldn't be read from the SD card.
+単語リストをSDカードから読み込めませんでした。
+
+A looks for one now, or installs the one found (checked against GitHub's SHA-256).
+Aで今すぐ確認、または見つかった版をインストール（GitHubのSHA-256で検証）。
+
+A meaning
+意味
+
+A new search
+新しい検索
+
+A reading, in kana or romaji
+読み（かなまたはローマ字）
+
+abbreviation
+略語
+
+About
+このアプリについて
+
+Accent color
+アクセントカラー
+
+Added to favorites.
+お気に入りに追加しました。
+
+adverb
+副詞
+
+adverb with to
+「と」を取る副詞
+
+adverbial noun
+副詞的名詞
+
+After copying files to the folder.
+フォルダーにファイルをコピーしたあとに。
+
+agriculture
+農業
+
+Already on it.
+すでに実行中です。
+
+Amber
+アンバー
+
+anatomy
+解剖学
+
+and such (tari)
+～たり
+
+Another file
+別のファイル
+
+archaic
+古語
+
+archeology
+考古学
+
+architecture
+建築
+
+art
+美術
+
+Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
+新しいKaiJishoがあるか1日1回GitHubに確認し、お知らせします。ほかには何も送信しません。
+
+astronomy
+天文学
+
+ateji
+当て字
+
+audiovisual
+視聴覚
+
+auxiliary
+補助語
+
+auxiliary adjective
+補助形容詞
+
+auxiliary verb
+助動詞
+
+aviation
+航空
+
+Back
+戻る
+
+baseball
+野球
+
+biochemistry
+生化学
+
+biology
+生物学
+
+Blue
+ブルー
+
+botany
+植物学
+
+boxing
+ボクシング
+
+Brazilian
+ブラジル
+
+Buddhism
+仏教
+
+business
+ビジネス
+
+By reading
+読みで
+
+Cancel
+キャンセル
+
+card games
+カードゲーム
+
+causative
+使役
+
+character
+キャラクター
+
+chemistry
+化学
+
+children's language
+幼児語
+
+Chinese mythology
+中国神話
+
+Choose the components of a kanji
+漢字の部首を選んでください
+
+Christianity
+キリスト教
+
+civil engineering
+土木工学
+
+Clear
+クリア
+
+Clear it
+消去する
+
+Clear the history
+履歴を消去
+
+Clear the whole history?
+履歴をすべて消去しますか？
+
+Clock
+時計
+
+Close KaiJisho and open it again to use the new version.
+新しい版を使うには、KaiJishoを閉じて開き直してください。
+
+clothing
+衣服
+
+colloquial
+口語
+
+common
+常用
+
+company
+会社
+
+Components
+部首
+
+computing
+コンピューター
+
+conjunction
+接続詞
+
+copula
+繋辞
+
+Copy kd2-core-DATE.db to this folder: %s
+kd2-core-DATE.dbをこのフォルダーにコピーしてください：%s
+
+Couldn't look: A tries again
+確認できませんでした：Aで再試行
+
+counter
+助数詞
+
+creature
+生き物
+
+Credits and licenses
+クレジットとライセンス
+
+crystallography
+結晶学
+
+Cyan
+シアン
+
+Damaged
+破損
+
+Data
+データ
+
+dated
+古風
+
+deity
+神
+
+dentistry
+歯科
+
+derogatory
+軽蔑語
+
+Dictionary
+辞書
+
+Display
+画面
+
+document
+文書
+
+don't (slang)
+～ない（俗語）
+
+Downloading %s... %d%%
+%s をダウンロード中... %d%%
+
+ecology
+生態学
+
+economics
+経済学
+
+electricity
+電気
+
+electronics
+電子工学
+
+embryology
+発生学
+
+engineering
+工学
+
+English
+英語
+
+entomology
+昆虫学
+
+Estimates: there are no official lists. See About, Sources.
+推定値です（公式の一覧はありません）。「このアプリについて」→「出典」を参照。
+
+euphemism
+婉曲
+
+event
+出来事
+
+Every license: github.com/mizuiroame/kaijisho, docs/legal.md
+すべてのライセンス：github.com/mizuiroame/kaijisho、docs/legal.md
+
+Example sentences
+例文
+
+Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org
+例文：Tatoeba、CC BY 2.0 FR、各文に記載の作者による：tatoeba.org
+
+Exit
+終了
+
+Exit KaiJisho
+KaiJishoを終了
+
+Exit KaiJisho?
+KaiJishoを終了しますか？
+
+explanation
+説明
+
+expression
+表現
+
+familiar
+親しい間柄
+
+Favorites
+お気に入り
+
+fiction
+フィクション
+
+figuratively
+比喩的
+
+figure skating
+フィギュアスケート
+
+film
+映画
+
+finance
+金融
+
+fishing
+釣り
+
+Folder
+フォルダー
+
+food, cooking
+食べ物・料理
+
+For a newer KaiJisho
+新しいKaiJisho用
+
+For an older KaiJisho
+古いKaiJisho用
+
+formal or literary
+改まった・文語
+
+four-kanji word
+四字熟語
+
+gardening
+園芸
+
+genetics
+遺伝学
+
+geography
+地理
+
+geology
+地質学
+
+geometry
+幾何学
+
+GitHub couldn't be reached.
+GitHubに接続できませんでした。
+
+GitHub's answer about the latest version couldn't be used.
+最新バージョンについてのGitHubの応答を使えませんでした。
+
+given name
+名
+
+go (game)
+囲碁
+
+godan verb
+五段動詞
+
+godan verb (-aru)
+五段動詞（-aru）
+
+godan verb (iku)
+五段動詞（行く）
+
+godan verb (irregular ru)
+五段動詞（不規則なる）
+
+godan verb (special u)
+五段動詞（特殊なう）
+
+godan verb (uru)
+五段動詞（うる）
+
+golf
+ゴルフ
+
+grammar
+文法
+
+Greek mythology
+ギリシャ神話
+
+group
+団体
+
+hanafuda
+花札
+
+historical
+歴史的
+
+History
+履歴
+
+Hokkaido dialect
+北海道方言
+
+honorific
+尊敬語
+
+horse racing
+競馬
+
+How words are looked for, and what a word's page shows.
+単語の探し方と、単語ページに表示する内容。
+
+humble
+謙譲語
+
+i-adjective
+い形容詞
+
+i-adjective (yoi/ii)
+い形容詞（よい／いい）
+
+ichidan verb
+一段動詞
+
+ichidan verb (kureru)
+一段動詞（くれる）
+
+idiom
+慣用句
+
+if (ba)
+仮定（ば）
+
+if (tara)
+仮定（たら）
+
+imperative
+命令形
+
+In names
+名乗り
+
+interjection
+感動詞
+
+Internet
+インターネット
+
+Internet slang
+ネットスラング
+
+intransitive
+自動詞
+
+irregular kana
+不規則なかな
+
+irregular kanji
+不規則な漢字
+
+irregular nu verb
+ぬ変格動詞
+
+irregular okurigana
+不規則な送りがな
+
+irregular ru verb
+る変格動詞
+
+Japanese
+日本語
+
+Japanese mythology
+日本神話
+
+Japanese, romaji or a meaning
+日本語、ローマ字、または意味
+
+JLPT levels
+JLPTレベル
+
+JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT.
+JLPTレベルは推定値です（公式の一覧はありません）：Jonathan WallerのJLPT Resources、CC BY：tanos.co.uk/jlpt。単語の対応はyomitan-jlpt-vocab（CC BY-SA 4.0）、漢字の一覧はOpenJLPTが保管しているもの。
+
+JLPT N%d (estimate)
+JLPT N%d（推定）
+
+JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict、KANJIDIC2、RADKFILE/KRADFILEはElectronic Dictionary Research and Development Groupの財産であり、同グループのライセンス（CC BY-SA 4.0）に従って使用しています：www.edrdg.org/edrdg/licence.html
+
+jocular
+おどけて
+
+kabuki
+歌舞伎
+
+KaiJisho %s is installed: it runs from the next start.
+KaiJisho %sをインストールしました：次回の起動から使われます。
+
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
+KaiJisho %sには新しい辞書ファイルが必要です：GitHub（github.com/mizuiroame/kaijisho）からKaiJisho.nroと%sを入手してください。今の版はそのまま使えます。
+
+KaiJisho %s is out, on its GitHub page.
+KaiJisho %sが出ました（GitHubのページ）。
+
+KaiJisho %s is out, with new dictionary files: update it in Brewstore.
+KaiJisho %sが出ました（新しい辞書ファイル付き）：Brewstoreで更新してください。
+
+KaiJisho %s is out: Settings > About installs it.
+KaiJisho %sが出ました：「設定」→「このアプリについて」でインストールできます。
+
+KaiJisho %s is out: update it in Brewstore.
+KaiJisho %sが出ました：Brewstoreで更新してください。
+
+KaiJisho is up to date.
+KaiJishoは最新です。
+
+KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.
+KaiJishoの表示言語。意味は英語のままです。例文はTatoebaにあればこの言語で表示します。
+
+Kanji
+漢字
+
+Kansai adverb
+関西弁の副詞
+
+Kansai dialect
+関西弁
+
+Kansai if (tara)
+関西弁の仮定（たら）
+
+Kansai negative
+関西弁の否定
+
+Kansai past
+関西弁の過去
+
+Kansai tari
+関西弁の～たり
+
+Kansai te form
+関西弁のて形
+
+Kantou dialect
+関東方言
+
+kari adjective (archaic)
+カリ活用形容詞（古語）
+
+Keeps the words you open, on the SD card.
+開いた単語をSDカードに記録します。
+
+ku adjective (archaic)
+ク活用形容詞（古語）
+
+Kun'yomi
+訓読み
+
+kuru verb
+カ変動詞
+
+Kyoto dialect
+京都弁
+
+Kyuushuu dialect
+九州弁
+
+Language
+言語
+
+Language, colors, text size and clock.
+言語、色、文字サイズ、時計。
+
+Large
+大
+
+law
+法律
+
+legend
+伝説
+
+linguistics
+言語学
+
+literally
+文字どおり
+
+logic
+論理学
+
+Look again
+もう一度探す
+
+Look for new versions
+新しい版を確認
+
+Look for the dictionary again
+辞書をもう一度探す
+
+Looking...
+確認中...
+
+Made by
+制作
+
+mahjong
+麻雀
+
+manga
+漫画
+
+manga slang
+漫画の俗語
+
+martial arts
+武道
+
+mathematics
+数学
+
+mechanical engineering
+機械工学
+
+medicine
+医学
+
+Medium
+中
+
+men's language
+男性語
+
+meteorology
+気象学
+
+military
+軍事
+
+mineralogy
+鉱物学
+
+mining
+鉱業
+
+motorsport
+モータースポーツ
+
+music
+音楽
+
+mythology
+神話
+
+n (slang)
+ん（俗語）
+
+na-adjective
+な形容詞
+
+Nagano dialect
+長野弁
+
+nari adjective (archaic)
+ナリ活用形容詞（古語）
+
+negative
+否定
+
+New version
+新しい版
+
+nidan verb (archaic)
+二段動詞（古語）
+
+No favorites yet.
+お気に入りはまだありません。
+
+No kanji is read so.
+その読みの漢字はありません。
+
+No words found.
+単語が見つかりません。
+
+No words yet.
+単語はまだありません。
+
+noh
+能
+
+Not affiliated with any of them, nor with Nintendo.
+いずれの団体とも、任天堂とも関係ありません。
+
+Not installed: A tries again
+インストールできませんでした：Aで再試行
+
+Not there
+ありません
+
+noun
+名詞
+
+noun (-sa)
+名詞（-さ）
+
+noun as a prefix
+接頭的名詞
+
+noun as a suffix
+接尾的名詞
+
+noun before another
+連体的名詞
+
+noun of time
+時を表す名詞
+
+noun with no
+「の」を取る名詞
+
+number
+数詞
+
+number %d in newspapers
+新聞で%d番目
+
+object
+物
+
+obsolete
+廃語
+
+Of a word's page.
+単語ページの。
+
+Off
+オフ
+
+old kana
+旧かな
+
+old kanji
+旧字体
+
+On
+オン
+
+On a word's page, with their authors.
+単語ページに、作者付きで。
+
+On'yomi
+音読み
+
+ongoing
+進行
+
+only %s
+%sのみ
+
+onomatopoeia
+オノマトペ
+
+Open
+開く
+
+Open source (AGPL 3.0)  ·  by Mizuiro
+オープンソース（AGPL 3.0）  ·  Mizuiro
+
+Opening...
+開いています...
+
+Opposite
+反対語
+
+Order: by reading
+並び順：読み
+
+Order: newest first
+並び順：新しい順
+
+organization
+組織
+
+ornithology
+鳥類学
+
+Osaka dialect
+大阪弁
+
+other
+その他
+
+paleontology
+古生物学
+
+particle
+助詞
+
+passive
+受身
+
+past
+過去
+
+pathology
+病理学
+
+person
+人物
+
+pharmacology
+薬理学
+
+philosophy
+哲学
+
+photography
+写真
+
+physics
+物理学
+
+physiology
+生理学
+
+Pink
+ピンク
+
+place
+地名
+
+poetic
+詩語
+
+polite
+丁寧語
+
+politics
+政治
+
+potential
+可能
+
+potential or passive
+可能または受身
+
+pre-noun adjective
+連体詞
+
+prefix
+接頭辞
+
+printing
+印刷
+
+product
+製品
+
+professional wrestling
+プロレス
+
+pronoun
+代名詞
+
+proper noun
+固有名詞
+
+proverb
+ことわざ
+
+psychiatry
+精神医学
+
+psychoanalysis
+精神分析
+
+psychology
+心理学
+
+Purple
+パープル
+
+quotation
+引用
+
+railway station
+駅
+
+railways
+鉄道
+
+rare
+まれ
+
+rare kana
+まれなかな
+
+rare kanji
+まれな漢字
+
+Read %s: %d
+読みが「%s」の漢字：%d
+
+religion
+宗教
+
+Remove all the favorites
+お気に入りをすべて外す
+
+Remove all the favorites?
+お気に入りをすべて外しますか？
+
+Remove them
+外す
+
+Removed from favorites.
+お気に入りから外しました。
+
+Romaji
+ローマ字
+
+Roman mythology
+ローマ神話
+
+rude
+無礼
+
+Ryuukyuu dialect
+琉球方言
+
+Save them for Anki
+Anki用に保存
+
+school grade %d
+%d年で習う
+
+Search
+検索
+
+search only
+検索用のみ
+
+secondary school
+中学・高校
+
+See
+参照
+
+seems
+～らしい
+
+sensitive
+配慮が必要
+
+service
+サービス
+
+Settings
+設定
+
+shiku adjective (archaic)
+シク活用形容詞（古語）
+
+Shinto
+神道
+
+ship
+船
+
+shogi
+将棋
+
+short causative
+短い使役
+
+skiing
+スキー
+
+slang
+俗語
+
+Small
+小
+
+Sources
+出典
+
+special reading
+特別な読み
+
+sports
+スポーツ
+
+SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa.
+SQLite（パブリックドメイン）、Zstandard（BSD）、stb_imageとstb_truetype（パブリックドメインまたはMIT）、curl、Jansson（MIT）、zlib、Noto Sans（SIL OFL 1.1）、本体のフォント。ほかにlibnx、libounce、Mesa。
+
+statistics
+統計学
+
+stem
+連用形
+
+stock market
+株式
+
+Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net
+筆順：KanjiVG、(c) Ulrich Apel、CC BY-SA 3.0：kanjivg.tagaini.net
+
+su verb (archaic)
+ス活用動詞（古語）
+
+suffix
+接尾辞
+
+sumo
+相撲
+
+surgery
+外科
+
+surname
+姓
+
+suru verb
+サ変動詞
+
+suru verb (special)
+サ変動詞（特殊）
+
+takes suru
+「する」が付く
+
+taru adjective
+タルト型形容詞
+
+te form
+て形
+
+telecommunications
+電気通信
+
+television
+テレビ
+
+Text size
+文字サイズ
+
+That language couldn't be read.
+その言語を読み込めませんでした。
+
+The color of the chosen row and the marks.
+選択中の行と印の色。
+
+The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+変換したファイルはCC BY-SA 4.0で、ライセンス文が付属します。活用の規則：Yomitan、(c) Yomitan Authors、GPL 3.0以降。文字データ：Unicode, Inc.（Unicode License V3）。
+
+The dictionary can't be opened.
+辞書を開けません。
+
+The dictionary couldn't be read.
+辞書を読み込めませんでした。
+
+The dictionary couldn't be started.
+辞書を起動できませんでした。
+
+The dictionary isn't on the SD card yet.
+辞書がまだSDカードにありません。
+
+The dictionary's files are made from these sources. They aren't part of the app.
+辞書のファイルはこれらの出典から作られています。アプリには含まれていません。
+
+The dictionary's files on the SD card.
+SDカード上の辞書ファイル。
+
+The download didn't match GitHub's checksum: nothing was changed.
+ダウンロードがGitHubのチェックサムと一致しませんでした：何も変更していません。
+
+The example sentences' file is from another version of KaiJisho: they won't be shown.
+例文のファイルが別の版のKaiJisho用です：例文は表示されません。
+
+The favorites are full.
+お気に入りがいっぱいです。
+
+The file for Anki couldn't be written on the SD card.
+Anki用のファイルをSDカードに書き込めませんでした。
+
+The file's date is that of the JMdict it was made from.
+ファイルの日付は、元にしたJMdictの日付です。
+
+The keyboard couldn't be opened.
+キーボードを開けませんでした。
+
+The list couldn't be saved on the SD card.
+リストをSDカードに保存できませんでした。
+
+The network can't be used.
+ネットワークを使用できません。
+
+The new version couldn't be downloaded.
+新しいバージョンをダウンロードできませんでした。
+
+The new version couldn't be written to the card: nothing was changed.
+新しいバージョンをSDカードに書き込めませんでした：何も変更していません。
+
+The settings couldn't be saved on the SD card.
+設定をSDカードに保存できませんでした。
+
+The time at the top right.
+右上の時刻。
+
+The version, where the dictionary comes from, and licenses.
+バージョン、辞書の出典、ライセンス。
+
+The words you open are kept here.
+開いた単語はここに記録されます。
+
+This dictionary is from another version.
+この辞書は別の版のものです。
+
+This is %s: A looks now
+現在は %s：Aで今すぐ確認
+
+This kanji isn't in the dictionary.
+この漢字は辞書にありません。
+
+This word isn't in the dictionary.
+この単語は辞書にありません。
+
+too much
+～すぎる
+
+Tosa dialect
+土佐弁
+
+Touhoku dialect
+東北弁
+
+trademark
+商標
+
+transitive
+他動詞
+
+Try another spelling, or the other language.
+別の書き方か、もう一方の言語で試してください。
+
+Tsugaru dialect
+津軽弁
+
+unclassified
+未分類
+
+unclassified name
+未分類の名前
+
+Undo
+1画戻す
+
+Up to date
+最新です
+
+Update it in Brewstore.
+Brewstoreでアップデートしてください。
+
+used in names
+名前に使われる
+
+usually in kana
+ふつうかなで書く
+
+verb
+動詞
+
+Vermilion
+朱色
+
+veterinary
+獣医学
+
+video games
+ビデオゲーム
+
+volitional
+意志形
+
+volitional (slang)
+意志形（俗語）
+
+vulgar
+卑語
+
+want to
+～たい
+
+What KaiJisho is made with.
+KaiJishoを作っているもの。
+
+What letters typed are taken as first. Japanese letters are always Japanese.
+入力したラテン文字をまず何として扱うか。日本語の文字はつねに日本語として扱います。
+
+Where the dictionary comes from.
+辞書の出典。
+
+Where the files are looked for.
+ファイルを探す場所。
+
+With a finger, or with the left stick while holding A
+指で、またはAを押しながら左スティックで
+
+With these components: %d
+この部首を含む漢字：%d
+
+women's language
+女性語
+
+work
+作品
+
+Write
+手書き
+
+Write a kanji or a kana
+漢字かかなを書いてください
+
+Write in Japanese, in romaji (taberu, kōhī) or in English. Conjugated words are found too.
+日本語、ローマ字（taberu、kōhī）、英語で入力。活用した語も見つかります。
+
+X on a word, or holding a finger on it, keeps it here.
+単語の上でX、または長押しでここに保存します。
+
+yodan verb (archaic)
+四段動詞（古語）
+
+zoology
+動物学
+
+zuru verb
+ズル動詞

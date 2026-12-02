@@ -17,6 +17,7 @@ import build_db  # noqa: E402
 import check_db  # noqa: E402
 import make_fixture  # noqa: E402
 import make_manifest  # noqa: E402
+import lang_check  # noqa: E402
 import make_rules  # noqa: E402
 from kdb import DataError, examples, gloss, jmdict, kanji, packages, rank, strokes  # noqa: E402
 from kdb.codec import Packer  # noqa: E402
@@ -263,3 +264,16 @@ def test_rule_tables_are_what_the_tool_writes(capsys: pytest.CaptureFixture) -> 
             pytest.skip("Yomitan's files aren't downloaded")
         write(source.read_text(encoding="utf-8"), "26.11.25.0")
         assert capsys.readouterr().out == (ROOT / path).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("lang, name", [("es", "Español (Latinoamérica)"), ("fr", "Français"), ("it", "Italiano"),
+                                        ("pt", "Português (Brasil)"), ("de", "Deutsch"), ("ja", "日本語"),
+                                        ("zh", "简体中文"), ("ko", "한국어")])
+def test_language_files_are_whole(lang: str, name: str) -> None:
+    """Every text of the code translated, with the same placeholders, and nothing left over (tools/lang_check.py)."""
+    path = ROOT / "assets" / f"lang_{lang}.txt"
+    code = lang_check.texts_in_code()
+    pairs = lang_check.read_language(path)
+    assert set(pairs) == set(code)
+    assert all(lang_check.placeholders(t) == lang_check.placeholders(pairs[t]) for t in code)
+    assert f"language = {name}" in path.read_text(encoding="utf-8").split("\n")

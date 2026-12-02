@@ -760,6 +760,11 @@ static void run(App *app, const char *language)
     settingsScreens(app);
     noticeTexts(app);
     textSizes(app);
+    type(app, "学校");  // Its example has German, French and Chinese, besides English.
+    press(app, HidNpadButton_A);
+    expect(app->detail && app->detail->examples.count > 0, "学校 has its example sentence");
+    shot(app, "16-example");
+    press(app, HidNpadButton_B);
 }
 
 static void withoutData(void)

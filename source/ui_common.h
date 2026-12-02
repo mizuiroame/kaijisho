@@ -34,6 +34,10 @@ int uiDrawStatus(const SysInfo *sys, bool clock_24h, int right, int y, Color tex
 // The X (quits) and the title (opens the menu) at the top left. Where the title ends.
 int uiDrawHeader(const char *title);
 // Splits text into up to max_lines lines of width w (words kept whole when they can be): how many.
+// Counts texts that didn't fit where they're drawn (a help line's items, wrapped lines past the last): the preview
+// fails on any. uiTextsCut gives how many since it was last called.
+void uiNoteCut(void);
+int uiTextsCut(void);
 int uiWrapLines(FontFace face, int px, const char *text, int w, char lines[][160], int max_lines);
 // A spinner: dots around (cx, cy) going round.
 void uiDrawSpinner(float cx, float cy, float r, uint64_t now_ns, Color color);
