@@ -6,6 +6,15 @@ language = 한국어
 %d favorites saved for Anki in %s. On a PC: Anki, File, Import.
 즐겨찾기 %d개를 Anki용으로 %s에 저장했습니다. PC의 Anki에서 파일 > 가져오기.
 
+%d MB: A downloads
+%d MB: A로 다운로드
+
+%d of %d MB
+%d / %d MB
+
+%d of %d MB: A cancels
+%d / %d MB: A로 취소
+
 %d strokes
 %d획
 
@@ -39,9 +48,6 @@ language = 한국어
 24-hour
 24시간제
 
-Meanings in English
-뜻은 영어
-
 [<>] Change  [A] Choose  [B] Back
 [<>] 변경  [A] 선택  [B] 뒤로
 
@@ -60,8 +66,14 @@ Meanings in English
 [A] Choose  [B] Close  [+] Exit
 [A] 선택  [B] 닫기  [+] 종료
 
+[A] Choose  [B] Stop the download
+[A] 선택  [B] 다운로드 중지
+
 [A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 선택  [R] 찾은 한자  [X] 지우기  [Y] 읽기로  [-] 손글씨  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Download  [ZL][ZR] Tabs  [+] Menu
+[A] 다운로드  [ZL][ZR] 탭  [+] 메뉴
 
 [A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
 [A] 누른 채 쓰기  [X] 되돌리기  [Y] 지우기  [R] 찾은 한자  [-] 부수  [ZL][ZR] 탭
@@ -78,17 +90,17 @@ Meanings in English
 [A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] 열기  [RS] 페이지  [X] 제거  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
 
-[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
-[A] 열기  [X] 이 한자의 단어  [L] 용지  [Y] 지우기  [-] 부수  [ZL][ZR] 탭
-
 [A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
 [A] 열기  [RS] 페이지  [Y] 검색  [X] 즐겨찾기  [L][R] 언어  [ZL][ZR] 탭  [+] 메뉴
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 열기  [X] 이 한자의 단어  [L] 용지  [Y] 지우기  [-] 부수  [ZL][ZR] 탭
 
 [B] Back
 [B] 뒤로
 
-[ZL][ZR] Tabs  [+] Menu
-[ZL][ZR] 탭  [+] 메뉴
+[B] Cancel  [ZL][ZR] Tabs  [+] Menu
+[B] 취소  [ZL][ZR] 탭  [+] 메뉴
 
 A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
 Switch 2 홈브루용 일본어 사전. 만든 이: Mizuiro. GNU AGPL 3.0 이상의 자유 소프트웨어입니다.
@@ -96,8 +108,14 @@ Switch 2 홈브루용 일본어 사전. 만든 이: Mizuiro. GNU AGPL 3.0 이상
 A list of words couldn't be read from the SD card.
 SD 카드에서 단어 목록을 읽지 못했습니다.
 
+A looks and downloads
+A로 확인 후 다운로드
+
 A looks for one now, or installs the one found (checked against GitHub's SHA-256).
 A로 지금 확인하거나, 찾은 버전을 설치합니다(GitHub의 SHA-256으로 확인).
+
+A looks now
+A로 지금 확인
 
 A meaning
 뜻
@@ -164,6 +182,9 @@ art
 
 Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
 더 새로운 KaiJisho가 있는지 하루에 한 번 GitHub에 묻고 알려 줍니다. 그 밖에는 아무것도 보내지 않습니다.
+
+Asks GitHub whether there are newer dictionary files. Nothing else is sent.
+더 새로운 사전 파일이 있는지 GitHub에 묻습니다. 다른 것은 보내지 않습니다.
 
 astronomy
 천문학
@@ -342,8 +363,20 @@ document
 don't (slang)
 ~지 않다 (속어)
 
+Download
+다운로드
+
+Download the dictionary
+사전 다운로드
+
+Download the dictionary (%d MB)
+사전 다운로드 (%d MB)
+
 Downloading %s... %d%%
 %s 내려받는 중... %d%%
+
+Downloading the dictionary...
+사전 다운로드 중...
 
 ecology
 생태학
@@ -459,8 +492,14 @@ geology
 geometry
 기하학
 
+Gets the newer files, checked against GitHub's SHA-256. B stops it.
+새 파일을 받아 GitHub의 SHA-256으로 확인합니다. B로 중지합니다.
+
 GitHub couldn't be reached.
 GitHub에 연결할 수 없었습니다.
+
+GitHub has no dictionary files for this version yet.
+GitHub에 아직 이 버전용 사전 파일이 없습니다.
 
 GitHub's answer about the latest version couldn't be used.
 최신 버전에 대한 GitHub의 응답을 쓸 수 없었습니다.
@@ -609,8 +648,8 @@ kabuki
 KaiJisho %s is installed: it runs from the next start.
 KaiJisho %s 설치됨: 다음 실행부터 쓰입니다.
 
-KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
-KaiJisho %s 출시, 새 사전 파일이 필요합니다: GitHub 페이지(github.com/mizuiroame/kaijisho)에서 KaiJisho.nro와 %s을(를) 받으세요. 그때까지 이 버전은 계속 작동합니다.
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.
+KaiJisho %s가 나왔고 새 사전 파일이 필요합니다: GitHub 페이지(github.com/mizuiroame/kaijisho)에서 KaiJisho.nro를 받으면 사전은 앱이 직접 다운로드합니다. 그때까지 이 버전은 계속 작동합니다.
 
 KaiJisho %s is out, on its GitHub page.
 KaiJisho %s 출시, GitHub 페이지에서.
@@ -705,6 +744,9 @@ logic
 Look again
 다시 찾기
 
+Look for new data
+새 데이터 확인
+
 Look for new versions
 새 버전 확인
 
@@ -731,6 +773,9 @@ martial arts
 
 mathematics
 수학
+
+Meanings in English
+뜻은 영어
 
 mechanical engineering
 기계 공학
@@ -801,6 +846,9 @@ No words yet.
 noh
 노
 
+None for this version yet
+이 버전용은 아직 없음
+
 Not affiliated with any of them, nor with Nintendo.
 그 누구와도, 닌텐도와도 관련이 없습니다.
 
@@ -809,6 +857,9 @@ Not installed: A tries again
 
 Not there
 없음
+
+Nothing new
+새로운 것 없음
 
 noun
 명사
@@ -842,6 +893,9 @@ object
 
 obsolete
 폐어
+
+Of %s: Download gets it
+%s 판: 다운로드로 받기
 
 Of the lists, the pages and the menus.
 목록, 페이지, 메뉴의 글자.
@@ -1164,11 +1218,14 @@ That language couldn't be read.
 The color of the chosen row and the marks.
 선택한 줄과 표시의 색.
 
-The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
-변환한 파일은 CC BY-SA 4.0이며 라이선스 문서가 함께 있습니다. 활용 규칙: Yomitan, (c) Yomitan Authors, GPL 3.0 이상. 문자 데이터: Unicode, Inc.(Unicode License V3).
+The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+변환된 파일은 CC BY-SA 4.0입니다(본문: creativecommons.org/licenses/by-sa/4.0). 활용 규칙: Yomitan, (c) Yomitan Authors, GPL 3.0 이상. 문자 데이터: Unicode, Inc.(Unicode License V3).
 
 The dictionary can't be opened.
 사전을 열 수 없습니다.
+
+The dictionary couldn't be downloaded.
+사전을 다운로드하지 못했습니다.
 
 The dictionary couldn't be read.
 사전을 읽지 못했습니다.
@@ -1176,8 +1233,17 @@ The dictionary couldn't be read.
 The dictionary couldn't be started.
 사전을 시작하지 못했습니다.
 
+The dictionary couldn't be written to the SD card: nothing was changed.
+사전을 SD 카드에 쓰지 못했습니다: 아무것도 바뀌지 않았습니다.
+
+The dictionary is up to date.
+사전이 최신입니다.
+
 The dictionary isn't on the SD card yet.
 사전이 아직 SD 카드에 없습니다.
+
+The dictionary's file was damaged or wrong: nothing was changed.
+사전 파일이 손상되었거나 잘못되었습니다: 아무것도 바뀌지 않았습니다.
 
 The dictionary's files are made from these sources. They aren't part of the app.
 사전 파일은 이 출처들로 만들어집니다. 앱에 포함되지 않습니다.
@@ -1187,6 +1253,9 @@ SD 카드에 있는 사전 파일.
 
 The download didn't match GitHub's checksum: nothing was changed.
 내려받은 파일이 GitHub의 체크섬과 맞지 않습니다: 아무것도 바꾸지 않았습니다.
+
+The download was cancelled: nothing was changed.
+다운로드를 취소했습니다: 아무것도 바뀌지 않았습니다.
 
 The example sentences' file is from another version of KaiJisho: they won't be shown.
 예문 파일이 다른 버전의 KaiJisho용입니다: 예문을 표시하지 않습니다.
@@ -1209,6 +1278,12 @@ The list couldn't be saved on the SD card.
 The network can't be used.
 네트워크를 사용할 수 없습니다.
 
+The new dictionary couldn't be put in place on the SD card.
+새 사전을 SD 카드에 넣지 못했습니다.
+
+The new dictionary is in place.
+새 사전이 준비되었습니다.
+
 The new version couldn't be downloaded.
 새 버전을 내려받을 수 없었습니다.
 
@@ -1226,6 +1301,15 @@ The version, where the dictionary comes from, and licenses.
 
 The words you open are kept here.
 연 단어는 여기에 기록됩니다.
+
+There isn't enough room on the SD card for the dictionary.
+SD 카드에 사전을 넣을 공간이 부족합니다.
+
+There's a newer dictionary: Download gets it.
+더 새로운 사전이 있습니다: 다운로드로 받으세요.
+
+There's a newer dictionary: Settings > Data downloads it.
+더 새로운 사전이 있습니다: 설정 > 데이터에서 다운로드합니다.
 
 This dictionary is from another version.
 이 사전은 다른 버전의 것입니다.

@@ -37,9 +37,9 @@ static void sayFound(App *app, const UpdateStatus *s)
                  version);
     else if (s->new_data)
         snprintf(line, sizeof(line),
-                 T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page "
-                   "(github.com/mizuiroame/kaijisho). This version keeps working until then."),
-                 version, s->data_zip);
+                 T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page "
+                   "(github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then."),
+                 version);
     else if (s->place == UPDATE_PLACE_BREWSTORE)
         snprintf(line, sizeof(line), T("KaiJisho %s is out: update it in Brewstore."), version);
     else if (s->place == UPDATE_PLACE_LOOSE)
@@ -75,11 +75,15 @@ void appUpdatesTick(App *app)
     app->update_seen = s.serial;
     switch (s.state) {
     case UPDATE_CURRENT:
+        if (s.data_known)
+            appDataOffer(app, &s.data);
         checked(app, "");
         if (app->update_manual)
             appNotice(app, NOTICE_DONE, T("KaiJisho is up to date."));
         break;
     case UPDATE_FOUND:
+        if (s.data_known)
+            appDataOffer(app, &s.data);
         checked(app, s.tag);
         sayFound(app, &s);
         break;

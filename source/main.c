@@ -8,6 +8,7 @@
 #include <switch.h>
 
 #include "app.h"
+#include "update.h"
 #include "approot.h"
 #include "buttons.h"
 #include "font.h"
@@ -89,6 +90,21 @@ static void startupError(const char *message)
     consoleExit(NULL);
 }
 
+#ifdef KAIJISHO_DATA_TEST
+// A test build asks a server on the PC for the "release" instead of GitHub: its address ("http://192.168.0.10:8099")
+// is in test-server.txt in the config folder. Never in a normal build.
+static void useTestServer(void)
+{
+    char path[APPROOT_PATH_MAX + 32], base[128] = "";
+    snprintf(path, sizeof(path), "%s/test-server.txt", g_folder);
+    FILE *f = fopen(path, "r");
+    if (f && fgets(base, sizeof(base), f) && strncmp(base, "http://", 7) == 0)
+        updateSetSite(base);
+    if (f)
+        fclose(f);
+}
+#endif
+
 int main(int argc, char **argv)
 {
     appRootFolder(argc > 0 ? argv[0] : NULL, "kaijisho", g_folder, sizeof(g_folder));
@@ -106,12 +122,16 @@ int main(int argc, char **argv)
         return 1;
     }
     sysinfoInit();
+#ifdef KAIJISHO_DATA_TEST
+    useTestServer();
+#endif
     static App app;
     appInit(&app, g_folder);
     appStartUpdates(&app, argc > 0 ? argv[0] : NULL);  // The network starts only if a check is due (netInit).
     runLoop(&app);
 
     appStopUpdates();  // Its download cancelled, its thread joined.
+    appDataStop();     // The dictionary's too: its .part removed.
     appFree(&app);
     sysinfoExit();
     fontExit();

@@ -6,6 +6,15 @@ language = 简体中文
 %d favorites saved for Anki in %s. On a PC: Anki, File, Import.
 已将%d个收藏保存为Anki文件：%s。在电脑上：Anki，文件，导入。
 
+%d MB: A downloads
+%d MB：按A下载
+
+%d of %d MB
+%d / %d MB
+
+%d of %d MB: A cancels
+%d / %d MB：按A取消
+
 %d strokes
 %d画
 
@@ -39,9 +48,6 @@ language = 简体中文
 24-hour
 24小时制
 
-Meanings in English
-释义为英文
-
 [<>] Change  [A] Choose  [B] Back
 [<>] 更改  [A] 选择  [B] 返回
 
@@ -60,8 +66,14 @@ Meanings in English
 [A] Choose  [B] Close  [+] Exit
 [A] 选择  [B] 关闭  [+] 退出
 
+[A] Choose  [B] Stop the download
+[A] 选择  [B] 停止下载
+
 [A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 选择  [R] 找到的汉字  [X] 清空  [Y] 按读音  [-] 手写  [ZL][ZR] 标签  [+] 菜单
+
+[A] Download  [ZL][ZR] Tabs  [+] Menu
+[A] 下载  [ZL][ZR] 标签  [+] 菜单
 
 [A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
 [A] 按住书写  [X] 撤销  [Y] 清空  [R] 找到的汉字  [-] 部件  [ZL][ZR] 标签
@@ -78,17 +90,17 @@ Meanings in English
 [A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] 打开  [RS] 翻页  [X] 移除  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
 
-[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
-[A] 打开  [X] 含此字的词  [L] 纸  [Y] 清空  [-] 部件  [ZL][ZR] 标签
-
 [A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
 [A] 打开  [RS] 翻页  [Y] 搜索  [X] 收藏  [L][R] 语言  [ZL][ZR] 标签  [+] 菜单
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 打开  [X] 含此字的词  [L] 纸  [Y] 清空  [-] 部件  [ZL][ZR] 标签
 
 [B] Back
 [B] 返回
 
-[ZL][ZR] Tabs  [+] Menu
-[ZL][ZR] 标签  [+] 菜单
+[B] Cancel  [ZL][ZR] Tabs  [+] Menu
+[B] 取消  [ZL][ZR] 标签  [+] 菜单
 
 A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
 用于Switch 2自制软件的日语词典，作者Mizuiro。GNU AGPL 3.0或更高版本下的自由软件。
@@ -96,8 +108,14 @@ A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the
 A list of words couldn't be read from the SD card.
 无法从SD卡读取单词列表。
 
+A looks and downloads
+按A查找并下载
+
 A looks for one now, or installs the one found (checked against GitHub's SHA-256).
 按A立即检查，或安装已找到的版本（用GitHub的SHA-256校验）。
+
+A looks now
+按A立即查找
 
 A meaning
 释义
@@ -164,6 +182,9 @@ art
 
 Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
 每天向GitHub询问一次是否有更新的KaiJisho，并告诉你。不会发送其他任何内容。
+
+Asks GitHub whether there are newer dictionary files. Nothing else is sent.
+向GitHub询问是否有更新的词典文件。不会发送其他内容。
 
 astronomy
 天文学
@@ -342,8 +363,20 @@ document
 don't (slang)
 不（俚语）
 
+Download
+下载
+
+Download the dictionary
+下载词典
+
+Download the dictionary (%d MB)
+下载词典（%d MB）
+
 Downloading %s... %d%%
 正在下载 %s... %d%%
+
+Downloading the dictionary...
+正在下载词典...
 
 ecology
 生态学
@@ -459,8 +492,14 @@ geology
 geometry
 几何
 
+Gets the newer files, checked against GitHub's SHA-256. B stops it.
+获取更新的文件，并用GitHub的SHA-256校验。按B停止。
+
 GitHub couldn't be reached.
 无法连接到 GitHub。
+
+GitHub has no dictionary files for this version yet.
+GitHub上还没有适用于此版本的词典文件。
 
 GitHub's answer about the latest version couldn't be used.
 无法使用 GitHub 关于最新版本的回复。
@@ -609,8 +648,8 @@ kabuki
 KaiJisho %s is installed: it runs from the next start.
 KaiJisho %s已安装：下次启动时生效。
 
-KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
-KaiJisho %s已发布，需要新的词典文件：请从其GitHub页面（github.com/mizuiroame/kaijisho）下载KaiJisho.nro和%s。在此之前，此版本仍可使用。
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.
+KaiJisho %s 已发布，需要新的词典文件：从GitHub页面（github.com/mizuiroame/kaijisho）获取KaiJisho.nro，之后它会自己下载词典。在此之前，此版本仍可使用。
 
 KaiJisho %s is out, on its GitHub page.
 KaiJisho %s已发布，见其GitHub页面。
@@ -705,6 +744,9 @@ logic
 Look again
 重新查找
 
+Look for new data
+查找新数据
+
 Look for new versions
 检查新版本
 
@@ -731,6 +773,9 @@ martial arts
 
 mathematics
 数学
+
+Meanings in English
+释义为英文
 
 mechanical engineering
 机械工程
@@ -801,6 +846,9 @@ No words yet.
 noh
 能剧
 
+None for this version yet
+此版本暂时没有
+
 Not affiliated with any of them, nor with Nintendo.
 与它们以及任天堂均无关联。
 
@@ -809,6 +857,9 @@ Not installed: A tries again
 
 Not there
 不存在
+
+Nothing new
+没有新内容
 
 noun
 名词
@@ -842,6 +893,9 @@ object
 
 obsolete
 废弃
+
+Of %s: Download gets it
+%s 版：用“下载”获取
 
 Of the lists, the pages and the menus.
 列表、页面和菜单的文字。
@@ -1164,11 +1218,14 @@ That language couldn't be read.
 The color of the chosen row and the marks.
 选中行和标记的颜色。
 
-The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
-转换后的文件采用CC BY-SA 4.0，附有许可证文本。活用规则：Yomitan，(c) Yomitan Authors，GPL 3.0或更高版本。字符数据：Unicode, Inc.（Unicode License V3）。
+The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+转换后的文件采用CC BY-SA 4.0（全文：creativecommons.org/licenses/by-sa/4.0）。活用规则：Yomitan，(c) Yomitan Authors，GPL 3.0或更高版本。字符数据：Unicode, Inc.（Unicode License V3）。
 
 The dictionary can't be opened.
 无法打开词典。
+
+The dictionary couldn't be downloaded.
+无法下载词典。
 
 The dictionary couldn't be read.
 无法读取词典。
@@ -1176,8 +1233,17 @@ The dictionary couldn't be read.
 The dictionary couldn't be started.
 无法启动词典。
 
+The dictionary couldn't be written to the SD card: nothing was changed.
+无法将词典写入SD卡：未做任何更改。
+
+The dictionary is up to date.
+词典已是最新。
+
 The dictionary isn't on the SD card yet.
 SD卡上还没有词典。
+
+The dictionary's file was damaged or wrong: nothing was changed.
+词典文件已损坏或不正确：未做任何更改。
 
 The dictionary's files are made from these sources. They aren't part of the app.
 词典文件由这些来源制作，不属于应用本身。
@@ -1187,6 +1253,9 @@ SD卡上的词典文件。
 
 The download didn't match GitHub's checksum: nothing was changed.
 下载内容与 GitHub 的校验和不符：未做任何更改。
+
+The download was cancelled: nothing was changed.
+已取消下载：未做任何更改。
 
 The example sentences' file is from another version of KaiJisho: they won't be shown.
 例句文件属于另一个版本的KaiJisho：不会显示例句。
@@ -1209,6 +1278,12 @@ The list couldn't be saved on the SD card.
 The network can't be used.
 无法使用网络。
 
+The new dictionary couldn't be put in place on the SD card.
+无法将新词典放到SD卡上。
+
+The new dictionary is in place.
+新词典已就绪。
+
 The new version couldn't be downloaded.
 无法下载新版本。
 
@@ -1226,6 +1301,15 @@ The version, where the dictionary comes from, and licenses.
 
 The words you open are kept here.
 你打开的单词保存在这里。
+
+There isn't enough room on the SD card for the dictionary.
+SD卡空间不足，无法放入词典。
+
+There's a newer dictionary: Download gets it.
+有更新的词典：用“下载”获取。
+
+There's a newer dictionary: Settings > Data downloads it.
+有更新的词典：设置 > 数据 可下载。
 
 This dictionary is from another version.
 此词典属于另一个版本。

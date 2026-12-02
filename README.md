@@ -29,7 +29,8 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
   sharper on a 4K TV.
 
 It's an app of its own: **nothing you look up leaves the console**. The only thing it sends is a question to GitHub, at
-most once a day, whether there's a newer KaiJisho (Settings > About > Look for new versions turns it off).
+most once a day, whether there's a newer KaiJisho or dictionary (Settings > About > Look for new versions turns it off),
+and, when you ask for them, the dictionary's files from this repository's releases (SECURITY.md says how they're checked).
 
 ## Updates
 
@@ -37,8 +38,8 @@ Settings > About > New version says whether there's a newer KaiJisho. Installed 
 (`sdmc:/brewstore/apps/kaijisho/`), Brewstore updates it, with its data. Copied by hand to `sdmc:/switch/`, A installs
 the new `KaiJisho.nro` in place of this one (never any other file), after checking its SHA-256 against GitHub's; it
 runs from the next start. A version that needs dictionary files of another format isn't installed from the app, so
-that it never leaves you with an app that can't open its data: it says which data zip to get, and this version keeps
-working until you copy both.
+that it never leaves you with an app that can't open its data: get the new `KaiJisho.nro` from GitHub, and it then
+downloads its own dictionary; this version keeps working until then.
 
 ## What it doesn't do (yet)
 
@@ -46,16 +47,20 @@ working until you copy both.
 - Make flashcards.
 - Meanings in other languages than English: JMdict's German, French, Spanish and other glosses, and KANJIDIC2's
   French, Spanish and Portuguese meanings, have their own owners, and no permission for an app is known.
-- Download the dictionary's data by itself (an update only says which zip to get).
 
 ## Install
 
 From the [latest release](https://github.com/mizuiroame/kaijisho/releases/latest):
 
 1. Copy `KaiJisho.nro` to `sdmc:/switch/kaijisho/`.
-2. Unzip `kaijisho-data2-DATE.zip` into `sdmc:/switch/`, so that the files are in `sdmc:/switch/kaijisho/data/`:
-   `kd2-core-DATE.db` (the dictionary) and `kd2-examples-DATE.db` (the example sentences; it works without it).
-3. Open KaiJisho from hbmenu. Y opens the keyboard.
+2. Open KaiJisho from hbmenu. Without a dictionary it offers to download it: A gets the release's `kd2-core-DATE.db.zst`
+   (the dictionary) and `kd2-examples-DATE.db.zst` (the example sentences), checks them against GitHub's SHA-256 and
+   unpacks them into `sdmc:/switch/kaijisho/data/`; B stops it. It needs the console's internet connection and about
+   60 MB free.
+3. Or, without the network: unzip `kaijisho-data2-DATE.zip` into `sdmc:/switch/`, so that the files are in
+   `sdmc:/switch/kaijisho/data/`: `kd2-core-DATE.db` and `kd2-examples-DATE.db` (it works without the second one).
+   `KaiJisho-with-data.zip` has the `.nro` and the data together (as Brewstore installs it).
+4. Y opens the keyboard.
 
 From 0.2.0: replace the `.nro` (or let Settings > About install it). 0.2.0's data still works; unzip the new zip over it
 to get example sentences in the app's language too.
@@ -75,8 +80,10 @@ has their license texts.
 
 JMdict changes every day, and its licence asks for a way to update it. The files carry the date of the JMdict they were
 made from. New ones come as a new data zip in this repository's releases: with each version of KaiJisho, and in between
-when there's been time to make one; there is no automatic service. Replace the old files with the new ones and choose
-Settings > Data > Look again (the newest date is used). Anyone can also make them from the day's sources with
+when there's been time to make one; there is no automatic service. Settings > Data > Look for new data asks for them,
+and Download puts them in place of the old ones (the daily look for a new version also says when there are newer
+ones). By hand: replace the old files with the new ones and choose Settings > Data > Look again (the newest date is
+used). Anyone can also make them from the day's sources with
 `tools/build_db.py`.
 
 ## Building

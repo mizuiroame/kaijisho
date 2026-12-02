@@ -59,3 +59,10 @@ bool updateOldPath(const char *nro_path, char *out, size_t size);
 // couldn't be done. Uses rename and remove: the console's SD card can't rename
 // onto an existing file.
 bool updateSwap(const char *nro_path, const char *new_path);
+
+// Where releases are asked for and downloaded from: "https://github.com/" (updateUrlOk's beginning) and GitHub's
+// API. A test build (KAIJISHO_DATA_TEST) sets a server on the PC instead ("http://192.168.0.10:8099"); updateUrlOk
+// then takes its addresses.
+void updateSetSite(const char *base);
+// The address of the latest release's answer for repo. False if too long.
+bool updateLatestUrl(const char *repo, char *out, size_t size);

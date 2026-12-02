@@ -95,6 +95,7 @@ void appInit(App *app, const char *folder)
     appSortFavorites(app);
     app->ask = app->prefs.start_english ? KD_ASK_ENGLISH : KD_ASK_JAPANESE;
     appOpenData(app);
+    appDataStart(app);
 }
 
 void appFree(App *app)
@@ -140,6 +141,7 @@ void appUpdate(App *app, uint64_t now_ns)
     if (app->opened && app->tab == TAB_KANJI)
         appKanjiEnter(app);
     appUpdatesTick(app);
+    appDataTick(app);
     appTakeResults(app);
     appTakePages(app);
     appKanjiTake(app);
@@ -217,8 +219,25 @@ static void listButtons(App *app, uint64_t pressed)
         appListMove(app, app->tab, pressed & BUTTONS_PAGE_UP ? -PAGE_ROWS : PAGE_ROWS);
 }
 
+// Without a usable dictionary, the Search and Kanji tabs offer its download: A starts it, B stops it.
+static bool noDataButtons(App *app, uint64_t pressed)
+{
+    bool offered = app->tab == TAB_SEARCH || (app->tab == TAB_KANJI && !app->drawing);
+    if (!offered || !app->opened || app->status[KD_PACKAGE_CORE] == KD_DB_OK)
+        return false;
+    if ((pressed & HidNpadButton_A) && !appDataBusy())
+        appDataDownload(app);
+    else if ((pressed & HidNpadButton_B) && appDataDownloading(NULL, NULL))
+        appDataCancel(app);
+    else
+        return false;
+    return true;
+}
+
 static void homeButtons(App *app, uint64_t pressed)
 {
+    if (noDataButtons(app, pressed))
+        return;
     if (pressed & HidNpadButton_ZL)
         setTab(app, (HomeTab)((app->tab + TAB_COUNT - 1) % TAB_COUNT));
     else if (pressed & HidNpadButton_ZR)
@@ -342,6 +361,8 @@ static void tapHome(App *app, const HitRegion *r)
         case HIT_DRAW_UNDO: appDrawUndo(app); break;
         case HIT_DRAW_CLEAR: appDrawClear(app); break;
         case HIT_RETRY: appOpenData(app); break;
+        case HIT_DATA_DOWNLOAD: appDataDownload(app); break;
+        case HIT_DATA_CANCEL: appDataCancel(app); break;
         case HIT_ROW_STAR:
             appList(app, app->tab)->cursor = r->arg;
             toggleRowFavorite(app, r->arg);

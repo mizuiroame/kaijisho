@@ -85,13 +85,33 @@ bool updateDigest(const char *digest, char out[UPDATE_HEX_SIZE])
     return true;
 }
 
+#define GITHUB "https://github.com"
+#define GITHUB_API "https://api.github.com"
+#define SITE_MAX 128
+
+static char g_site[SITE_MAX];  // A test build's server; "" for GitHub.
+
+void updateSetSite(const char *base)
+{
+    snprintf(g_site, sizeof(g_site), "%s", base ? base : "");
+    size_t n = strlen(g_site);
+    while (n && strchr("/ \r\n", g_site[n - 1]))
+        g_site[--n] = 0;
+}
+
+bool updateLatestUrl(const char *repo, char *out, size_t size)
+{
+    int n = snprintf(out, size, "%s/repos/%s/%s/releases/latest", g_site[0] ? g_site : GITHUB_API, UPDATE_OWNER, repo);
+    return n > 0 && (size_t)n < size;
+}
+
 bool updateUrlOk(const char *url, const char *repo, const char *tag, const char *name)
 {
     if (!url || !repo || !tag || !name)
         return false;
     char expected[UPDATE_URL_MAX];
-    int n = snprintf(expected, sizeof(expected), "https://github.com/%s/%s/releases/download/%s/%s", UPDATE_OWNER,
-                     repo, tag, name);
+    int n = snprintf(expected, sizeof(expected), "%s/%s/%s/releases/download/%s/%s", g_site[0] ? g_site : GITHUB,
+                     UPDATE_OWNER, repo, tag, name);
     return n > 0 && (size_t)n < sizeof(expected) && strcmp(url, expected) == 0;
 }
 

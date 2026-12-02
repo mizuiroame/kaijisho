@@ -17,6 +17,7 @@ import build_db  # noqa: E402
 import check_db  # noqa: E402
 import make_fixture  # noqa: E402
 import make_manifest  # noqa: E402
+import make_release  # noqa: E402
 import lang_check  # noqa: E402
 import make_rules  # noqa: E402
 from kdb import DataError, examples, gloss, jmdict, kanji, packages, rank, strokes  # noqa: E402
@@ -253,6 +254,32 @@ def test_manifest_never_has_spanish(sources: Path, tmp_path: Path) -> None:
                for p in manifest["packages"])
     with pytest.raises(ValueError):
         make_manifest.package(tmp_path / "kd2-spanish-20261201.db", tmp_path)
+
+
+def test_release_has_the_loose_files_the_app_downloads(sources: Path, tmp_path: Path) -> None:
+    """The .zst of each published database next to the zip: whole, with the size and checksum in the frame, as
+    source/datawrite.c wants them; and in SHA256SUMS. The Spanish one never."""
+    for name in build_db.PACKAGES:
+        build_db.build(name, sources, tmp_path, "{}")
+    licenses = tmp_path / "licenses"
+    for path in make_release.DATA_LICENSES:
+        (licenses / path).parent.mkdir(parents=True, exist_ok=True)
+        (licenses / path).write_text("license", encoding="utf-8")
+    nro = tmp_path / "KaiJisho.nro"
+    nro.write_bytes(b"NRO")
+    made = make_release.make(tmp_path, "20261201", licenses, nro, tmp_path / "release")
+    names = [p.name for p in made]
+    assert names == ["KaiJisho.nro", "kaijisho-data2-20261201.zip", "kd2-core-20261201.db.zst",
+                     "kd2-examples-20261201.db.zst"]
+    sums = (tmp_path / "release" / "SHA256SUMS").read_text(encoding="utf-8")
+    for path in made[2:]:
+        packed = path.read_bytes()
+        params = zstandard.get_frame_parameters(packed)
+        raw = (tmp_path / path.name[:-4]).read_bytes()
+        assert params.content_size == len(raw) and params.has_checksum
+        assert zstandard.ZstdDecompressor().decompress(packed) == raw
+        assert f"{make_manifest.sha256(packed)}  {path.name}" in sums
+    assert not list((tmp_path / "release").glob("*spanish*"))
 
 
 def test_rule_tables_are_what_the_tool_writes(capsys: pytest.CaptureFixture) -> None:

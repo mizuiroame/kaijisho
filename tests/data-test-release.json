@@ -1,0 +1,25 @@
+{
+ "tag_name": "v0.3.0",
+ "draft": false,
+ "prerelease": false,
+ "assets": [
+  {
+   "name": "kd2-core-20261201.db.zst",
+   "size": 25175246,
+   "digest": "sha256:465e5a3e3adcef45fb28b6ee4c081c4a76fe9090af36a5d3a3381a76b7e87cd2",
+   "browser_download_url": "http://PC-IP:8099/mizuiroame/kaijisho/releases/download/v0.3.0/kd2-core-20261201.db.zst"
+  },
+  {
+   "name": "kd2-examples-20261201.db.zst",
+   "size": 1073906,
+   "digest": "sha256:3d17e6dc400ef325e62be0ea19430de04fc80bc66d7a25c772f4869a96a0996b",
+   "browser_download_url": "http://PC-IP:8099/mizuiroame/kaijisho/releases/download/v0.3.0/kd2-examples-20261201.db.zst"
+  },
+  {
+   "name": "KaiJisho.nro",
+   "size": 1,
+   "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+   "browser_download_url": "http://PC-IP:8099/mizuiroame/kaijisho/releases/download/v0.3.0/KaiJisho.nro"
+  }
+ ]
+}

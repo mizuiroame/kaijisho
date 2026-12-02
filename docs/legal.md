@@ -50,6 +50,8 @@ The databases are separate files, under **CC BY-SA 4.0**:
 
 Each database says this in its `meta` table (`license`), the app in Settings > About > Sources, and the zip of a
 release has the full texts (`tools/make_release.py`): CC BY-SA 4.0, CC BY-SA 3.0, CC BY 2.0 FR and EDRDG's licence.
+The `.zst` files the app downloads are the same databases without the zip: their credits and licenses are in the app
+(About > Sources, with the license's address) and in each database's `meta`, so they don't depend on files on the card.
 
 EDRDG's licence asks for a procedure to update the data: see "The data, and keeping it up to date" in the README.
 

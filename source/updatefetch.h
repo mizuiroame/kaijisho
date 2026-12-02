@@ -5,6 +5,7 @@
 
 #include <stdbool.h>
 
+#include "datarelease.h"
 #include "update.h"
 
 typedef enum {
@@ -28,6 +29,9 @@ typedef struct {
     // the ones on the card, so it isn't installed from here (the user gets both from GitHub, or Brewstore).
     bool new_data;
     char data_zip[UPDATE_DATA_NAME_MAX];
+    // The release's dictionary files of this version's format (data_known once a check has read them).
+    DataRelease data;
+    bool data_known;
     unsigned serial;           // Counts changes, so the screen notices each one once.
 } UpdateStatus;
 

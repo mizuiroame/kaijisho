@@ -8,6 +8,7 @@
 
 #include <switch.h>
 
+#include "datarelease.h"
 #include "kd_db.h"
 #include "lang.h"
 #include "net.h"
@@ -15,7 +16,6 @@
 
 #define REPO "kaijisho"
 #define NRO_NAME UPDATE_NRO
-#define RELEASE_URL "https://api.github.com/repos/" UPDATE_OWNER "/" REPO "/releases/latest"
 #define ANSWER_MAX (512u * 1024)
 #define ANSWER_TIMEOUT_S 30L
 #define DOWNLOAD_STALL_S 30L  // A download with nothing coming this long has failed.
@@ -67,7 +67,9 @@ void updateFetchInit(const char *nro_path)
 // GitHub's latest release, read. False with why.
 static bool askRelease(NetClient *net, UpdateRelease *release, char *why, size_t why_size)
 {
-    NetRequest request = {.url = RELEASE_URL, .cancel = &g_cancel, .timeout_s = ANSWER_TIMEOUT_S, .accept_json = true};
+    char url[UPDATE_URL_MAX];
+    updateLatestUrl(REPO, url, sizeof(url));
+    NetRequest request = {.url = url, .cancel = &g_cancel, .timeout_s = ANSWER_TIMEOUT_S, .accept_json = true};
     NetResponse r;
     if (!netFetchText(net, &request, ANSWER_MAX, &r)) {
         snprintf(why, why_size, "%s", r.error[0] ? r.error : T("GitHub couldn't be reached."));
@@ -75,6 +77,13 @@ static bool askRelease(NetClient *net, UpdateRelease *release, char *why, size_t
         return false;
     }
     bool ok = updateReadRelease(r.data, REPO, NRO_NAME, release);
+    DataRelease data;
+    if (ok && dataReadRelease(r.data, REPO, &data)) {  // The same answer says whether there are newer dictionary files.
+        pthread_mutex_lock(&g_lock);
+        g_status.data = data;
+        g_status.data_known = true;
+        pthread_mutex_unlock(&g_lock);
+    }
     netResponseFree(&r);
     if (!ok)
         snprintf(why, why_size, "%s", T("GitHub's answer about the latest version couldn't be used."));

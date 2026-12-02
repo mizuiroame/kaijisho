@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "datarelease.h"
 #include "kd_files.h"
 #include "kd_worker.h"
 #include "kinetic.h"
@@ -157,6 +158,11 @@ typedef struct App {
     int pick_cursor;
     unsigned update_seen;  // The update status last said.
     bool update_manual;    // Asked from Settings: "up to date" and failures are said.
+    unsigned data_seen;    // The download's status last said (datafetch.h).
+    bool data_manual;      // A look for new data asked: what it found is said.
+    bool data_told;        // Newer data found by the daily look was said.
+    DataRelease data_release;  // The latest release's dictionary files, once read.
+    bool data_known;
 } App;
 
 // app.c
@@ -264,3 +270,19 @@ void appStopUpdates(void);
 void appUpdatesTick(App *app);
 void appUpdatesActivate(App *app);
 void appUpdatesValue(const App *app, char *out, size_t size);
+
+// app_data.c: downloading the dictionary (datafetch.h), and putting it in place with the databases closed.
+void appDataStart(App *app);
+void appDataStop(void);
+void appDataTick(App *app);
+// What the daily look for a new version read of the release's dictionary files.
+void appDataOffer(App *app, const DataRelease *release);
+void appDataLook(App *app);
+void appDataDownload(App *app);  // Or cancels the download under way.
+void appDataCancel(App *app);
+bool appDataBusy(void);           // Looking or downloading.
+bool appDataDownloading(int64_t *done, int64_t *total);
+// The rows of Settings > Data, and the no-data screen's button ("Download the dictionary (40 MB)").
+void appDataLookValue(const App *app, char *out, size_t size);
+void appDataDownloadValue(const App *app, char *out, size_t size);
+void appDataButton(const App *app, char *out, size_t size);

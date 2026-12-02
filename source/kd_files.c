@@ -9,6 +9,7 @@
 #include "kd_text.h"
 
 #define DATE_DIGITS 8
+#define PART_ENDING ".part"
 #define PATH_SIZE 1024
 // SQLite's header.
 #define HEADER_SIZE 100
@@ -38,8 +39,7 @@ static uint32_t number(const unsigned char *bytes)
     return (uint32_t)bytes[0] << 24 | (uint32_t)bytes[1] << 16 | (uint32_t)bytes[2] << 8 | bytes[3];
 }
 
-// Whether a file has this version's format and all its pages.
-static bool isUsable(const char *path)
+bool kdFileUsable(const char *path)
 {
     unsigned char header[HEADER_SIZE];
     struct stat st;
@@ -67,7 +67,7 @@ static void consider(const char *folder, const char *file, const char *date, Bes
     char path[PATH_SIZE];
     if (strlen(file) >= KD_FILE_NAME_MAX || snprintf(path, sizeof(path), "%s/%s", folder, file) >= (int)sizeof(path))
         return;
-    bool usable = isUsable(path);
+    bool usable = kdFileUsable(path);
     int newer = name[0] ? strncmp(date, best->date, DATE_DIGITS) : 1;
     newer = newer ? newer : strcmp(file, name);  // Of the same day: always the same one.
     if (name[0] && (best->usable != usable ? best->usable : newer <= 0))
@@ -92,5 +92,85 @@ bool kdFilesFind(const char *folder, char names[KD_PACKAGES][KD_FILE_NAME_MAX])
                 consider(folder, e->d_name, date, &best[i], names[i]);
         }
     closedir(dir);
+    return true;
+}
+
+// Whether name ("kd2-core-20261215.db") is a package's file: its package and date.
+static bool packageOf(const char *name, KdPackage *package, const char **date)
+{
+    for (int i = 0; i < KD_PACKAGES; i++) {
+        *date = dateOf(name, PACKAGES[i]);
+        if (*date) {
+            *package = (KdPackage)i;
+            return true;
+        }
+    }
+    return false;
+}
+
+// A download's leftover: a package's name and ".part".
+static bool isPart(const char *name)
+{
+    char base[KD_FILE_NAME_MAX];
+    size_t size = strlen(name), ending = sizeof(PART_ENDING) - 1;
+    if (size <= ending || size - ending >= sizeof(base) || strcmp(name + size - ending, PART_ENDING) != 0)
+        return false;
+    memcpy(base, name, size - ending);
+    base[size - ending] = 0;
+    KdPackage package;
+    const char *date;
+    return packageOf(base, &package, &date);
+}
+
+static bool pathOf(char *out, size_t size, const char *folder, const char *name, const char *ending)
+{
+    int n = snprintf(out, size, "%s/%s%s", folder, name, ending);
+    return n > 0 && (size_t)n < size;
+}
+
+int kdFilesRemoveParts(const char *folder)
+{
+    int removed = 0;
+    char path[PATH_SIZE];
+    DIR *dir = opendir(folder);
+    if (!dir)
+        return 0;
+    for (struct dirent *e; (e = readdir(dir)) != NULL;)
+        if (isPart(e->d_name) && pathOf(path, sizeof(path), folder, e->d_name, "") && remove(path) == 0)
+            removed++;
+    closedir(dir);
+    return removed;
+}
+
+// Removes the files of package dated before date, of any format.
+static void removeOlder(const char *folder, KdPackage package, const char *date)
+{
+    char path[PATH_SIZE];
+    DIR *dir = opendir(folder);
+    if (!dir)
+        return;
+    for (struct dirent *e; (e = readdir(dir)) != NULL;) {
+        const char *other = dateOf(e->d_name, PACKAGES[package]);
+        if (other && strncmp(other, date, DATE_DIGITS) < 0 && pathOf(path, sizeof(path), folder, e->d_name, ""))
+            remove(path);
+    }
+    closedir(dir);
+}
+
+bool kdFilesInstall(const char *folder, const char *name)
+{
+    KdPackage package;
+    const char *date;
+    char part[PATH_SIZE], path[PATH_SIZE];
+    if (!name || strchr(name, '/') || !packageOf(name, &package, &date) || package == KD_PACKAGE_SPANISH ||
+        !pathOf(part, sizeof(part), folder, name, PART_ENDING) || !pathOf(path, sizeof(path), folder, name, ""))
+        return false;
+    struct stat st;
+    if (stat(part, &st) != 0)
+        return false;
+    remove(path);  // The console's card can't rename onto a file.
+    if (rename(part, path) != 0)
+        return false;
+    removeOlder(folder, package, date);
     return true;
 }

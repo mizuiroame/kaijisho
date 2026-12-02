@@ -339,5 +339,6 @@ void uiDrawKanjiTab(App *app, uint64_t now_ns)
     } else {
         uiDrawSpinner((float)gfxLayoutWidth() / 2.0f, 340.0f, 22.0f, now_ns, COLOR_ACCENT);
     }
-    uiDrawFooter(kanjiHelp(app));
+    bool no_data = !ready && app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK && !app->drawing;
+    uiDrawFooter(no_data ? uiNoDataHelp() : kanjiHelp(app));
 }

@@ -40,6 +40,8 @@ typedef enum {
     HIT_ROW_STEP,      // arg: row * 2, + 1 for the right half: steps a value back or forward.
     HIT_PANEL_BACK,    // A panel page's Back.
     HIT_PICK,          // arg: a row of a list to choose from (-1: the panel itself).
+    HIT_DATA_DOWNLOAD, // Without the dictionary: downloads it.
+    HIT_DATA_CANCEL,   // Stops its download.
 } HitKind;
 
 typedef struct {

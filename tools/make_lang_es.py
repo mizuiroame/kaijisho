@@ -12,6 +12,68 @@ sys.path.insert(0, str(ROOT / "tools"))
 import tag_texts  # noqa: E402
 
 PAIRS = {
+    '%d MB: A downloads':
+        '%d MB: A la descarga',
+    '%d of %d MB':
+        '%d de %d MB',
+    '%d of %d MB: A cancels':
+        '%d de %d MB: A cancela',
+    '[A] Choose  [B] Stop the download':
+        '[A] Elegir  [B] Detener la descarga',
+    '[A] Download  [ZL][ZR] Tabs  [+] Menu':
+        '[A] Descargar  [ZL][ZR] Pestañas  [+] Menú',
+    '[B] Cancel  [ZL][ZR] Tabs  [+] Menu':
+        '[B] Cancelar  [ZL][ZR] Pestañas  [+] Menú',
+    'A looks and downloads':
+        'A busca y descarga',
+    'A looks now':
+        'A busca ahora',
+    'Asks GitHub whether there are newer dictionary files. Nothing else is sent.':
+        'Pregunta a GitHub si hay archivos del diccionario más nuevos. No se envía nada más.',
+    'Download':
+        'Descargar',
+    'Download the dictionary':
+        'Descargar el diccionario',
+    'Download the dictionary (%d MB)':
+        'Descargar el diccionario (%d MB)',
+    'Downloading the dictionary...':
+        'Descargando el diccionario...',
+    "Gets the newer files, checked against GitHub's SHA-256. B stops it.":
+        'Baja los archivos más nuevos, comprobados con el SHA-256 de GitHub. B la detiene.',
+    'GitHub has no dictionary files for this version yet.':
+        'GitHub todavía no tiene archivos del diccionario para esta versión.',
+    'KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.':
+        'Salió KaiJisho %s y necesita archivos del diccionario nuevos: descarga KaiJisho.nro de su página de GitHub (github.com/mizuiroame/kaijisho); después los descarga sola. Esta versión sigue funcionando hasta entonces.',
+    'Look for new data':
+        'Buscar datos nuevos',
+    'None for this version yet':
+        'Todavía no hay para esta versión',
+    'Nothing new':
+        'Nada nuevo',
+    'Of %s: Download gets it':
+        'Del %s: Descargar lo baja',
+    'The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).':
+        'Los archivos convertidos están bajo CC BY-SA 4.0 (su texto: creativecommons.org/licenses/by-sa/4.0). Reglas de conjugación: Yomitan, (c) Yomitan Authors, GPL 3.0 o posterior. Datos de caracteres: Unicode, Inc. (Unicode License V3).',
+    "The dictionary couldn't be downloaded.":
+        'No se pudo descargar el diccionario.',
+    "The dictionary couldn't be written to the SD card: nothing was changed.":
+        'No se pudo escribir el diccionario en la tarjeta SD: no se cambió nada.',
+    'The dictionary is up to date.':
+        'El diccionario está al día.',
+    "The dictionary's file was damaged or wrong: nothing was changed.":
+        'El archivo del diccionario llegó dañado o no es el correcto: no se cambió nada.',
+    'The download was cancelled: nothing was changed.':
+        'Se canceló la descarga: no se cambió nada.',
+    "The new dictionary couldn't be put in place on the SD card.":
+        'No se pudo poner el diccionario nuevo en la tarjeta SD.',
+    'The new dictionary is in place.':
+        'El diccionario nuevo ya está listo.',
+    "There isn't enough room on the SD card for the dictionary.":
+        'No hay espacio suficiente en la tarjeta SD para el diccionario.',
+    "There's a newer dictionary: Download gets it.":
+        'Hay un diccionario más nuevo: Descargar lo baja.',
+    "There's a newer dictionary: Settings > Data downloads it.":
+        'Hay un diccionario más nuevo: Configuración > Datos lo descarga.',
     "%s is for an older KaiJisho. Get the data zip of KaiJisho %s at %s and copy its files to %s":
         "%s es para un KaiJisho más viejo. Descarga el zip de datos de KaiJisho %s de %s y copia sus archivos a %s",
     "%s is for a newer KaiJisho. Update the app, or get the data zip of KaiJisho %s, at %s. The files go to %s":
@@ -49,7 +111,6 @@ PAIRS = {
     "[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu":
         "[A] Abrir  [RS] Página  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú",
     "[B] Back": "[B] Atrás",
-    "[ZL][ZR] Tabs  [+] Menu": "[ZL][ZR] Pestañas  [+] Menú",
     "A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.":
         "Un diccionario japonés para homebrew de Switch 2, por Mizuiro. Software libre bajo la GNU AGPL 3.0 o posterior.",
     "A list of words couldn't be read from the SD card.": "No se pudo leer una lista de palabras de la tarjeta SD.",
@@ -167,10 +228,6 @@ PAIRS = {
     "Text size": "Tamaño del texto",
     "That language couldn't be read.": "No se pudo leer ese idioma.",
     "The color of the chosen row and the marks.": "El color de la fila elegida y de las marcas.",
-    "The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, "
-    "GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).":
-        "Los archivos convertidos están bajo CC BY-SA 4.0; los textos de las licencias vienen con ellos. Reglas de conjugación: Yomitan, "
-        "(c) Yomitan Authors, GPL 3.0 o posterior. Datos de caracteres: Unicode, Inc. (Unicode License V3).",
     "Every license: github.com/mizuiroame/kaijisho, docs/legal.md": "Todas las licencias: github.com/mizuiroame/kaijisho, docs/legal.md",
     "The dictionary can't be opened.": "No se puede abrir el diccionario.",
     "The dictionary couldn't be read.": "No se pudo leer el diccionario.",
@@ -233,8 +290,6 @@ PAIRS = {
         "No se pudo usar la respuesta de GitHub sobre la última versión.",
     "KaiJisho %s is installed: it runs from the next start.":
         "KaiJisho %s está instalado: se usa desde el próximo inicio.",
-    "KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.":
-        "Salió KaiJisho %s y necesita archivos de diccionario nuevos: descarga KaiJisho.nro y %s de su página de GitHub (github.com/mizuiroame/kaijisho). Mientras tanto esta versión sigue funcionando.",
     "KaiJisho %s is out, on its GitHub page.":
         "Salió KaiJisho %s, en su página de GitHub.",
     "KaiJisho %s is out, with new dictionary files: update it in Brewstore.":

@@ -1,11 +1,17 @@
-// Damaged databases: bytes changed in copies of the fixtures, and random records; nothing may crash, hang
-// or read out of its memory. fuzz_db SECONDS [SEED]
+// Damaged databases: bytes changed in copies of the fixtures, and random records; damaged answers about a release and
+// damaged .zst downloads. Nothing may crash, hang or read out of its memory. fuzz_db SECONDS [SEED]
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
+#include <zstd.h>
+
 #include "check.h"
+#include "datarelease.h"
+#include "datawrite.h"
+#include "kd_files.h"
+#include "kd_sha256.h"
 #include "kd_hand.h"
 #include "kd_kana.h"
 #include "kd_kanji.h"
@@ -18,7 +24,10 @@ static const char *const FILES[KD_PACKAGES] = {FIXTURES "/kd2-core-20261201.db",
                                                FIXTURES "/kd2-spanish-20261201.db"};
 static uint8_t g_bytes[FILE_MAX], g_changed[FILE_MAX];
 static uint64_t g_random;
-static int g_opened, g_rounds;
+static int g_opened, g_rounds, g_releases, g_written;
+static uint8_t g_packed[FILE_MAX], g_damaged[FILE_MAX];
+static size_t g_packed_size;
+static char g_release[16384];
 
 static uint32_t rnd(uint32_t limit)
 {
@@ -145,19 +154,93 @@ static void fuzzText(void)
         kdDeinflect(key, &forms);
 }
 
+#define PART "fixtures/fuzzed.db.part"
+
+// GitHub's answer, damaged: read or refused, never more.
+static void fuzzRelease(void)
+{
+    static char json[sizeof(g_release)];
+    size_t size = strlen(g_release);
+    memcpy(json, g_release, size + 1);
+    for (int i = 0, n = 1 + (int)rnd(6); i < n; i++)
+        json[rnd((uint32_t)size)] = rnd(3) ? "{}[]\",:0123456789 ab"[rnd(20)] : (char)(1 + rnd(255));
+    if (rnd(6) == 0)
+        json[rnd((uint32_t)size)] = 0;
+    DataRelease r;
+    if (dataReadRelease(json, "kaijisho", &r))
+        g_releases++;
+    for (int i = 0; i < DATA_PACKAGES; i++)
+        if (r.assets[i].name[0] && (r.assets[i].size <= 0 || r.assets[i].size > DATA_PACKED_MAX))
+            exit(3);
+}
+
+// A download of the core database, damaged (its digest is that of the damaged bytes), in pieces of any size.
+static void fuzzDownload(void)
+{
+    size_t size = g_packed_size;
+    memcpy(g_damaged, g_packed, size);
+    for (int i = 0, n = (int)rnd(4); i < n; i++)
+        g_damaged[rnd((uint32_t)size)] = (uint8_t)rnd(256);
+    if (rnd(5) == 0)
+        size = rnd((uint32_t)size);
+    char sha[KD_SHA256_HEX];
+    KdSha256 h;
+    kdSha256Init(&h);
+    kdSha256Update(&h, g_damaged, size);
+    kdSha256Hex(&h, sha);
+    DataWriter *w = dataWriterOpen(PART, sha, size ? (int64_t)size : 1, rnd(4) ? -1 : (int64_t)rnd(1 << 20));
+    if (!w)
+        exit(2);
+    for (size_t at = 0; at < size;) {
+        size_t piece = 1 + rnd(rnd(2) ? 64 : 70000);
+        piece = piece > size - at ? size - at : piece;
+        if (!dataWriterPut(w, g_damaged + at, piece))
+            break;
+        at += piece;
+    }
+    DataWriteResult result = rnd(20) ? dataWriterFinish(w) : (dataWriterAbort(w), DATA_WRITE_DAMAGED);
+    FILE *f = fopen(PART, "rb");
+    if (f)
+        fclose(f);
+    if ((result == DATA_WRITE_OK) != (f != NULL) || (result == DATA_WRITE_OK && !kdFileUsable(PART)))
+        exit(4);  // Only a good download is kept, and it opens.
+    g_written += result == DATA_WRITE_OK;
+    remove(PART);
+}
+
+static void readDownloads(void)
+{
+    size_t size = readFile(FILES[KD_PACKAGE_CORE]);
+    g_packed_size = ZSTD_compress(g_packed, sizeof(g_packed), g_bytes, size, 3);
+    FILE *f = fopen("../data-test-release.json", "rb");
+    size_t n = f ? fread(g_release, 1, sizeof(g_release) - 1, f) : 0;
+    if (f)
+        fclose(f);
+    if (ZSTD_isError(g_packed_size) || n == 0)
+        exit(2);
+    g_release[n] = 0;
+    updateSetSite("http://PC-IP:8099");
+}
+
 int main(int argc, char **argv)
 {
     int seconds = argc > 1 ? atoi(argv[1]) : 60;
     g_random = argc > 2 ? strtoull(argv[2], NULL, 10) : (uint64_t)time(NULL);
     printf("seed %llu\n", (unsigned long long)g_random);
     KdSearch *s = kdSearchNew();
+    readDownloads();
     for (time_t end = time(NULL) + seconds; time(NULL) < end; g_rounds++) {
         fuzzFile((KdPackage)(rnd(4) ? KD_PACKAGE_CORE : rnd(KD_PACKAGES)), s);
         for (int i = 0; i < 20; i++)
             fuzzText();
+        for (int i = 0; i < 20; i++)
+            fuzzRelease();
+        fuzzDownload();
     }
     kdSearchFree(s);
     remove(COPY);
     printf("%d damaged databases, %d opened, %d texts\n", g_rounds, g_opened, g_rounds * 20);
+    printf("%d damaged releases, %d read; %d damaged downloads, %d kept\n", g_rounds * 20, g_releases, g_rounds,
+           g_written);
     return 0;
 }

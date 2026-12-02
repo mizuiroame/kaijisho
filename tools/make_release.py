@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Puts a release's files in a folder: the .nro, the data zip with the license texts, and their SHA-256.
+"""Puts a release's files in a folder: the .nro, the data zip with the license texts, each database alone as a .zst
+(what the app downloads: GitHub's list of the release's files, with their SHA-256, is its manifest), and the
+SHA-256 of them all.
 
     python3 -I tools/make_release.py data/out 20261201 data/dl KaiJisho.nro release
 
@@ -14,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import make_manifest  # noqa: E402
 from kdb.database import FORMAT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,7 +81,8 @@ def make(databases: Path, date: str, sources: Path, nro: Path, out: Path) -> lis
     archive = out / f"kaijisho-data{FORMAT}-{date}.zip"
     write_zip(archive, files + app_licenses(), about)
     shutil.copyfile(nro, out / nro.name)
-    made = [out / nro.name, archive]
+    loose = [out / make_manifest.package(path, out)["file"] for path in paths.values()]
+    made = [out / nro.name, archive, *loose]
     sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in made)
     (out / "SHA256SUMS").write_text(sums, encoding="utf-8", newline="\n")
     return made

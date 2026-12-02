@@ -28,6 +28,11 @@ never run.
     sh tools/run.sh python3 -I tools/check_db.py data/dl data/out/kd2-core-DATE.db
     sh tools/run.sh python3 -I tools/make_release.py data/out DATE data/dl KaiJisho.nro release
 
+`make_release.py` writes the `.nro`, the data zip, each database alone as `kd2-<package>-DATE.db.zst` (zstd, level
+19, with the database's size and a checksum in the frame: the app downloads these) and `SHA256SUMS`. Upload them all
+to the release: GitHub's list of its files, with each one's SHA-256, is what the app reads; the names must stay as
+they are. `KaiJisho-with-data.zip` (Brewstore) comes from `tools/make_with_data.py`.
+
 The same sources give the same files. A mark, entity or element the converter doesn't know stops it. `check_db.py`
 shares no code with the converter: it reads the XML again and compares every entry, form, gloss, kanji and stroke.
 

@@ -145,15 +145,51 @@ static const char *noDataText(const App *app, char *text, size_t size)
     }
 }
 
+#define BAR_W 600
+#define BAR_H 12
+
+// The download under way: how far it is, and a Cancel (B).
+static void drawDownloading(int64_t done, int64_t total)
+{
+    char text[96];
+    centered(250.0f, 28, FONT_BOLD, T("Downloading the dictionary..."), COLOR_TEXT);
+    if (total > 0)
+        snprintf(text, sizeof(text), T("%d of %d MB"), (int)(done / 1000000), (int)((total + 500000) / 1000000));
+    else
+        snprintf(text, sizeof(text), "%s", T("Looking..."));
+    paragraph(300, text);
+    int x = (gfxLayoutWidth() - BAR_W) / 2;
+    float part = total > 0 ? (float)done / (float)total : 0.0f;
+    gfxFillRoundRect(x, 370, BAR_W, BAR_H, BAR_H / 2, COLOR_SURFACE_HI);
+    if (part > 0.0f)
+        gfxFillRoundRect(x, 370, (int)((float)BAR_W * (part > 1.0f ? 1.0f : part)) + BAR_H, BAR_H, BAR_H / 2, COLOR_ACCENT);
+    int w = uiPillWidth("B", T("Cancel"));
+    uiDrawPill((gfxLayoutWidth() - w) / 2, 460, w, 46, "B", T("Cancel"), true, HIT_DATA_CANCEL, 0);
+}
+
 void uiDrawNoData(App *app, bool button)
 {
-    char text[APP_FOLDER_MAX + 400];
+    int64_t done, total;
+    if (button && appDataDownloading(&done, &total)) {
+        drawDownloading(done, total);
+        return;
+    }
+    char text[APP_FOLDER_MAX + 400], label[96];
     centered(250.0f, 28, FONT_BOLD, noDataText(app, text, sizeof(text)), COLOR_TEXT);
     paragraph(300, text);
     if (!button)
         return;
-    int w = uiPillWidth(NULL, T("Look again"));
-    uiDrawPill((gfxLayoutWidth() - w) / 2, 460, w, 46, NULL, T("Look again"), true, HIT_RETRY, 0);
+    appDataButton(app, label, sizeof(label));
+    int a = uiPillWidth("A", label), b = uiPillWidth(NULL, T("Look again")), x = (gfxLayoutWidth() - a - 16 - b) / 2;
+    uiDrawPill(x, 460, a, 46, "A", label, true, HIT_DATA_DOWNLOAD, 0);
+    uiDrawPill(x + a + 16, 460, b, 46, NULL, T("Look again"), false, HIT_RETRY, 0);
+}
+
+// The help line of the Search tab without a dictionary.
+const char *uiNoDataHelp(void)
+{
+    return appDataDownloading(NULL, NULL) ? T("[B] Cancel  [ZL][ZR] Tabs  [+] Menu")
+                                          : T("[A] Download  [ZL][ZR] Tabs  [+] Menu");
 }
 
 static int drawAsk(App *app, int right)
@@ -198,7 +234,7 @@ void uiDrawSearch(App *app, uint64_t now_ns)
     const char *help = T("[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
         uiDrawNoData(app, true);
-        uiDrawFooter(T("[ZL][ZR] Tabs  [+] Menu"));
+        uiDrawFooter(uiNoDataHelp());
         return;
     }
     if (app->searching || !app->opened) {

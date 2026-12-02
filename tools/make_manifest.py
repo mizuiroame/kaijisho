@@ -38,7 +38,7 @@ def package(source: Path, out: Path) -> dict:
     if about["package"] not in PUBLISHED:
         raise ValueError(f"{source.name} isn't to be published")
     raw = source.read_bytes()
-    packed = zstandard.ZstdCompressor(level=LEVEL).compress(raw)
+    packed = zstandard.ZstdCompressor(level=LEVEL, write_checksum=True, write_content_size=True).compress(raw)
     name = source.name + ".zst"
     (out / name).write_bytes(packed)
     return {"package": about["package"], "format": about["format"], "date": about["jmdict_date"],

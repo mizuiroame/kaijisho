@@ -14,8 +14,10 @@ typedef enum { ROW_PLAIN, ROW_LIST, ROW_HISTORY } WordRow;  // Without targets o
 void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favorite, WordRow kind, const char *right,
                    int index);
 void uiDrawSearch(App *app, uint64_t now_ns);
-// The dictionary isn't open: why, and what to do. button: with "Look again".
+// The dictionary isn't open: why, and what to do. button: with "Download the dictionary" and "Look again".
 void uiDrawNoData(App *app, bool button);
+// Its help line, on the Search tab: A downloads the dictionary, B stops it.
+const char *uiNoDataHelp(void);
 void uiDrawWords(App *app);  // Favorites and History.
 // ui_word.c, ui_kanji.c
 void uiDrawWordPage(App *app, uint64_t now_ns);

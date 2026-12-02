@@ -113,7 +113,7 @@ static int drawSources(int x, int y, int w, bool draw)
         T("Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org"),
         T("JLPT levels are estimates (there are no official lists): Jonathan Waller's JLPT Resources, CC BY: tanos.co.uk/jlpt. "
           "Words matched by yomitan-jlpt-vocab (CC BY-SA 4.0); kanji lists as kept by OpenJLPT."),
-        T("The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, "
+        T("The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, "
           "(c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3)."),
         T("Every license: github.com/mizuiroame/kaijisho, docs/legal.md"),
     };
@@ -210,7 +210,10 @@ static void drawSettings(App *app)
     }
     if (top)
         fontDrawClipped(FONT_REGULAR, 16, x + 32, y + h - 40, w - 64, T("Open source (AGPL 3.0)  \xC2\xB7  by Mizuiro"), COLOR_FAINT);
-    uiDrawFooter(top ? T("[A] Open  [B] Close") : T("[<>] Change  [A] Choose  [B] Back"));
+    if (app->settings_page == SET_DATA && appDataDownloading(NULL, NULL))
+        uiDrawFooter(T("[A] Choose  [B] Stop the download"));
+    else
+        uiDrawFooter(top ? T("[A] Open  [B] Close") : T("[<>] Change  [A] Choose  [B] Back"));
 }
 
 static void drawPick(App *app)

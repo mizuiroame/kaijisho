@@ -19,6 +19,7 @@
 #include "ui_hit.h"
 
 #include "updatefetch.h"
+#include "preview.h"
 
 #define HOME_FOLDER "home/kaijisho"
 #define CONFIG HOME_FOLDER "/config"
@@ -30,16 +31,17 @@ extern bool g_preview_install_asked;
 
 static uint32_t g_pixels[GFX_FB_WIDTH * GFX_FB_HEIGHT];
 static int g_problems, g_targets, g_checks, g_arrows;
-static const char *g_dir, *g_prefix = "";
-static uint64_t g_now = 1000000000ull;
+static const char *g_dir;
+const char *g_prefix = "";
+uint64_t g_now = 1000000000ull;
 
-static void problem(const char *what, const char *where)
+void problem(const char *what, const char *where)
 {
     printf("PREVIEW: %s%s: %s\n", g_prefix, where, what);
     g_problems++;
 }
 
-static void expect(bool good, const char *what)
+void expect(bool good, const char *what)
 {
     g_checks++;
     if (!good)
@@ -63,7 +65,7 @@ static void writePpm(const char *path)
     fclose(f);
 }
 
-static void draw(App *app)
+void draw(App *app)
 {
     gfxSetTarget(g_pixels, (uint32_t)gfxFbWidth());
     uiDraw(app, g_now);
@@ -81,7 +83,7 @@ static bool isAnswered(const App *app, const HitRegion *r)
 {
     static const HitKind HOME[] = {HIT_EXIT, HIT_MENU_BUTTON, HIT_TAB, HIT_SEARCH, HIT_ASK, HIT_ROW_WORD, HIT_ROW_STAR,
                                    HIT_ROW_REMOVE, HIT_COMPONENT, HIT_FOUND, HIT_KANJI_TYPE, HIT_KANJI_CLEAR, HIT_RETRY,
-                                   HIT_DRAW, HIT_DRAW_UNDO, HIT_DRAW_CLEAR};
+                                   HIT_DRAW, HIT_DRAW_UNDO, HIT_DRAW_CLEAR, HIT_DATA_DOWNLOAD, HIT_DATA_CANCEL};
     static const HitKind PAGE[] = {HIT_BACK, HIT_FAVORITE, HIT_STEP, HIT_LINK, HIT_STROKES, HIT_SEARCH, HIT_ROW_WORD};
     static const HitKind PANEL_KINDS[] = {HIT_MENU_ITEM, HIT_EXIT_ITEM, HIT_CONFIRM_ITEM, HIT_ROW, HIT_ROW_STEP,
                                           HIT_PANEL_BACK, HIT_PICK};
@@ -162,10 +164,15 @@ static void checkArrows(App *app, const char *name)
     (void)name;
 }
 
-static void shot(App *app, const char *name)
+void shot(App *app, const char *name)
+{
+    app->notices = (Notices){0};
+    shotKeep(app, name);
+}
+
+void shotKeep(App *app, const char *name)
 {
     char path[512];
-    app->notices = (Notices){0};
     uiTextsCut();
     draw(app);
     if (uiTextsCut())
@@ -176,7 +183,7 @@ static void shot(App *app, const char *name)
     writePpm(path);
 }
 
-static void turn(App *app)
+void turn(App *app)
 {
     struct timespec ts = {0, 1000000};
     nanosleep(&ts, NULL);
@@ -184,7 +191,7 @@ static void turn(App *app)
     appUpdate(app, g_now);
 }
 
-static void settle(App *app)
+void settle(App *app)
 {
     for (int i = 0; i < WAIT_TURNS; i++) {
         turn(app);
@@ -197,7 +204,7 @@ static void settle(App *app)
     problem("never answered", "the worker");
 }
 
-static void press(App *app, uint64_t buttons)
+void press(App *app, uint64_t buttons)
 {
     g_now += 300000000ull;
     appHandleButtons(app, buttons, g_now);
@@ -218,7 +225,7 @@ static void touchAt(App *app, int x, int y, uint64_t length)
 }
 
 // A tap on the topmost target of kind (and arg, unless it's -2), near its left end.
-static bool tap(App *app, HitKind kind, int arg)
+bool tap(App *app, HitKind kind, int arg)
 {
     app->notices = (Notices){0};
     draw(app);
@@ -249,7 +256,7 @@ static void drag(App *app, int x, int y, int by)
     settle(app);
 }
 
-static void type(App *app, const char *text)
+void type(App *app, const char *text)
 {
     g_preview_typed = text;
     press(app, HidNpadButton_Y);
@@ -681,9 +688,9 @@ static void noticeTexts(App *app)
             snprintf(line, sizeof(line), T(VERSIONED[v]), "10.10.10");
         else if (v == sizeof(VERSIONED) / sizeof(VERSIONED[0]))
             snprintf(line, sizeof(line),
-                     T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page "
-                       "(github.com/mizuiroame/kaijisho). This version keeps working until then."),
-                     "10.10.10", "kaijisho-data10-20271231.zip");
+                     T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page "
+                       "(github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then."),
+                     "10.10.10");
         else
             snprintf(line, sizeof(line), T("%d favorites saved for Anki in %s. On a PC: Anki, File, Import."), 5000,
                      "sdmc:/brewstore/apps/kaijisho/favorites-anki.txt");
@@ -695,9 +702,9 @@ static void noticeTexts(App *app)
             problem("a notice is cut", line);
     }
     snprintf(line, sizeof(line),
-             T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page "
-               "(github.com/mizuiroame/kaijisho). This version keeps working until then."),
-             "10.10.10", "kaijisho-data10-20271231.zip");
+             T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page "
+               "(github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then."),
+             "10.10.10");
     app->notices = (Notices){0};
     appNotice(app, NOTICE_INFO, line);
     g_now += 2000000000ull;  // In place.
@@ -737,7 +744,7 @@ static void settingsScreens(App *app)
     updateScreens(app);
     press(app, HidNpadButton_B);
     tap(app, HIT_ROW, 2);
-    tap(app, HIT_ROW, 3);  // Dictionary, Example sentences, Folder, Look again.
+    tap(app, HIT_ROW, 5);  // Dictionary, Example sentences, Look for new data, Download, Folder, Look again.
     expect(app->opened && app->status[0] == KD_DB_OK, "Look again opens the databases again");
     tap(app, HIT_PANEL_BACK, -2);
     tap(app, HIT_ROW, 0);
@@ -872,6 +879,8 @@ static void run(App *app, const char *language)
     settingsScreens(app);
     noticeTexts(app);
     rightStick(app);
+    dataScreens(app);
+    noDataScreens(language);
     textSizes(app);
     type(app, "学校");  // Its example has German, French and Chinese, besides English.
     press(app, HidNpadButton_A);

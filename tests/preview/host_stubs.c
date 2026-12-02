@@ -48,3 +48,47 @@ void updateFetchStatus(UpdateStatus *out)
 void updateFetchExit(void)
 {
 }
+
+// The dictionary's download, without a network: preview_data.c sets what it's doing.
+#include "datafetch.h"
+
+DataStatus g_preview_data;
+int g_preview_data_asked;  // 1: a look, 2: a download, 3: a cancel.
+
+void dataFetchInit(const char *folder)
+{
+    (void)folder;
+}
+
+bool dataFetchCheck(void)
+{
+    g_preview_data_asked = 1;
+    return true;
+}
+
+bool dataFetchDownload(const char installed[DATA_PACKAGES][DATA_DATE_SIZE])
+{
+    (void)installed;
+    g_preview_data_asked = 2;
+    return true;
+}
+
+void dataFetchCancel(void)
+{
+    g_preview_data_asked = 3;
+}
+
+void dataFetchStatus(DataStatus *out)
+{
+    *out = g_preview_data;
+}
+
+void dataFetchTaken(void)
+{
+    g_preview_data.state = DATA_CHECKED;
+    g_preview_data.serial++;
+}
+
+void dataFetchExit(void)
+{
+}

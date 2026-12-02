@@ -6,6 +6,15 @@ language = Italiano
 %d favorites saved for Anki in %s. On a PC: Anki, File, Import.
 %d preferiti salvati per Anki in %s. Su un PC: Anki, File, Importa.
 
+%d MB: A downloads
+%d MB: A scarica
+
+%d of %d MB
+%d di %d MB
+
+%d of %d MB: A cancels
+%d di %d MB: A annulla
+
 %d strokes
 %d tratti
 
@@ -39,9 +48,6 @@ language = Italiano
 24-hour
 24 ore
 
-Meanings in English
-Significati in inglese
-
 [<>] Change  [A] Choose  [B] Back
 [<>] Cambia  [A] Scegli  [B] Indietro
 
@@ -60,8 +66,14 @@ Significati in inglese
 [A] Choose  [B] Close  [+] Exit
 [A] Scegli  [B] Chiudi  [+] Esci
 
+[A] Choose  [B] Stop the download
+[A] Scegli  [B] Ferma il download
+
 [A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] Scegli  [R] Trovati  [X] Svuota  [Y] Per lettura  [-] Scrivi  [ZL][ZR] Schede  [+] Menu
+
+[A] Download  [ZL][ZR] Tabs  [+] Menu
+[A] Scarica  [ZL][ZR] Schede  [+] Menu
 
 [A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
 [A] Tieni premuto per scrivere  [X] Annulla  [Y] Svuota  [R] Trovati  [-] Componenti  [ZL][ZR] Schede
@@ -78,17 +90,17 @@ Significati in inglese
 [A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] Apri  [RS] Pagina  [X] Rimuovi  [Y] Cerca  [ZL][ZR] Schede  [+] Menu
 
-[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
-[A] Apri  [X] Parole con esso  [L] Foglio  [Y] Svuota  [-] Componenti  [ZL][ZR] Schede
-
 [A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
 [A] Apri  [RS] Pagina  [Y] Cerca  [X] Preferito  [L][R] Lingua  [ZL][ZR] Schede  [+] Menu
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] Apri  [X] Parole con esso  [L] Foglio  [Y] Svuota  [-] Componenti  [ZL][ZR] Schede
 
 [B] Back
 [B] Indietro
 
-[ZL][ZR] Tabs  [+] Menu
-[ZL][ZR] Schede  [+] Menu
+[B] Cancel  [ZL][ZR] Tabs  [+] Menu
+[B] Annulla  [ZL][ZR] Schede  [+] Menu
 
 A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
 Un dizionario giapponese per l'homebrew di Switch 2, di Mizuiro. Software libero sotto GNU AGPL 3.0 o successiva.
@@ -96,8 +108,14 @@ Un dizionario giapponese per l'homebrew di Switch 2, di Mizuiro. Software libero
 A list of words couldn't be read from the SD card.
 Non è stato possibile leggere una lista di parole dalla scheda SD.
 
+A looks and downloads
+A cerca e scarica
+
 A looks for one now, or installs the one found (checked against GitHub's SHA-256).
 A ne cerca una ora, o installa quella trovata (verificata con lo SHA-256 di GitHub).
+
+A looks now
+A cerca ora
 
 A meaning
 Un significato
@@ -164,6 +182,9 @@ arte
 
 Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
 Chiede a GitHub una volta al giorno se c'è un KaiJisho più recente, e lo dice. Non viene inviato nient'altro.
+
+Asks GitHub whether there are newer dictionary files. Nothing else is sent.
+Chiede a GitHub se ci sono file del dizionario più recenti. Non viene inviato altro.
 
 astronomy
 astronomia
@@ -342,8 +363,20 @@ documento
 don't (slang)
 non (gergo)
 
+Download
+Scarica
+
+Download the dictionary
+Scarica il dizionario
+
+Download the dictionary (%d MB)
+Scarica il dizionario (%d MB)
+
 Downloading %s... %d%%
 Download della %s... %d%%
+
+Downloading the dictionary...
+Download del dizionario...
 
 ecology
 ecologia
@@ -459,8 +492,14 @@ geologia
 geometry
 geometria
 
+Gets the newer files, checked against GitHub's SHA-256. B stops it.
+Scarica i file più recenti, verificati con lo SHA-256 di GitHub. B lo ferma.
+
 GitHub couldn't be reached.
 Impossibile raggiungere GitHub.
+
+GitHub has no dictionary files for this version yet.
+GitHub non ha ancora file del dizionario per questa versione.
 
 GitHub's answer about the latest version couldn't be used.
 La risposta di GitHub sull'ultima versione non è utilizzabile.
@@ -609,8 +648,8 @@ kabuki
 KaiJisho %s is installed: it runs from the next start.
 KaiJisho %s è installato: parte dal prossimo avvio.
 
-KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
-È uscito KaiJisho %s e servono nuovi file del dizionario: scarica KaiJisho.nro e %s dalla sua pagina GitHub (github.com/mizuiroame/kaijisho). Fino ad allora questa versione funziona.
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.
+È uscito KaiJisho %s e servono nuovi file del dizionario: scarica KaiJisho.nro dalla sua pagina GitHub (github.com/mizuiroame/kaijisho); poi li scarica da solo. Questa versione funziona fino ad allora.
 
 KaiJisho %s is out, on its GitHub page.
 È uscito KaiJisho %s, sulla sua pagina GitHub.
@@ -705,6 +744,9 @@ logica
 Look again
 Cerca di nuovo
 
+Look for new data
+Cerca nuovi dati
+
 Look for new versions
 Cerca nuove versioni
 
@@ -731,6 +773,9 @@ arti marziali
 
 mathematics
 matematica
+
+Meanings in English
+Significati in inglese
 
 mechanical engineering
 ingegneria meccanica
@@ -801,6 +846,9 @@ Ancora nessuna parola.
 noh
 nō
 
+None for this version yet
+Non ancora per questa versione
+
 Not affiliated with any of them, nor with Nintendo.
 Senza legami con nessuno di loro, né con Nintendo.
 
@@ -809,6 +857,9 @@ Non installata: A riprova
 
 Not there
 Assente
+
+Nothing new
+Niente di nuovo
 
 noun
 sostantivo
@@ -842,6 +893,9 @@ oggetto
 
 obsolete
 obsoleto
+
+Of %s: Download gets it
+Del %s: Scarica lo prende
 
 Of the lists, the pages and the menus.
 Di elenchi, pagine e menu.
@@ -1164,11 +1218,14 @@ Non è stato possibile leggere quella lingua.
 The color of the chosen row and the marks.
 Il colore della riga scelta e dei segni.
 
-The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
-I file convertiti sono sotto CC BY-SA 4.0; i testi delle licenze li accompagnano. Regole di coniugazione: Yomitan, (c) Yomitan Authors, GPL 3.0 o successiva. Dati dei caratteri: Unicode, Inc. (Unicode License V3).
+The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+I file convertiti sono sotto CC BY-SA 4.0 (testo: creativecommons.org/licenses/by-sa/4.0). Regole di coniugazione: Yomitan, (c) Yomitan Authors, GPL 3.0 o successiva. Dati dei caratteri: Unicode, Inc. (Unicode License V3).
 
 The dictionary can't be opened.
 Il dizionario non si può aprire.
+
+The dictionary couldn't be downloaded.
+Non è stato possibile scaricare il dizionario.
 
 The dictionary couldn't be read.
 Non è stato possibile leggere il dizionario.
@@ -1176,8 +1233,17 @@ Non è stato possibile leggere il dizionario.
 The dictionary couldn't be started.
 Non è stato possibile avviare il dizionario.
 
+The dictionary couldn't be written to the SD card: nothing was changed.
+Non è stato possibile scrivere il dizionario sulla scheda SD: non è cambiato nulla.
+
+The dictionary is up to date.
+Il dizionario è aggiornato.
+
 The dictionary isn't on the SD card yet.
 Il dizionario non è ancora sulla scheda SD.
+
+The dictionary's file was damaged or wrong: nothing was changed.
+Il file del dizionario era danneggiato o sbagliato: non è cambiato nulla.
 
 The dictionary's files are made from these sources. They aren't part of the app.
 I file del dizionario sono fatti da queste fonti. Non fanno parte dell'app.
@@ -1187,6 +1253,9 @@ I file del dizionario sulla scheda SD.
 
 The download didn't match GitHub's checksum: nothing was changed.
 Il download non corrisponde al checksum di GitHub: non è stato cambiato nulla.
+
+The download was cancelled: nothing was changed.
+Download annullato: non è cambiato nulla.
 
 The example sentences' file is from another version of KaiJisho: they won't be shown.
 Il file delle frasi di esempio è di un'altra versione di KaiJisho: non verranno mostrate.
@@ -1209,6 +1278,12 @@ Non è stato possibile salvare la lista sulla scheda SD.
 The network can't be used.
 Impossibile usare la rete.
 
+The new dictionary couldn't be put in place on the SD card.
+Non è stato possibile mettere il nuovo dizionario sulla scheda SD.
+
+The new dictionary is in place.
+Il nuovo dizionario è pronto.
+
 The new version couldn't be downloaded.
 Impossibile scaricare la nuova versione.
 
@@ -1226,6 +1301,15 @@ La versione, da dove viene il dizionario, e le licenze.
 
 The words you open are kept here.
 Le parole che apri vengono tenute qui.
+
+There isn't enough room on the SD card for the dictionary.
+Non c'è abbastanza spazio sulla scheda SD per il dizionario.
+
+There's a newer dictionary: Download gets it.
+C'è un dizionario più recente: Scarica lo prende.
+
+There's a newer dictionary: Settings > Data downloads it.
+C'è un dizionario più recente: Impostazioni > Dati lo scarica.
 
 This dictionary is from another version.
 Questo dizionario è di un'altra versione.

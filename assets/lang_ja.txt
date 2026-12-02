@@ -6,6 +6,15 @@ language = 日本語
 %d favorites saved for Anki in %s. On a PC: Anki, File, Import.
 お気に入り%d語をAnki用に%sへ保存しました。PCのAnkiで「ファイル」→「読み込む」。
 
+%d MB: A downloads
+%d MB：Aでダウンロード
+
+%d of %d MB
+%d / %d MB
+
+%d of %d MB: A cancels
+%d / %d MB：Aで中止
+
 %d strokes
 %d画
 
@@ -39,9 +48,6 @@ language = 日本語
 24-hour
 24時間制
 
-Meanings in English
-意味は英語
-
 [<>] Change  [A] Choose  [B] Back
 [<>] 変更  [A] 決定  [B] 戻る
 
@@ -60,8 +66,14 @@ Meanings in English
 [A] Choose  [B] Close  [+] Exit
 [A] 決定  [B] 閉じる  [+] 終了
 
+[A] Choose  [B] Stop the download
+[A] 選ぶ  [B] ダウンロードを止める
+
 [A] Choose  [R] Kanji found  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 決定  [R] 見つかった漢字  [X] クリア  [Y] 読みで  [-] 手書き  [ZL][ZR] タブ  [+] メニュー
+
+[A] Download  [ZL][ZR] Tabs  [+] Menu
+[A] ダウンロード  [ZL][ZR] タブ  [+] メニュー
 
 [A] Hold to draw  [X] Undo  [Y] Clear  [R] Kanji found  [-] Components  [ZL][ZR] Tabs
 [A] 押しながら書く  [X] 1画戻す  [Y] クリア  [R] 見つかった漢字  [-] 部首  [ZL][ZR] タブ
@@ -78,17 +90,17 @@ Meanings in English
 [A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
 [A] 開く  [RS] ページ  [X] 外す  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
 
-[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
-[A] 開く  [X] この字の単語  [L] 用紙  [Y] クリア  [-] 部首  [ZL][ZR] タブ
-
 [A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
 [A] 開く  [RS] ページ  [Y] 検索  [X] お気に入り  [L][R] 言語  [ZL][ZR] タブ  [+] メニュー
+
+[A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
+[A] 開く  [X] この字の単語  [L] 用紙  [Y] クリア  [-] 部首  [ZL][ZR] タブ
 
 [B] Back
 [B] 戻る
 
-[ZL][ZR] Tabs  [+] Menu
-[ZL][ZR] タブ  [+] メニュー
+[B] Cancel  [ZL][ZR] Tabs  [+] Menu
+[B] 中止  [ZL][ZR] タブ  [+] メニュー
 
 A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.
 Switch 2 homebrew用の和英辞書。作者：Mizuiro。GNU AGPL 3.0以降のフリーソフトウェアです。
@@ -96,8 +108,14 @@ Switch 2 homebrew用の和英辞書。作者：Mizuiro。GNU AGPL 3.0以降の�
 A list of words couldn't be read from the SD card.
 単語リストをSDカードから読み込めませんでした。
 
+A looks and downloads
+Aで確認してダウンロード
+
 A looks for one now, or installs the one found (checked against GitHub's SHA-256).
 Aで今すぐ確認、または見つかった版をインストール（GitHubのSHA-256で検証）。
+
+A looks now
+Aで今すぐ確認
 
 A meaning
 意味
@@ -164,6 +182,9 @@ art
 
 Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.
 新しいKaiJishoがあるか1日1回GitHubに確認し、お知らせします。ほかには何も送信しません。
+
+Asks GitHub whether there are newer dictionary files. Nothing else is sent.
+新しい辞書ファイルがあるかGitHubに問い合わせます。ほかには何も送りません。
 
 astronomy
 天文学
@@ -342,8 +363,20 @@ document
 don't (slang)
 ～ない（俗語）
 
+Download
+ダウンロード
+
+Download the dictionary
+辞書をダウンロード
+
+Download the dictionary (%d MB)
+辞書をダウンロード（%d MB）
+
 Downloading %s... %d%%
 %s をダウンロード中... %d%%
+
+Downloading the dictionary...
+辞書をダウンロード中...
 
 ecology
 生態学
@@ -459,8 +492,14 @@ geology
 geometry
 幾何学
 
+Gets the newer files, checked against GitHub's SHA-256. B stops it.
+新しいファイルを取得し、GitHubのSHA-256で確認します。Bで止めます。
+
 GitHub couldn't be reached.
 GitHubに接続できませんでした。
+
+GitHub has no dictionary files for this version yet.
+このバージョン用の辞書ファイルはまだGitHubにありません。
 
 GitHub's answer about the latest version couldn't be used.
 最新バージョンについてのGitHubの応答を使えませんでした。
@@ -609,8 +648,8 @@ kabuki
 KaiJisho %s is installed: it runs from the next start.
 KaiJisho %sをインストールしました：次回の起動から使われます。
 
-KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page (github.com/mizuiroame/kaijisho). This version keeps working until then.
-KaiJisho %sには新しい辞書ファイルが必要です：GitHub（github.com/mizuiroame/kaijisho）からKaiJisho.nroと%sを入手してください。今の版はそのまま使えます。
+KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.
+KaiJisho %sが出ました。新しい辞書ファイルが必要です：GitHubのページ（github.com/mizuiroame/kaijisho）からKaiJisho.nroを入手すると、辞書は自分でダウンロードします。それまではこのバージョンが使えます。
 
 KaiJisho %s is out, on its GitHub page.
 KaiJisho %sが出ました（GitHubのページ）。
@@ -705,6 +744,9 @@ logic
 Look again
 もう一度探す
 
+Look for new data
+新しいデータを確認
+
 Look for new versions
 新しい版を確認
 
@@ -731,6 +773,9 @@ martial arts
 
 mathematics
 数学
+
+Meanings in English
+意味は英語
 
 mechanical engineering
 機械工学
@@ -801,6 +846,9 @@ No words yet.
 noh
 能
 
+None for this version yet
+このバージョン用はまだありません
+
 Not affiliated with any of them, nor with Nintendo.
 いずれの団体とも、任天堂とも関係ありません。
 
@@ -809,6 +857,9 @@ Not installed: A tries again
 
 Not there
 ありません
+
+Nothing new
+新しいものはありません
 
 noun
 名詞
@@ -842,6 +893,9 @@ object
 
 obsolete
 廃語
+
+Of %s: Download gets it
+%s版：ダウンロードで取得
 
 Of the lists, the pages and the menus.
 リスト、ページ、メニューの文字。
@@ -1164,11 +1218,14 @@ That language couldn't be read.
 The color of the chosen row and the marks.
 選択中の行と印の色。
 
-The converted files are under CC BY-SA 4.0; the license texts come with them. Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
-変換したファイルはCC BY-SA 4.0で、ライセンス文が付属します。活用の規則：Yomitan、(c) Yomitan Authors、GPL 3.0以降。文字データ：Unicode, Inc.（Unicode License V3）。
+The converted files are under CC BY-SA 4.0 (its text: creativecommons.org/licenses/by-sa/4.0). Conjugation rules: Yomitan, (c) Yomitan Authors, GPL 3.0 or later. Character data: Unicode, Inc. (Unicode License V3).
+変換したファイルはCC BY-SA 4.0です（本文：creativecommons.org/licenses/by-sa/4.0）。活用の規則：Yomitan、(c) Yomitan Authors、GPL 3.0以降。文字データ：Unicode, Inc.（Unicode License V3）。
 
 The dictionary can't be opened.
 辞書を開けません。
+
+The dictionary couldn't be downloaded.
+辞書をダウンロードできませんでした。
 
 The dictionary couldn't be read.
 辞書を読み込めませんでした。
@@ -1176,8 +1233,17 @@ The dictionary couldn't be read.
 The dictionary couldn't be started.
 辞書を起動できませんでした。
 
+The dictionary couldn't be written to the SD card: nothing was changed.
+辞書をSDカードに書き込めませんでした。何も変わっていません。
+
+The dictionary is up to date.
+辞書は最新です。
+
 The dictionary isn't on the SD card yet.
 辞書がまだSDカードにありません。
+
+The dictionary's file was damaged or wrong: nothing was changed.
+辞書ファイルが壊れているか、違うものでした。何も変わっていません。
 
 The dictionary's files are made from these sources. They aren't part of the app.
 辞書のファイルはこれらの出典から作られています。アプリには含まれていません。
@@ -1187,6 +1253,9 @@ SDカード上の辞書ファイル。
 
 The download didn't match GitHub's checksum: nothing was changed.
 ダウンロードがGitHubのチェックサムと一致しませんでした：何も変更していません。
+
+The download was cancelled: nothing was changed.
+ダウンロードを中止しました。何も変わっていません。
 
 The example sentences' file is from another version of KaiJisho: they won't be shown.
 例文のファイルが別の版のKaiJisho用です：例文は表示されません。
@@ -1209,6 +1278,12 @@ The list couldn't be saved on the SD card.
 The network can't be used.
 ネットワークを使用できません。
 
+The new dictionary couldn't be put in place on the SD card.
+新しい辞書をSDカードに置けませんでした。
+
+The new dictionary is in place.
+新しい辞書の準備ができました。
+
 The new version couldn't be downloaded.
 新しいバージョンをダウンロードできませんでした。
 
@@ -1226,6 +1301,15 @@ The version, where the dictionary comes from, and licenses.
 
 The words you open are kept here.
 開いた単語はここに記録されます。
+
+There isn't enough room on the SD card for the dictionary.
+SDカードに辞書を入れる空きがありません。
+
+There's a newer dictionary: Download gets it.
+新しい辞書があります：ダウンロードで取得できます。
+
+There's a newer dictionary: Settings > Data downloads it.
+新しい辞書があります：設定 > データでダウンロードできます。
 
 This dictionary is from another version.
 この辞書は別の版のものです。

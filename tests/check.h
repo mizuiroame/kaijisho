@@ -29,4 +29,5 @@ void testKanji(void);
 void testSearch(void);
 void testHand(void);
 void testUpdate(void);
+void testDownload(void);
 void testWorker(void);

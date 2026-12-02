@@ -29,6 +29,8 @@ enum {
     S_CREDITS,
     S_UPDATE_AUTO,
     S_UPDATE_NOW,
+    S_DATA_LOOK,
+    S_DATA_DOWNLOAD,
 };
 
 // --- The + menu ---
@@ -203,6 +205,12 @@ static int dataRows(const App *app, PanelRow *rows)
         else
             setName(r, appStatusText(app, (KdPackage)i));
     }
+    appDataLookValue(app, add(rows, &n, S_DATA_LOOK, ROW_ACTION, N_("Look for new data"),
+                              N_("Asks GitHub whether there are newer dictionary files. Nothing else is sent."))->value,
+                     sizeof(rows->value));
+    appDataDownloadValue(app, add(rows, &n, S_DATA_DOWNLOAD, ROW_ACTION, N_("Download"),
+                                  N_("Gets the newer files, checked against GitHub's SHA-256. B stops it."))->value,
+                         sizeof(rows->value));
     PanelRow *folder = add(rows, &n, S_FOLDER, ROW_INFO, N_("Folder"), N_("Where the files are looked for."));
     kdCopy(folder->value, sizeof(folder->value), app->data_folder, strlen(app->data_folder));
     add(rows, &n, S_RETRY, ROW_OPEN, N_("Look again"), N_("After copying files to the folder."));
@@ -308,6 +316,8 @@ void appSettingsActivate(App *app, int index, int dir)
         case S_CREDITS: openPage(app, SET_CREDITS); break;
         case S_RETRY: appOpenData(app); break;
         case S_UPDATE_NOW: appUpdatesActivate(app); break;
+        case S_DATA_LOOK: appDataLook(app); break;
+        case S_DATA_DOWNLOAD: appDataDownload(app); break;
         default: change(app, rows[index].id, dir ? dir : 1); break;
     }
 }
@@ -370,7 +380,9 @@ static void settingsButtons(App *app, uint64_t pressed)
     int count = appSettingsRows(app, rows);
     app->settings_cursor = moved(app->settings_cursor, pressed, count);
     int dir = pressed & BUTTONS_LEFT ? -1 : pressed & BUTTONS_RIGHT ? 1 : 0;
-    if (pressed & HidNpadButton_B)
+    if ((pressed & HidNpadButton_B) && app->settings_page == SET_DATA && appDataDownloading(NULL, NULL))
+        appDataCancel(app);  // B stops the download first, as on the screen without a dictionary.
+    else if (pressed & HidNpadButton_B)
         appSettingsBack(app);
     else if (count && ((pressed & HidNpadButton_A) || (dir && rows[app->settings_cursor].kind == ROW_STEP)))
         appSettingsActivate(app, app->settings_cursor, dir);
