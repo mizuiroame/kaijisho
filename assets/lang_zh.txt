@@ -636,8 +636,8 @@ JLPT级别是估计值（没有官方列表）：Jonathan Waller的JLPT Resource
 JLPT N%d (estimate)
 JLPT N%d（估计）
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict、KANJIDIC2和RADKFILE/KRADFILE是Electronic Dictionary Research and Development Group的财产，依照该组织的许可（CC BY-SA 4.0）使用：www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict、JMnedict、KANJIDIC2和RADKFILE/KRADFILE是Electronic Dictionary Research and Development Group的财产，依照该组织的许可（CC BY-SA 4.0）使用：www.edrdg.org/edrdg/licence.html
 
 jocular
 戏谑
@@ -1439,3 +1439,21 @@ The deck for KaiCards and Anki couldn't be written on the SD card.
 无法把KaiCards和Anki的卡组写入SD卡。
 %d favorites saved for KaiCards and Anki in %s.
 已将%d个收藏保存为KaiCards和Anki的卡组：%s。
+
+Name
+名称
+
+female given name
+女性名
+
+male given name
+男性名
+
+Proper names
+专有名词
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+人名和地名（JMnedict），搜索时显示在词语之后。可选。
+
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 说明  [RS] 翻页  [Y] 搜索  [L][R] 语言  [ZL][ZR] 标签  [+] 菜单

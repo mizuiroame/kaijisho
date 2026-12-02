@@ -5,6 +5,7 @@
 #include "kd_entry.h"
 #include "kd_hand.h"
 #include "kd_kanji.h"
+#include "kd_names.h"
 #include "kd_search.h"
 
 #define KD_PATH_MAX 512
@@ -23,6 +24,7 @@ typedef struct {
     char reading[96];  // Empty when head is the reading.
     char gloss[240];
     int jlpt;          // Estimated level, 0 for none.
+    char kinds[KD_NAME_KINDS_MAX];  // A name's (hit.match KD_MATCH_NAME): its kinds' codes; gloss: its translations.
 } KdRow;
 
 typedef struct {

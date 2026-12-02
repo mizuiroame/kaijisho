@@ -7,7 +7,9 @@
 
 #include "app.h"
 #include "gfx.h"
+#include "kd_text.h"
 #include "lang.h"
+#include "tagnames.h"
 
 int appListCount(const App *app, HomeTab tab)
 {
@@ -32,7 +34,8 @@ bool appListWord(const App *app, HomeTab tab, int index, ListWord *out)
     if (tab == TAB_SEARCH) {
         const KdRow *row = &app->results->rows[index];
         *out = (ListWord){.entry = row->hit.entry, .head = row->head, .reading = row->reading, .gloss = row->gloss,
-                          .hit = &row->hit, .jlpt = row->jlpt};
+                          .hit = &row->hit, .jlpt = row->jlpt,
+                          .kinds = row->hit.match == KD_MATCH_NAME ? row->kinds : NULL};
     } else {
         fromWord(tab == TAB_FAVORITES ? &app->favorites.items[app->order[index]] : &app->history.items[index], out);
     }
@@ -98,6 +101,11 @@ void appOpenRow(App *app, HomeTab tab, int index)
     ListWord word;
     if (!appListWord(app, tab, index, &word))
         return;
+    if (appIsName(&word)) {
+        appList(app, tab)->cursor = index;
+        appSayName(app, &word);
+        return;
+    }
     appList(app, tab)->cursor = index;
     appListMove(app, tab, 0);
     app->source = tab;
@@ -197,4 +205,39 @@ void appAddHistory(App *app, const ListWord *from)
     toWord(from, &word);
     wordListAdd(&app->history, &word);
     appSaveList(app, &app->history);
+}
+
+static const char *kindName(const char *code)
+{
+    if (strcmp(code, "fem") == 0)  // In JMdict it's "women's language": a name's means another thing.
+        return T("female given name");
+    if (strcmp(code, "masc") == 0)
+        return T("male given name");
+    return tagName(code, code);
+}
+
+void appNameLine(const ListWord *word, char *out, size_t size)
+{
+    char codes[KD_NAME_KINDS_MAX];
+    size_t used = 0;
+    out[0] = 0;
+    kdCopy(codes, sizeof(codes), word->kinds, strlen(word->kinds));
+    char *rest = NULL;
+    for (char *code = strtok_r(codes, ",", &rest); code && used + 1 < size; code = strtok_r(NULL, ",", &rest)) {
+        int n = snprintf(out + used, size - used, "%s%s", used ? ", " : "", kindName(code));
+        used += n > 0 ? (size_t)n : 0;
+    }
+    if (used + 1 < size)
+        snprintf(out + used, size - used, "%s%s", used ? ": " : "", word->gloss);
+}
+
+void appSayName(App *app, const ListWord *word)
+{
+    char kinds[NOTICE_TEXT_MAX - 200], line[NOTICE_TEXT_MAX];  // Room for the head and reading: the whole kinds.
+    appNameLine(word, kinds, sizeof(kinds));
+    if (word->reading[0])
+        snprintf(line, sizeof(line), "%s (%s) %s", word->head, word->reading, kinds);
+    else
+        snprintf(line, sizeof(line), "%s %s", word->head, kinds);
+    appNotice(app, NOTICE_INFO, line);
 }

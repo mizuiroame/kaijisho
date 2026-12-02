@@ -32,3 +32,4 @@ void testUpdate(void);
 void testDownload(void);
 void testWorker(void);
 void testApkg(void);
+void testProperNames(void);

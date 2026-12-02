@@ -13,8 +13,9 @@
 #include "preview.h"
 #include "ui_common.h"
 
-#define DATA_ROW_LOOK 2
-#define DATA_ROW_DOWNLOAD 3
+#define DATA_ROW_NAMES 2
+#define DATA_ROW_LOOK 3
+#define DATA_ROW_DOWNLOAD 4
 #define MB 1000000ll
 #define REAL_CORE "kd2-core-20261201.db"
 #define REAL_DATA "home/kaijisho/data"  // A link to data/out (preview.c).
@@ -25,10 +26,12 @@ extern int g_preview_data_asked;
 static DataRelease release(const char *date)
 {
     DataRelease r = {.tag = "v9.9.9"};
-    static const char *const PACKAGES[DATA_PACKAGES] = {"core", "examples"};
-    static const int64_t SIZES[DATA_PACKAGES] = {38 * MB, 2 * MB};
+    static const char *const PACKAGES[DATA_PACKAGES] = {"core", "examples", NULL, "names"};
+    static const int64_t SIZES[DATA_PACKAGES] = {38 * MB, 2 * MB, 0, 21 * MB};
     for (int i = 0; i < DATA_PACKAGES; i++) {
         DataAsset *a = &r.assets[i];
+        if (!PACKAGES[i])
+            continue;
         snprintf(a->name, sizeof(a->name), "kd2-%s-%s.db.zst", PACKAGES[i], date);
         snprintf(a->date, sizeof(a->date), "%s", date);
         a->size = SIZES[i];
@@ -83,6 +86,21 @@ static void openData(App *app)
     app->settings_cursor = 2;
     press(app, HidNpadButton_A);
     expect(app->settings_page == SET_DATA, "Settings > Data");
+}
+
+// The optional proper names, not there yet: A or a tap downloads them with what's newer.
+static void namesRow(App *app)
+{
+    openData(app);
+    expect(!appHasNames(app), "no proper names yet");
+    app->settings_cursor = DATA_ROW_NAMES;
+    press(app, HidNpadButton_A);
+    asked(4, "A on Proper names downloads them");
+    tap(app, HIT_ROW, DATA_ROW_NAMES);
+    asked(4, "a tap on Proper names downloads them");
+    shot(app, "48-data-names");
+    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_B);
 }
 
 // Settings > Data with the dictionary open: looking, a newer one found, downloading it, an error, done.
@@ -194,6 +212,7 @@ void noDataScreens(const char *language)
     expect(app.status[KD_PACKAGE_CORE] == KD_DB_OK, "the downloaded dictionary opens");
     expect(access("home/dl/data/" REAL_CORE ".part", F_OK) != 0, "its .part is gone");
     shotKeep(&app, "68-no-data-done");
+    namesRow(&app);
     type(&app, "taberu");
     expect(app.results && app.results->count > 0, "and finds words");
     snprintf(name, sizeof(name), "68-no-data-search");

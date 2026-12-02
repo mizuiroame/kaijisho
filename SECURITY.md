@@ -39,9 +39,9 @@ console. KaiJisho keeps what it touches small:
   (never another file), after checking the size and the SHA-256 GitHub gives. A version that needs dictionary files
   of another format isn't installed from the app: it says which data zip to get. From `sdmc:/brewstore/apps/` the app
   only says a new version is out; Brewstore updates it. The releases aren't signed.
-- **Dictionary downloads** take only this release's `kd<format>-core|examples-<date>.db.zst` files of the format this
-  version reads, with GitHub's SHA-256, at most 400 MB each. Each is unpacked as it comes into `data/<name>.db.part`;
-  the database's size must be in the zstd frame (512 MB at most) and fit on the card. Only a file that matches the
+- **Dictionary downloads** take only this release's `kd<format>-core|examples|names-<date>.db.zst` files of the
+  format this version reads (the names only once they were asked for), with GitHub's SHA-256, at most 400 MB each.
+  Each is unpacked as it comes into `data/<name>.db.part`; the database's size must be in the zstd frame (512 MB at most) and fit on the card. Only a file that matches the
   SHA-256, is whole and opens as this version's database becomes `.db`; anything else is deleted. Then, with the
   databases closed, the older files of the same package (`kd*-core-*.db` with an older date) are deleted, and nothing
   else in the folder.

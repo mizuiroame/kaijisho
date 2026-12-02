@@ -12,7 +12,7 @@
 #define PACKED_ENDING ".db.zst"
 #define INSTALLED_ENDING ".db"
 
-static const char *const PACKAGES[DATA_PACKAGES] = {"core", "examples"};
+static const char *const PACKAGES[DATA_PACKAGES] = {"core", "examples", NULL, "names"};  // Never Spanish.
 
 // "kd<format>-<package>-<date><ending>": its parts. False for any other name.
 static bool parseName(const char *name, const char *ending, int *format, KdPackage *package, char date[DATA_DATE_SIZE])
@@ -26,8 +26,8 @@ static bool parseName(const char *name, const char *ending, int *format, KdPacka
     *format = digits ? atoi(at) : 1;
     at += digits + 1;
     for (int i = 0; i < DATA_PACKAGES; i++) {
-        size_t size = strlen(PACKAGES[i]);
-        if (strncmp(at, PACKAGES[i], size) != 0 || at[size] != '-')
+        size_t size = PACKAGES[i] ? strlen(PACKAGES[i]) : 0;
+        if (!size || strncmp(at, PACKAGES[i], size) != 0 || at[size] != '-')
             continue;
         const char *day = at + size + 1;
         if (strspn(day, "0123456789") != DATE_DIGITS || strcmp(day + DATE_DIGITS, ending) != 0)
@@ -116,7 +116,8 @@ int64_t dataWanted(const DataRelease *release, const char installed[DATA_PACKAGE
     int64_t total = 0;
     for (int i = 0; i < DATA_PACKAGES; i++) {
         const DataAsset *a = &release->assets[i];
-        want[i] = a->name[0] && (!installed[i][0] || strcmp(a->date, installed[i]) > 0);
+        bool optional = i == KD_PACKAGE_NAMES && !installed[i][0];
+        want[i] = a->name[0] && !optional && (!installed[i][0] || strcmp(a->date, installed[i]) > 0);
         if (want[i])
             total += a->size;
     }

@@ -31,6 +31,7 @@ enum {
     S_UPDATE_NOW,
     S_DATA_LOOK,
     S_DATA_DOWNLOAD,
+    S_DATA_NAMES,
 };
 
 // --- The + menu ---
@@ -194,6 +195,19 @@ static int displayRows(const App *app, PanelRow *rows)
     return n;
 }
 
+// The proper names: their date once they're there; until then, A downloads them (they're optional).
+static void namesRow(const App *app, PanelRow *rows, int *n)
+{
+    static const char *const HELP = N_("Names of people and places (JMnedict), shown after the words when you search. "
+                                       "Optional.");
+    const KdDb *db = appHasNames(app) && app->worker ? kdWorkerDb(app->worker, KD_PACKAGE_NAMES) : NULL;
+    PanelRow *r = add(rows, n, db ? S_INFO : S_DATA_NAMES, db ? ROW_INFO : ROW_ACTION, N_("Proper names"), HELP);
+    if (db)
+        snprintf(r->value, sizeof(r->value), "%s", kdDbDate(db));
+    else
+        appDataNamesValue(app, r->value, sizeof(r->value));
+}
+
 static int dataRows(const App *app, PanelRow *rows)
 {
     static const char *const LABELS[] = {N_("Dictionary"), N_("Example sentences")};  // The Spanish package isn't used.
@@ -207,6 +221,7 @@ static int dataRows(const App *app, PanelRow *rows)
         else
             setName(r, appStatusText(app, (KdPackage)i));
     }
+    namesRow(app, rows, &n);
     appDataLookValue(app, add(rows, &n, S_DATA_LOOK, ROW_ACTION, N_("Look for new data"),
                               N_("Asks GitHub whether there are newer dictionary files. Nothing else is sent."))->value,
                      sizeof(rows->value));
@@ -320,6 +335,7 @@ void appSettingsActivate(App *app, int index, int dir)
         case S_UPDATE_NOW: appUpdatesActivate(app); break;
         case S_DATA_LOOK: appDataLook(app); break;
         case S_DATA_DOWNLOAD: appDataDownload(app); break;
+        case S_DATA_NAMES: appDataGetNames(app); break;
         default: change(app, rows[index].id, dir ? dir : 1); break;
     }
 }

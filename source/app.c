@@ -42,6 +42,8 @@ void appOpenData(App *app)
     app->index = NULL;
     kdResultsFree(app->results);
     app->results = NULL;
+    kdResultsFree(app->names_only);
+    app->names_only = NULL;
     kdDetailFree(app->detail);  // Its tags are numbers of the database just closed.
     app->detail = NULL;
     app->view = VIEW_HOME;
@@ -103,6 +105,7 @@ void appFree(App *app)
 {
     kdWorkerFree(app->worker);
     kdResultsFree(app->results);
+    kdResultsFree(app->names_only);
     kdDetailFree(app->detail);
     kdKanjiPageFree(app->kanji);
     kdKanjiIndexFree(app->index);
@@ -166,7 +169,7 @@ static void setTab(App *app, HomeTab tab)
 static void toggleRowFavorite(App *app, int index)
 {
     ListWord word;
-    if (!appListWord(app, app->tab, index, &word))
+    if (!appListWord(app, app->tab, index, &word) || appIsName(&word))  // A name can't be a favorite.
         return;
     char head[96], reading[96], gloss[256];  // The list they're in may change.
     kdCopy(head, sizeof(head), word.head, strlen(word.head));

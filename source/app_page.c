@@ -208,7 +208,7 @@ void appStep(App *app, int by)
         return;
     List *list = appList(app, app->source);
     ListWord word;
-    if (!appListWord(app, app->source, list->cursor + by, &word))
+    if (!appListWord(app, app->source, list->cursor + by, &word) || appIsName(&word))  // Names have no page.
         return;
     appListMove(app, app->source, by);
     app->nav_count = 0;

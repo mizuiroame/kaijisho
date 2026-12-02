@@ -30,11 +30,11 @@ struct KdDb {
     bool translations;
 };
 
-static const char *const PACKAGE_NAMES[KD_PACKAGES] = {"core", "examples", "spanish"};
+static const char *const PACKAGE_NAMES[KD_PACKAGES] = {"core", "examples", "spanish", "names"};
 static const char *const RECORD_NAMES[KD_RECORDS] = {"zdict_entry", "zdict_kanji", "zdict_strokes", "zdict_example",
                                                      "zdict_kanji_es", "zdict_translation"};
 static const char *const CACHE_PRAGMA[KD_PACKAGES] = {"PRAGMA cache_size=-8192", "PRAGMA cache_size=-512",
-                                                      "PRAGMA cache_size=-1024"};
+                                                      "PRAGMA cache_size=-1024", "PRAGMA cache_size=-1024"};
 
 static const char *const SQL[KD_SQLS] = {
     [KD_SQL_ENTRY] = "SELECT rank, body FROM entry WHERE id=?1",
@@ -55,6 +55,9 @@ static const char *const SQL[KD_SQLS] = {
                         "WHERE l.entry=?1 ORDER BY l.sense, l.example LIMIT ?2",
     [KD_SQL_KANJI_ES] = "SELECT body FROM kanji_es WHERE cp=?1",
     [KD_SQL_TRANSLATION] = "SELECT body FROM translation WHERE example=?1 AND lang=?2",
+    [KD_SQL_NAMES] = "SELECT n.id, n.head, n.reading, n.types, n.trans FROM name_form f JOIN name n ON n.id=f.name "
+                     "WHERE f.norm=?1 ORDER BY n.id LIMIT ?2",
+    [KD_SQL_NAME_TYPES] = "SELECT id, code FROM name_type ORDER BY id",
 };
 
 static const char *glossSql(KdPackage package)
@@ -167,7 +170,7 @@ static KdDbStatus check(KdDb *db)
         return KD_DB_DAMAGED;
     static const unsigned RECORDS_OF[KD_PACKAGES] = {
         1u << KD_RECORD_ENTRY | 1u << KD_RECORD_KANJI | 1u << KD_RECORD_STROKES, 1u << KD_RECORD_EXAMPLE,
-        1u << KD_RECORD_ENTRY | 1u << KD_RECORD_KANJI_ES};
+        1u << KD_RECORD_ENTRY | 1u << KD_RECORD_KANJI_ES, 0};
     for (int i = 0; i < KD_RECORDS; i++)
         if ((RECORDS_OF[db->package] & 1u << i) && !withMeta(db, RECORD_NAMES[i], useDict, i))
             return KD_DB_DAMAGED;

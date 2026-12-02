@@ -52,7 +52,7 @@ void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favo
             uiHitAdd(end - STAR_W + 8, y, STAR_W, h, HIT_ROW_STAR, index);
         end -= STAR_W;
     }
-    int level = uiDrawJlpt(end, mid, word->jlpt);
+    int level = appIsName(word) ? uiDrawBadge(end, mid, T("Name")) : uiDrawJlpt(end, mid, word->jlpt);
     end -= level ? level + 14 : 0;
     if (right && right[0]) {
         end -= fontTextWidth(FONT_REGULAR, small, right);
@@ -94,6 +94,13 @@ static void drawRows(App *app, HomeTab tab)
                 snprintf(when, sizeof(when), "%d-%02d-%02d", local.tm_year + 1900, local.tm_mon + 1, local.tm_mday);
         }
         bool on = i == list->cursor && app->panel == PANEL_NONE;
+        char line[400];
+        if (appIsName(&word)) {  // Its kinds and what it is; no star: a name can't be a favorite.
+            appNameLine(&word, line, sizeof(line));
+            word.gloss = line;
+            uiDrawWordRow(x, y, w, &word, on, false, ROW_PLAIN, when, i);
+            continue;
+        }
         uiDrawWordRow(x, y, w, &word, on, appIsFavorite(app, word.entry), tab == TAB_HISTORY ? ROW_HISTORY : ROW_LIST, when,
                       i);
     }
@@ -232,6 +239,9 @@ static void drawWelcome(void)
 void uiDrawSearch(App *app, uint64_t now_ns)
 {
     const char *help = T("[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
+    ListWord on;
+    if (appListWord(app, TAB_SEARCH, app->search_list.cursor, &on) && appIsName(&on))  // No page, nor a favorite.
+        help = T("[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
         uiDrawNoData(app, true);
         uiDrawFooter(uiNoDataHelp());

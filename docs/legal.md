@@ -38,6 +38,9 @@ The databases are separate files, under **CC BY-SA 4.0**:
   https://www.edrdg.org/edrdg/licence.html, https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project,
   https://www.edrdg.org/wiki/index.php/KANJIDIC_Project. The licence asks for a procedure to update the data regularly
   and for an acknowledgement on a screen of the app's menu.
+- **JMnedict** (proper names, the optional `kd2-names-DATE.db`): also the property of the Electronic Dictionary
+  Research and Development Group, used in conformance with the same licence, CC BY-SA 4.0:
+  https://www.edrdg.org/enamdict/enamdict_doc.html. Acknowledged in About > Sources with the others.
 - **KanjiVG**: (c) Ulrich Apel, CC BY-SA 3.0, https://kanjivg.tagaini.net. Converted: only the curves of the strokes.
 - **JLPT levels**: estimates, since no list has been official from 2010 on. They are those of Jonathan Waller's JLPT Resources
   (http://www.tanos.co.uk/jlpt/): "Everything on this site (that I'm not selling), is licenced under Creative Commons

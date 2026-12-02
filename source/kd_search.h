@@ -12,6 +12,7 @@ typedef enum {
     KD_MATCH_INFLECTED,
     KD_MATCH_PREFIX,
     KD_MATCH_GLOSS,
+    KD_MATCH_NAME,  // A proper name (kd_names.h), after the words: its entry is the name's number.
 } KdMatch;
 
 typedef struct {

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Builds KaiJisho's databases from the downloaded sources (see docs/data.md):
 
-    python3 -I tools/build_db.py data/dl data/out [core|examples|spanish ...]
+    python3 -I tools/build_db.py data/dl data/out [core|examples|spanish|names ...]
 
 The same sources give the same files, byte for byte. Unknown marks or elements stop it."""
 import argparse
@@ -29,14 +29,20 @@ LICENSE = ("CC BY-SA 4.0. Contains JMdict, KANJIDIC2 and RADKFILE/KRADFILE, prop
 EXAMPLES_LICENSE = ("CC BY-SA 4.0. Which word each sentence belongs to comes from JMdict, property of the Electronic "
                     "Dictionary Research and Development Group (https://www.edrdg.org/edrdg/licence.html). The "
                     "sentences are Tatoeba's (https://tatoeba.org), CC BY 2.0 FR, by the author given with each one.")
+NAMES_LICENSE = ("CC BY-SA 4.0. Contains JMnedict, property of the Electronic Dictionary Research and Development "
+                 "Group, used in conformance with the Group's licence (https://www.edrdg.org/edrdg/licence.html), "
+                 "converted by KaiJisho.")
 SPANISH_LICENSE = ("NOT FOR DISTRIBUTION: the Spanish glosses of JMdict and the Spanish meanings of KANJIDIC2 are "
                    "under their compilers' own copyright, not cleared yet.")
 PACKAGES = {
     "core": (packages.build_core, LICENSE),
     "examples": (packages.build_examples, EXAMPLES_LICENSE),
     "spanish": (packages.build_spanish, SPANISH_LICENSE),
+    "names": (packages.build_names, NAMES_LICENSE),
 }
-JMDICT_OF = {"core": "JMdict_e", "examples": "JMdict_e_examp", "spanish": "JMdict"}
+# The file each package's date is read from: (folder/file, its "created" line).
+DATE_OF = {"core": ("JMdict_e/JMdict_e.gz", "JMdict"), "examples": ("JMdict_e_examp/JMdict_e_examp.gz", "JMdict"),
+           "spanish": ("JMdict/JMdict.gz", "JMdict"), "names": ("JMnedict/JMnedict.xml.gz", "JMnedict")}
 
 
 def sha256(path: Path) -> str:
@@ -52,9 +58,9 @@ def source_hashes(sources: Path) -> str:
 
 
 def data_date(sources: Path, package: str) -> str:
-    name = JMDICT_OF[package]
-    with gzip.open(sources / name / f"{name}.gz", "rt", encoding="utf-8") as f:
-        return re.search(r"JMdict created: (\d{4})-(\d\d)-(\d\d)", f.read(1 << 17)).expand(r"\1\2\3")
+    file, title = DATE_OF[package]
+    with gzip.open(sources / file, "rt", encoding="utf-8") as f:
+        return re.search(title + r" created: (\d{4})-(\d\d)-(\d\d)", f.read(1 << 17)).expand(r"\1\2\3")
 
 
 def build(package: str, sources: Path, out: Path, hashes: str) -> dict:

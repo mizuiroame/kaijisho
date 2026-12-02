@@ -27,3 +27,5 @@ void dataScreens(App *app);
 void noDataScreens(const char *language);
 // preview_deck.c: the favorites as a deck (.apkg).
 void deckScreens(App *app);
+// preview_names.c: proper names in a search.
+void namesScreens(App *app);

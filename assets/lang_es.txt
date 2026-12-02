@@ -97,6 +97,9 @@ Salió la %s: A vuelve a buscar
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] Abrir  [X] Palabras con él  [L] Papel  [Y] Limpiar  [-] Componentes  [ZL][ZR] Pestañas
 
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Qué es  [RS] Página  [Y] Buscar  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú
+
 [B] Back
 [B] Atrás
 
@@ -442,6 +445,9 @@ familiar
 Favorites
 Favoritos
 
+female given name
+nombre de pila femenino
+
 fiction
 ficción
 
@@ -637,8 +643,8 @@ Los niveles JLPT son estimados (no hay listas oficiales): JLPT Resources de Jona
 JLPT N%d (estimate)
 JLPT N%d (estimado)
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
 
 jocular
 jocoso
@@ -763,6 +769,9 @@ Hecho por
 mahjong
 mahjong
 
+male given name
+nombre de pila masculino
+
 manga
 manga
 
@@ -819,6 +828,12 @@ adjetivo en -na
 
 Nagano dialect
 dialecto de Nagano
+
+Name
+Nombre
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+Nombres de personas y lugares (JMnedict), mostrados tras las palabras al buscar. Opcional.
 
 nari adjective (archaic)
 adjetivo nari (arcaico)
@@ -1029,6 +1044,9 @@ lucha libre
 
 pronoun
 pronombre
+
+Proper names
+Nombres propios
 
 proper noun
 nombre propio

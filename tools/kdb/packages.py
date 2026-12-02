@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""The three packages: core (words and kanji), examples, and Spanish (kept apart, not published)."""
+"""The packages: core (words and kanji), examples, proper names, and Spanish (kept apart, not published)."""
 import re
 from collections import Counter
 from collections.abc import Callable
@@ -8,6 +8,7 @@ from pathlib import Path
 from . import codec, examples, gloss, jlpt, kanji, rank, strokes
 from .database import GLOSS_FTS, Compressor, Database
 from .jmdict import Jmdict
+from .names import Jmnedict
 from .norm import normalize
 
 KIND_KANJI, KIND_KANA = 0, 1
@@ -47,6 +48,11 @@ SPANISH_SCHEMA = (
     "CREATE TABLE entry(id INTEGER PRIMARY KEY, rank INTEGER, body BLOB)",
     GLOSS_FTS.format("gloss_es"),
     "CREATE TABLE kanji_es(cp INTEGER PRIMARY KEY, body BLOB)",
+)
+NAMES_SCHEMA = (
+    "CREATE TABLE name_type(id INTEGER PRIMARY KEY, code TEXT, name TEXT)",
+    "CREATE TABLE name(id INTEGER PRIMARY KEY, head TEXT, reading TEXT, types INTEGER, trans TEXT)",
+    "CREATE TABLE name_form(norm TEXT, name INTEGER, PRIMARY KEY(norm, name)) WITHOUT ROWID",
 )
 Log = Callable[[str, object], None]
 
@@ -221,3 +227,25 @@ def build_spanish(sources: Path, out: Path, meta: dict, log: Log) -> None:
     log("Spanish entries", len(records))
     log("Spanish glosses", len(glosses))
     log("kanji with Spanish", len(meanings))
+
+
+def build_names(sources: Path, out: Path, meta: dict, log: Log) -> None:
+    """Each name as shown (head, its reading when the head isn't kana, its kinds as bits of name_type, its
+    translations), and every written form and reading as a search key."""
+    source = Jmnedict(sources / "JMnedict/JMnedict.xml.gz")
+    bit = {code: i for i, (code, _) in enumerate(source.types)}
+    names, forms = [], set()
+    for entry in source.entries():
+        kanji, kana = entry["kanji"], entry["kana"]
+        types = sum(1 << bit[code] for code in entry["types"])
+        names.append((entry["id"], kanji[0] if kanji else kana[0], kana[0] if kanji else "", types,
+                      "; ".join(entry["trans"])))
+        forms.update((normalize(text), entry["id"]) for text in kanji + kana)
+    meta = {**meta, "package": "names", "jmdict_date": source.date, "names": len(names)}
+    db = Database(out, NAMES_SCHEMA)
+    db.rows("name_type", [(i, code, name) for i, (code, name) in enumerate(source.types)])
+    db.rows("name", sorted(names))
+    db.rows("name_form", sorted(forms))
+    db.finish(meta)
+    log("names", len(names))
+    log("name forms", len(forms))

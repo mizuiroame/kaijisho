@@ -25,22 +25,26 @@ import make_manifest  # noqa: E402
 from kdb.database import FORMAT  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE_DATE = "20261201"  # Of the databases in data/out .
+SOURCE_DATE = "20261201"  # Of the databases in data/out (the newest of each is used).
 OWNER, REPO, TAG = "mizuiroame", "kaijisho", "v0.3.0"  # The test build's version: no new version is offered.
 FAKE_NRO_SHA = "0" * 64   # The update check needs a KaiJisho.nro in the release; it's never downloaded.
 
 
 def packed(folder: Path, date: str) -> list[Path]:
-    """The .zst of each published package named with date, made once from data/out and copied for other dates."""
+    """The .zst of each published package named with date, made once from data/out and copied for other dates. The
+    proper names only when data/out has them (build_db.py ... names)."""
     folder.mkdir(parents=True, exist_ok=True)
     files = []
-    for package in make_manifest.PUBLISHED:
+    for package in make_manifest.LOOSE:
         target = folder / f"kd{FORMAT}-{package}-{date}.db.zst"
         made = sorted(folder.glob(f"kd{FORMAT}-{package}-*.db.zst"))
+        sources = sorted((ROOT / "data/out").glob(f"kd{FORMAT}-{package}-*.db"))
+        if package not in make_manifest.PUBLISHED and not made and not sources:
+            continue
+        source = sources[-1] if sources else ROOT / "data/out" / f"kd{FORMAT}-{package}-{SOURCE_DATE}.db"
         if not target.exists() and made:
             shutil.copyfile(made[0], target)
         elif not target.exists():
-            source = ROOT / "data/out" / f"kd{FORMAT}-{package}-{SOURCE_DATE}.db"
             name = make_manifest.package(source, folder)["file"]
             (folder / name).rename(target)
         files.append(target)

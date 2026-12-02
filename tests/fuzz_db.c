@@ -15,13 +15,14 @@
 #include "kd_hand.h"
 #include "kd_kana.h"
 #include "kd_kanji.h"
+#include "kd_names.h"
 #include "kd_search.h"
 
 #define COPY "fixtures/fuzzed.db"
 #define FILE_MAX (4 << 20)
 
 static const char *const FILES[KD_PACKAGES] = {FIXTURES "/kd2-core-20261201.db", FIXTURES "/kd2-examples-20261201.db",
-                                               FIXTURES "/kd2-spanish-20261201.db"};
+                                               FIXTURES "/kd2-spanish-20261201.db", FIXTURES "/kd2-names-20261201.db"};
 static uint8_t g_bytes[FILE_MAX], g_changed[FILE_MAX];
 static uint64_t g_random;
 static int g_opened, g_rounds, g_releases, g_written;
@@ -99,7 +100,12 @@ static void use(KdDb *db, KdPackage package, KdSearch *s)
         kdEntryFree(&e);
     if (package == KD_PACKAGE_SPANISH && kdKanjiLoadSpanish(db, 0x98DF, &e))
         kdEntryFree(&e);
-    if (package != KD_PACKAGE_EXAMPLES) {
+    KdName names[KD_NAMES_MAX];
+    if (package == KD_PACKAGE_NAMES) {
+        kdNamesSearch(db, "tanaka", names, KD_NAMES_MAX);
+        kdNamesSearch(db, "東京", names, 3);
+    }
+    if (package == KD_PACKAGE_CORE || package == KD_PACKAGE_SPANISH) {
         kdSearchGloss(db, "eat food", &hits);
         kdSearchGloss(db, "comer", &hits);
         kdSearchGloss(db, "e", &hits);

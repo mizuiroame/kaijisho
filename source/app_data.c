@@ -133,7 +133,8 @@ void appDataLook(App *app)
     dataFetchCheck();
 }
 
-void appDataDownload(App *app)
+// names: also the proper names, when they aren't there yet.
+static void download(App *app, bool names)
 {
     if (appDataDownloading(NULL, NULL)) {
         appDataCancel(app);
@@ -145,8 +146,39 @@ void appDataDownload(App *app)
     }
     char installed[DATA_PACKAGES][DATA_DATE_SIZE];
     installedDates(app, installed);
+    if (names && !installed[KD_PACKAGE_NAMES][0])
+        snprintf(installed[KD_PACKAGE_NAMES], DATA_DATE_SIZE, "%s", DATA_GET_NEW);
     app->data_manual = true;  // Nothing newer, or nothing for this version: it's said.
     dataFetchDownload((const char(*)[DATA_DATE_SIZE])installed);
+}
+
+void appDataDownload(App *app)
+{
+    download(app, false);
+}
+
+void appDataGetNames(App *app)
+{
+    download(app, true);
+}
+
+bool appHasNames(const App *app)
+{
+    return app->opened && app->status[KD_PACKAGE_NAMES] == KD_DB_OK;
+}
+
+// The names' row in Settings > Data while they aren't there.
+void appDataNamesValue(const App *app, char *out, size_t size)
+{
+    const DataAsset *names = &app->data_release.assets[KD_PACKAGE_NAMES];
+    if (appDataDownloading(NULL, NULL))
+        appDataDownloadValue(app, out, size);  // Its progress, and A cancels.
+    else if (!app->data_known)
+        snprintf(out, size, "%s", T("A looks and downloads"));
+    else if (!names->name[0])
+        snprintf(out, size, "%s", T("None for this version yet"));
+    else
+        snprintf(out, size, T("%d MB: A downloads"), megabytes(names->size));
 }
 
 void appDataCancel(App *app)
@@ -188,7 +220,10 @@ void appDataLookValue(const App *app, char *out, size_t size)
     else if (!app->data_release.assets[KD_PACKAGE_CORE].name[0])
         snprintf(out, size, "%s", T("None for this version yet"));
     else if (newer(app, want) > 0) {
-        dashed(app->data_release.assets[want[KD_PACKAGE_CORE] ? 0 : 1].date, date, sizeof(date));
+        int first = 0;
+        while (first < DATA_PACKAGES - 1 && !want[first])
+            first++;
+        dashed(app->data_release.assets[first].date, date, sizeof(date));
         snprintf(out, size, T("Of %s: Download gets it"), date);
     } else
         snprintf(out, size, "%s", T("Up to date"));

@@ -8,6 +8,7 @@ official sources. Each download goes to a folder of its own, `data/dl/<folder>/`
 | `JMdict_e` | `JMdict_e.gz` | https://www.edrdg.org/pub/Nihongo/ |
 | `JMdict_e_examp` | `JMdict_e_examp.gz` | the same |
 | `JMdict` | `JMdict.gz` (only for the Spanish package) | the same |
+| `JMnedict` | `JMnedict.xml.gz` (only for the names package) | the same |
 | `kanjidic2` | `kanjidic2.xml.gz` | the same |
 | `kradzip` | `kradzip.zip` | the same |
 | `kanjivg` | `kanjivg.xml.gz` | a release of https://github.com/KanjiVG/kanjivg |
@@ -67,10 +68,18 @@ With the sources of 2026-12-01 (Tatoeba's languages besides Japanese and English
 sentences in 11,702 examples; English for 7,718 of them, Spanish 1,317, German 1,990, French 1,841, Chinese 614, Italian
 220, Portuguese 218 and Korean 86. The file grew from 1,163,264 to 1,523,712 bytes.
 
+`kd2-names-DATE.db` (optional; its date is JMnedict's): `name_type(id, code, name)` (JMnedict's name types, each a
+bit), `name(id, head, reading, types, trans)` (the first written form, or the first reading when there's none; its
+reading only when the head has kanji; the types' bits; the translations, "; " between them) and `name_form(norm, name)`
+(each written form and reading by its key, as `form`). The app looks a Japanese or romaji search up in it too and shows
+up to 20 names after the words, marked as names; they have no page and can't be favorites. It isn't in the data zip:
+only the loose `kd2-names-DATE.db.zst`, which Settings > Data > Proper names downloads when asked, and the app then
+keeps up to date with the rest.
+
 `kd2-spanish-DATE.db`: Spanish glosses of JMdict and meanings of KANJIDIC2. **Not for distribution** (docs/legal.md).
 
 ## What isn't used
 
 Of KANJIDIC2, the codes of third parties (SKIP, Four Corner, De Roo, Spahn and Hadamitzky), pinyin and Korean, and
-the numbers in other dictionaries. Pitch accents, names (JMnedict) aren't included. JMdict
+the numbers in other dictionaries. Pitch accents aren't included; names (JMnedict) are a package of their own. JMdict
 NG, the new format, isn't read yet: the converter stops with a message.

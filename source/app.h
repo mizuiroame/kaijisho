@@ -115,6 +115,7 @@ typedef struct App {
     uint32_t search_ticket;
     bool searching, search_is_first;  // first: of a text just typed (an empty answer tries the other way).
     KdResults *results;
+    KdResults *names_only;  // Romaji that found only names: shown if the other way finds nothing either.
     List search_list;
 
     Place nav[NAV_MAX];  // The pages opened one from another; the last is the one shown.
@@ -189,7 +190,14 @@ typedef struct {
     const KdHit *hit;  // Of a search.
     int64_t when;      // Of the history.
     int jlpt;          // Of a search: the estimated level, 0 for none.
+    const char *kinds;  // A proper name's kinds' codes (hit->match KD_MATCH_NAME), NULL for a word.
 } ListWord;
+
+// Whether a row is a proper name (a search's, after the words): no page nor star of its own.
+static inline bool appIsName(const ListWord *word)
+{
+    return word->kinds != NULL;
+}
 
 int appListCount(const App *app, HomeTab tab);
 bool appListWord(const App *app, HomeTab tab, int index, ListWord *out);
@@ -205,6 +213,9 @@ void appOpenRow(App *app, HomeTab tab, int index);
 bool appIsFavorite(const App *app, int entry);
 void appToggleFavorite(App *app, const ListWord *word);
 void appAddHistory(App *app, const ListWord *word);
+// A proper name's row: its kinds in the app's language, then what it is (gloss), into out.
+void appNameLine(const ListWord *word, char *out, size_t size);
+void appSayName(App *app, const ListWord *word);
 void appSortFavorites(App *app);
 void appSaveList(App *app, const WordList *list);
 // Writes the favorites, in their order on screen, as a file for Anki next to the config folder, and says where.
@@ -285,7 +296,10 @@ void appDataTick(App *app);
 // What the daily look for a new version read of the release's dictionary files.
 void appDataOffer(App *app, const DataRelease *release);
 void appDataLook(App *app);
-void appDataDownload(App *app);  // Or cancels the download under way.
+void appDataDownload(App *app);
+void appDataGetNames(App *app);  // The optional proper names (JMnedict).
+bool appHasNames(const App *app);
+void appDataNamesValue(const App *app, char *out, size_t size);  // Or cancels the download under way.
 void appDataCancel(App *app);
 bool appDataBusy(void);           // Looking or downloading.
 bool appDataDownloading(int64_t *done, int64_t *total);

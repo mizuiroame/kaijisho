@@ -19,7 +19,7 @@
 #define AT_USER_VERSION 60
 #define AT_APPLICATION 68
 
-static const char *const PACKAGES[KD_PACKAGES] = {"core", "examples", "spanish"};
+static const char *const PACKAGES[KD_PACKAGES] = {"core", "examples", "spanish", "names"};
 
 // The date in a package's name ("kd", a number or nothing, "-core-", eight digits, ".db"); NULL for other names.
 static const char *dateOf(const char *name, const char *package)

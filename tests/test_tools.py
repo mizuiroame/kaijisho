@@ -4,6 +4,7 @@ import bz2
 import gzip
 import sqlite3
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -21,6 +22,7 @@ import make_release  # noqa: E402
 import lang_check  # noqa: E402
 import make_rules  # noqa: E402
 from kdb import DataError, examples, gloss, jmdict, kanji, packages, rank, strokes  # noqa: E402
+from kdb import names as jmnedict  # noqa: E402
 from kdb.codec import Packer  # noqa: E402
 from kdb.norm import normalize  # noqa: E402
 
@@ -270,7 +272,9 @@ def test_release_has_the_loose_files_the_app_downloads(sources: Path, tmp_path: 
     made = make_release.make(tmp_path, "20261201", licenses, nro, tmp_path / "release")
     names = [p.name for p in made]
     assert names == ["KaiJisho.nro", "kaijisho-data2-20261201.zip", "kd2-core-20261201.db.zst",
-                     "kd2-examples-20261201.db.zst"]
+                     "kd2-examples-20261201.db.zst", "kd2-names-20261201.db.zst"]
+    with zipfile.ZipFile(made[1]) as z:  # The names only loose: they're optional.
+        assert not [n for n in z.namelist() if "names" in n]
     sums = (tmp_path / "release" / "SHA256SUMS").read_text(encoding="utf-8")
     for path in made[2:]:
         packed = path.read_bytes()
@@ -280,6 +284,41 @@ def test_release_has_the_loose_files_the_app_downloads(sources: Path, tmp_path: 
         assert zstandard.ZstdDecompressor().decompress(packed) == raw
         assert f"{make_manifest.sha256(packed)}  {path.name}" in sums
     assert not list((tmp_path / "release").glob("*spanish*"))
+
+
+def test_names_package(sources: Path, tmp_path: Path) -> None:
+    made = build_db.build("names", sources, tmp_path, "{}")
+    assert made["file"] == "kd2-names-20261201.db"
+    db = sqlite3.connect(tmp_path / made["file"])
+    meta = dict(db.execute("SELECT key, value FROM meta"))
+    assert meta["package"] == "names" and meta["jmdict_date"] == "2026-12-01" and "JMnedict" in meta["license"]
+    bits = {code: 1 << i for i, code in db.execute("SELECT id, code FROM name_type")}
+    rows = {r[0]: r[1:] for r in db.execute("SELECT id, head, reading, types, trans FROM name")}
+    assert rows[5000001] == ("田中", "たなか", bits["surname"], "Tanaka")
+    assert rows[5000002] == ("さくら", "", bits["fem"] | bits["given"], "Sakura")
+    assert rows[5000003] == ("東京", "とうきょう", bits["place"], "Tokyo; Tokyo (capital)")
+    assert rows[5000004] == ("田中", "たなか", bits["place"] | bits["surname"], "Tanaka; Denchuu")
+    forms = set(db.execute("SELECT norm, name FROM name_form"))
+    assert forms == {("田中", 5000001), ("たなか", 5000001), ("さくら", 5000002), ("東京", 5000003), ("東亰", 5000003),
+                     ("とうきょう", 5000003), ("田中", 5000004), ("たなか", 5000004), ("でんちゅう", 5000004)}
+    db.close()
+
+
+NAME = "<entry><ent_seq>1</ent_seq>{}</entry>"
+
+
+@pytest.mark.parametrize("body", [
+    NAME.format("<r_ele><reb>あ</reb></r_ele><trans><name_type>&nosuch;</name_type></trans>"),
+    NAME.format("<r_ele><reb>あ</reb></r_ele><trans><bonus/></trans>"),
+    NAME.format("<r_ele><reb>あ</reb><extra/></r_ele><trans/>"),
+    NAME.format("<k_ele><keb>亜</keb></k_ele><trans><trans_det>a</trans_det></trans>"),
+])
+def test_unknown_name_data_stops_the_converter(tmp_path: Path, body: str) -> None:
+    path = tmp_path / "n.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        f.write(make_fixture.NAMES_DTD + body + "</JMnedict>\n")
+    with pytest.raises(DataError):
+        list(jmnedict.Jmnedict(path).entries())
 
 
 def test_rule_tables_are_what_the_tool_writes(capsys: pytest.CaptureFixture) -> None:

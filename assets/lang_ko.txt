@@ -636,8 +636,8 @@ JLPT 급수는 추정치입니다(공식 목록은 없음): Jonathan Waller의 J
 JLPT N%d (estimate)
 JLPT N%d (추정)
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict, KANJIDIC2, RADKFILE/KRADFILE은 Electronic Dictionary Research and Development Group의 자산이며, 이 그룹의 라이선스(CC BY-SA 4.0)에 따라 사용합니다: www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2, RADKFILE/KRADFILE은 Electronic Dictionary Research and Development Group의 자산이며, 이 그룹의 라이선스(CC BY-SA 4.0)에 따라 사용합니다: www.edrdg.org/edrdg/licence.html
 
 jocular
 농담조
@@ -1439,3 +1439,21 @@ The deck for KaiCards and Anki couldn't be written on the SD card.
 KaiCards와 Anki용 덱을 SD 카드에 쓰지 못했습니다.
 %d favorites saved for KaiCards and Anki in %s.
 즐겨찾기 %d개를 KaiCards와 Anki용으로 %s에 저장했습니다.
+
+Name
+이름
+
+female given name
+여성 이름
+
+male given name
+남성 이름
+
+Proper names
+고유 명사
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+사람과 장소의 이름(JMnedict). 검색할 때 단어 뒤에 표시됩니다. 선택 사항입니다.
+
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 설명  [RS] 페이지  [Y] 검색  [L][R] 언어  [ZL][ZR] 탭  [+] 메뉴

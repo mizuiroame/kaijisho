@@ -38,6 +38,7 @@ typedef enum {
     KD_PACKAGE_CORE,
     KD_PACKAGE_EXAMPLES,
     KD_PACKAGE_SPANISH,
+    KD_PACKAGE_NAMES,  // Proper names (JMnedict): optional, downloaded when wanted.
     KD_PACKAGES,
 } KdPackage;
 
@@ -69,6 +70,8 @@ typedef enum {
     KD_SQL_EXAMPLES,
     KD_SQL_KANJI_ES,
     KD_SQL_TRANSLATION,
+    KD_SQL_NAMES,
+    KD_SQL_NAME_TYPES,
     KD_SQLS,
 } KdSql;
 

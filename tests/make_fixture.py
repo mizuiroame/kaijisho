@@ -117,6 +117,35 @@ KANJIVG = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
+NAMES_DTD = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMnedict [
+<!ELEMENT JMnedict (entry*)>
+<!-- <name_type> entities -->
+<!ENTITY fem "female given name or forename">
+<!ENTITY given "given name or forename, gender not specified">
+<!ENTITY place "place name">
+<!ENTITY surname "family or surname">
+]>
+<!-- JMnedict created: 2026-12-01 -->
+<JMnedict>
+"""
+
+
+def name(number: int, kanji: list[str], kana: list[str], *trans: tuple[list[str], list[str]]) -> str:
+    k = "".join(f"<k_ele><keb>{t}</keb></k_ele>" for t in kanji)
+    r = "".join(f"<r_ele><reb>{t}</reb></r_ele>" for t in kana)
+    t = "".join("<trans>" + "".join(f"<name_type>&{c};</name_type>" for c in types)
+                + "".join(f"<trans_det>{d}</trans_det>" for d in details) + "</trans>" for types, details in trans)
+    return f"<entry><ent_seq>{number}</ent_seq>{k}{r}{t}</entry>\n"
+
+
+def names() -> str:
+    return (name(5000001, ["田中"], ["たなか"], (["surname"], ["Tanaka"]))
+            + name(5000002, [], ["さくら", "サクラ"], (["fem", "given"], ["Sakura"]))
+            + name(5000003, ["東京", "東亰"], ["とうきょう"], (["place"], ["Tokyo", "Tokyo (capital)"]))
+            + name(5000004, ["田中"], ["たなか", "でんちゅう"], (["place"], ["Tanaka"]), (["surname"], ["Denchuu"])))
+
+
 def write_sources(folder: Path) -> None:
     def put(name: str, text: str, opener: object = gzip.open) -> None:
         path = folder / name
@@ -128,6 +157,7 @@ def write_sources(folder: Path) -> None:
     put("JMdict_e/JMdict_e.gz", DTD + words() + end)
     put("JMdict_e_examp/JMdict_e_examp.gz", DTD + words(examples=True) + end)
     put("JMdict/JMdict.gz", DTD + words(spanish=True) + end)
+    put("JMnedict/JMnedict.xml.gz", NAMES_DTD + names() + "</JMnedict>\n")
     put("kanjidic2/kanjidic2.xml.gz", KANJIDIC)
     put("kanjivg/kanjivg.xml.gz", KANJIVG)
     (folder / "kradzip").mkdir(exist_ok=True)

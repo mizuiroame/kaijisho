@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kdb.database import FORMAT  # noqa: E402
 
 PUBLISHED = ("core", "examples")
+LOOSE = (*PUBLISHED, "names")  # Names: only as a loose .zst, downloaded when wanted.
 LEVEL = 19
 
 
@@ -35,7 +36,7 @@ def meta(path: Path) -> dict:
 
 def package(source: Path, out: Path) -> dict:
     about = meta(source)
-    if about["package"] not in PUBLISHED:
+    if about["package"] not in LOOSE:
         raise ValueError(f"{source.name} isn't to be published")
     raw = source.read_bytes()
     packed = zstandard.ZstdCompressor(level=LEVEL, write_checksum=True, write_content_size=True).compress(raw)

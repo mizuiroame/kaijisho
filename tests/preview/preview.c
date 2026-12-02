@@ -749,7 +749,7 @@ static void settingsScreens(App *app)
     updateScreens(app);
     press(app, HidNpadButton_B);
     tap(app, HIT_ROW, 2);
-    tap(app, HIT_ROW, 5);  // Dictionary, Example sentences, Look for new data, Download, Folder, Look again.
+    tap(app, HIT_ROW, 6);  // Dictionary, Example sentences, Proper names, Look for new data, Download, Folder, Look again.
     expect(app->opened && app->status[0] == KD_DB_OK, "Look again opens the databases again");
     tap(app, HIT_PANEL_BACK, -2);
     tap(app, HIT_ROW, 0);
@@ -876,6 +876,7 @@ static void run(App *app, const char *language)
         app->tab = TAB_SEARCH;
     }
     searchScreens(app);
+    namesScreens(app);
     wordScreens(app);
     longWordScreens(app);
     kanjiScreens(app);

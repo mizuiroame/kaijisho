@@ -636,8 +636,8 @@ JLPTレベルは推定値です（公式の一覧はありません）：Jonatha
 JLPT N%d (estimate)
 JLPT N%d（推定）
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict、KANJIDIC2、RADKFILE/KRADFILEはElectronic Dictionary Research and Development Groupの財産であり、同グループのライセンス（CC BY-SA 4.0）に従って使用しています：www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict、JMnedict、KANJIDIC2、RADKFILE/KRADFILEはElectronic Dictionary Research and Development Groupの財産であり、同グループのライセンス（CC BY-SA 4.0）に従って使用しています：www.edrdg.org/edrdg/licence.html
 
 jocular
 おどけて
@@ -649,7 +649,7 @@ KaiJisho %s is installed: it runs from the next start.
 KaiJisho %sをインストールしました：次回の起動から使われます。
 
 KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro from its GitHub page (github.com/mizuiroame/kaijisho); it then downloads them. This version keeps working until then.
-KaiJisho %sが出ました。新しい辞書ファイルが必要です：GitHubのページ（github.com/mizuiroame/kaijisho）からKaiJisho.nroを入手すると、辞書は自分でダウンロードします。それまではこのバージョンが使えます。
+KaiJisho %sには新しい辞書が必要です。github.com/mizuiroame/kaijishoからKaiJisho.nroを入手すれば辞書は自動でダウンロードされます。それまでこの版が使えます。
 
 KaiJisho %s is out, on its GitHub page.
 KaiJisho %sが出ました（GitHubのページ）。
@@ -1439,3 +1439,21 @@ The deck for KaiCards and Anki couldn't be written on the SD card.
 KaiCardsとAnki用のデッキをSDカードに書き込めませんでした。
 %d favorites saved for KaiCards and Anki in %s.
 お気に入り%d語をKaiCardsとAnki用に%sへ保存しました。
+
+Name
+名前
+
+female given name
+女性の名
+
+male given name
+男性の名
+
+Proper names
+固有名詞
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+人名と地名（JMnedict）。検索で語の後に表示されます。任意です。
+
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 説明  [RS] ページ  [Y] 検索  [L][R] 言語  [ZL][ZR] タブ  [+] メニュー

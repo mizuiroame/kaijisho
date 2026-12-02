@@ -108,7 +108,7 @@ static int drawSources(int x, int y, int w, bool draw)
 {
     const char *texts[] = {
         T("The dictionary's files are made from these sources. They aren't part of the app."),
-        T("JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development "
+        T("JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development "
           "Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html"),
         T("Strokes: KanjiVG, (c) Ulrich Apel, CC BY-SA 3.0: kanjivg.tagaini.net"),
         T("Example sentences: Tatoeba, CC BY 2.0 FR, by the author given with each: tatoeba.org"),

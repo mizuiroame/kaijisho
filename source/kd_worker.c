@@ -200,6 +200,26 @@ static void setStop(KdWorker *w, bool on)
             kdDbSetStop(w->dbs[i], on ? mustStop : NULL, w);
 }
 
+// The proper names of a Japanese or romaji search, as rows after the words; false if it was stopped.
+static bool addNames(KdWorker *w, KdResults *r, const char *query)
+{
+    KdName names[KD_NAMES_MAX];
+    KdDb *db = w->dbs[KD_PACKAGE_NAMES];
+    int count = db ? kdNamesSearch(db, query, names, KD_NAMES_MAX) : 0;
+    KdRow *rows = count > 0 ? realloc(r->rows, ((size_t)r->count + (size_t)count) * sizeof(*rows)) : NULL;
+    if (rows)
+        r->rows = rows;
+    for (int i = 0; rows && i < count; i++) {
+        KdRow *row = &r->rows[r->count++];
+        *row = (KdRow){.hit = {.entry = names[i].id, .match = KD_MATCH_NAME}};
+        kdCopy(row->head, sizeof(row->head), names[i].head, strlen(names[i].head));
+        kdCopy(row->reading, sizeof(row->reading), names[i].reading, strlen(names[i].reading));
+        kdCopy(row->gloss, sizeof(row->gloss), names[i].trans, strlen(names[i].trans));
+        kdCopy(row->kinds, sizeof(row->kinds), names[i].kinds, strlen(names[i].kinds));
+    }
+    return !mustStop(w);
+}
+
 // NULL when a newer search stopped it.
 static KdResults *doSearch(KdWorker *w, const Request *q)
 {
@@ -217,6 +237,8 @@ static KdResults *doSearch(KdWorker *w, const Request *q)
         r->failed = w->hits.stopped || !w->dbs[KD_PACKAGE_CORE] ||
                     (q->ask == KD_ASK_SPANISH && !w->dbs[KD_PACKAGE_SPANISH]);
         complete = r->failed || fillRows(w, r);
+        if (complete && !r->failed && q->ask == KD_ASK_JAPANESE)
+            complete = addNames(w, r, q->text);
     }
     setStop(w, false);
     if (complete)

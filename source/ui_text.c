@@ -131,6 +131,11 @@ int uiDrawJlpt(int right, float cy, int level)
     if (level < 1 || level > 5)
         return 0;
     char text[4] = {'N', (char)('0' + level), 0};
+    return uiDrawBadge(right, cy, text);
+}
+
+int uiDrawBadge(int right, float cy, const char *text)
+{
     int px = uiPx(14), h = uiPx(22), w = fontTextWidth(FONT_BOLD, px, text) + px;
     gfxFillRoundRect(right - w, (int)cy - h / 2, w, h, 7, COLOR_SURFACE_HI);
     fontDrawMiddle(FONT_BOLD, px, right - w + px / 2, cy, text, COLOR_COMMON);

@@ -1,5 +1,6 @@
 // Host stand-in for the console's keyboard: a scripted answer.
 #include <stdio.h>
+#include <string.h>
 
 #include "keyboard_system.h"
 
@@ -53,7 +54,7 @@ void updateFetchExit(void)
 #include "datafetch.h"
 
 DataStatus g_preview_data;
-int g_preview_data_asked;  // 1: a look, 2: a download, 3: a cancel.
+int g_preview_data_asked;  // 1: a look, 2: a download, 3: a cancel, 4: a download with the proper names.
 
 void dataFetchInit(const char *folder)
 {
@@ -68,8 +69,7 @@ bool dataFetchCheck(void)
 
 bool dataFetchDownload(const char installed[DATA_PACKAGES][DATA_DATE_SIZE])
 {
-    (void)installed;
-    g_preview_data_asked = 2;
+    g_preview_data_asked = strcmp(installed[KD_PACKAGE_NAMES], DATA_GET_NEW) == 0 ? 4 : 2;
     return true;
 }
 

@@ -636,8 +636,8 @@ Les niveaux JLPT sont des estimations (il n'y a pas de listes officielles) : JLP
 JLPT N%d (estimate)
 JLPT N%d (estimé)
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict, KANJIDIC2 et RADKFILE/KRADFILE sont la propriété de l'Electronic Dictionary Research and Development Group et sont utilisés conformément à la licence du groupe (CC BY-SA 4.0) : www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 et RADKFILE/KRADFILE sont la propriété de l'Electronic Dictionary Research and Development Group et sont utilisés conformément à la licence du groupe (CC BY-SA 4.0) : www.edrdg.org/edrdg/licence.html
 
 jocular
 plaisant
@@ -1439,3 +1439,21 @@ The deck for KaiCards and Anki couldn't be written on the SD card.
 Le paquet pour KaiCards et Anki n'a pas pu être écrit sur la carte SD.
 %d favorites saved for KaiCards and Anki in %s.
 %d favoris enregistrés pour KaiCards et Anki dans %s.
+
+Name
+Nom
+
+female given name
+prénom féminin
+
+male given name
+prénom masculin
+
+Proper names
+Noms propres
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+Noms de personnes et de lieux (JMnedict), affichés après les mots lors d'une recherche. Facultatif.
+
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Ce que c'est  [RS] Page  [Y] Chercher  [L][R] Langue  [ZL][ZR] Onglets  [+] Menu

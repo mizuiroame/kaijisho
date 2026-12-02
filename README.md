@@ -19,6 +19,8 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
   (English otherwise).
 - **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading,
   with meanings, readings, school grade and frequency, their strokes drawn one by one, and the words written with them.
+- **Proper names** (JMnedict), an optional download in Settings > Data: names of people and places, shown after the
+  words of a search and marked as names.
 - **JLPT levels** (N5 to N1) of words and kanji, as estimates: there have been no official lists since 2010.
 - **Favorites and history**, kept on the SD card; the favorites can be saved as a deck (`.apkg`) that KaiCards and
   Anki open, or as a text file that Anki imports.
@@ -44,8 +46,8 @@ downloads its own dictionary; this version keeps working until then.
 
 ## What it doesn't do (yet)
 
-- Names of people and places, or pitch accents.
-- Make flashcards.
+- Pitch accents.
+- Quizzes: the favorites go to KaiCards or Anki for that.
 - Meanings in other languages than English: JMdict's German, French, Spanish and other glosses, and KANJIDIC2's
   French, Spanish and Portuguese meanings, have their own owners, and no permission for an app is known.
 
@@ -76,8 +78,8 @@ out while kaiHEN is running.
 ## The data, and keeping it up to date
 
 The dictionary isn't part of the `.nro`. The databases are made from JMdict, KANJIDIC2, RADKFILE/KRADFILE, KanjiVG and
-Tatoeba ([docs/data.md](docs/data.md)) and are under CC BY-SA 4.0; Settings > About > Sources credits them, and the zip
-has their license texts.
+Tatoeba, the optional proper names from JMnedict ([docs/data.md](docs/data.md)), and are under CC BY-SA 4.0; Settings >
+About > Sources credits them, and the zip has their license texts.
 
 JMdict changes every day, and its licence asks for a way to update it. The files carry the date of the JMdict they were
 made from. New ones come as a new data zip in this repository's releases: with each version of KaiJisho, and in between

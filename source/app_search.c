@@ -25,6 +25,8 @@ static void ask(App *app)
     app->search_list = (List){0, 0};
     kdResultsFree(app->results);
     app->results = NULL;
+    kdResultsFree(app->names_only);
+    app->names_only = NULL;
     app->searching = app->worker && app->query[0];
     if (app->searching)
         app->search_ticket = kdWorkerSearch(app->worker, app->ask, app->query);
@@ -63,10 +65,19 @@ void appSetAsk(App *app, KdAsk way)
     ask(app);
 }
 
-// A text just typed with no answers one way is looked for the other: "house" isn't romaji of a word.
-static bool tryOtherWay(App *app, const KdResults *results)
+static int wordCount(const KdResults *results)
 {
-    if (!app->search_is_first || results->count > 0 || results->failed || hasJapanese(app->query))
+    int count = 0;
+    while (count < results->count && results->rows[count].hit.match != KD_MATCH_NAME)
+        count++;  // The names come after the words.
+    return count;
+}
+
+// A text just typed with no answers one way is looked for the other: "house" isn't romaji of a word. "rose" may be
+// romaji of a name: with no words, the meaning is looked for too, and the names kept for then.
+static bool tryOtherWay(App *app, KdResults *results)
+{
+    if (!app->search_is_first || wordCount(results) > 0 || results->failed || hasJapanese(app->query))
         return false;
     app->search_is_first = false;
     if (app->ask == KD_ASK_JAPANESE)
@@ -76,6 +87,11 @@ static bool tryOtherWay(App *app, const KdResults *results)
     else
         return false;
     ask(app);
+    if (results->count > 0) {
+        app->names_only = results;
+        return true;
+    }
+    kdResultsFree(results);
     return true;
 }
 
@@ -84,10 +100,20 @@ void appTakeResults(App *app)
     KdResults *results = app->worker ? kdWorkerTakeResults(app->worker) : NULL;
     if (!results)
         return;
-    if (results->ticket != app->search_ticket || tryOtherWay(app, results)) {
+    if (results->ticket != app->search_ticket) {
         kdResultsFree(results);
         return;
     }
+    if (tryOtherWay(app, results))
+        return;  // It took results.
+    if (results->count == 0 && !results->failed && app->names_only) {
+        kdResultsFree(results);
+        results = app->names_only;  // Nothing the other way: the names, and the way they were found.
+        app->ask = KD_ASK_JAPANESE;
+    } else {
+        kdResultsFree(app->names_only);
+    }
+    app->names_only = NULL;
     app->searching = false;
     kdResultsFree(app->results);
     app->results = results;

@@ -636,8 +636,8 @@ JLPT-Stufen sind Schätzungen (es gibt keine offiziellen Listen): Jonathan Walle
 JLPT N%d (estimate)
 JLPT N%d (geschätzt)
 
-JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
-JMdict, KANJIDIC2 und RADKFILE/KRADFILE sind Eigentum der Electronic Dictionary Research and Development Group und werden gemäß der Lizenz der Gruppe genutzt (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
+JMdict, JMnedict, KANJIDIC2 und RADKFILE/KRADFILE sind Eigentum der Electronic Dictionary Research and Development Group und werden gemäß der Lizenz der Gruppe genutzt (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html
 
 jocular
 scherzhaft
@@ -1439,3 +1439,21 @@ The deck for KaiCards and Anki couldn't be written on the SD card.
 Der Stapel für KaiCards und Anki konnte nicht auf die SD-Karte geschrieben werden.
 %d favorites saved for KaiCards and Anki in %s.
 %d Favoriten für KaiCards und Anki gespeichert in %s.
+
+Name
+Name
+
+female given name
+weiblicher Vorname
+
+male given name
+männlicher Vorname
+
+Proper names
+Eigennamen
+
+Names of people and places (JMnedict), shown after the words when you search. Optional.
+Namen von Personen und Orten (JMnedict), bei der Suche nach den Wörtern gezeigt. Optional.
+
+[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Was es ist  [RS] Seite  [Y] Suchen  [L][R] Sprache  [ZL][ZR] Tabs  [+] Menü

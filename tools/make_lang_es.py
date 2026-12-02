@@ -160,9 +160,9 @@ PAIRS = {
     "In names": "En nombres",
     "Japanese": "Japonés",
     "Japanese, romaji or a meaning": "Japonés, romaji o un significado",
-    "JMdict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, "
+    "JMdict, JMnedict, KANJIDIC2 and RADKFILE/KRADFILE are the property of the Electronic Dictionary Research and Development Group, "
     "and are used in conformance with the Group's licence (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html":
-        "JMdict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan "
+        "JMdict, JMnedict, KANJIDIC2 y RADKFILE/KRADFILE son propiedad del Electronic Dictionary Research and Development Group y se usan "
         "conforme a la licencia del grupo (CC BY-SA 4.0): www.edrdg.org/edrdg/licence.html",
     "KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba has them.":
         "El idioma de KaiJisho. Los significados quedan en inglés; las oraciones de ejemplo lo usan cuando Tatoeba las tiene.",
@@ -310,6 +310,18 @@ PAIRS = {
         "No se instaló: A lo intenta de nuevo",
     "Save them for Anki":
         "Guardarlos para Anki",
+    "Name":
+        "Nombre",
+    "female given name":
+        "nombre de pila femenino",
+    "male given name":
+        "nombre de pila masculino",
+    "[A] What it is  [RS] Page  [Y] Search  [L][R] Language  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Qué es  [RS] Página  [Y] Buscar  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú",
+    "Proper names":
+        "Nombres propios",
+    "Names of people and places (JMnedict), shown after the words when you search. Optional.":
+        "Nombres de personas y lugares (JMnedict), mostrados tras las palabras al buscar. Opcional.",
     "Save them as a deck (.apkg)":
         "Guardarlos como mazo (.apkg)",
     "The deck for KaiCards and Anki couldn't be written on the SD card.":
