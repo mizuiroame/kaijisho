@@ -16,8 +16,8 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
 - **Conjugated words** lead to their dictionary form, with the steps between: 食べさせられた is 食べる, causative, passive, past.
 - **Words**: every form and reading with its marks, the meanings with their parts of speech, fields and notes, references
   to other words, and example sentences, each with its author.
-- **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading, with meanings, readings, school grade and frequency, their strokes drawn
-  one by one, and the words written with them.
+- **Kanji** by writing them (with a finger, or the left stick as a pen), by their components or by a reading,
+  with meanings, readings, school grade and frequency, their strokes drawn one by one, and the words written with them.
 - **JLPT levels** (N5 to N1) of words and kanji, as estimates: there have been no official lists since 2010.
 - **Favorites and history**, kept on the SD card.
 - English and Spanish (the app; meanings are in English), by buttons and by touch, 1080p and sharper on a 4K TV.
@@ -37,9 +37,11 @@ It's an app of its own, without network: nothing you look up leaves the console.
 From the [latest release](https://github.com/mizuiroame/kaijisho/releases/latest):
 
 1. Copy `KaiJisho.nro` to `sdmc:/switch/kaijisho/`.
-2. Unzip `kaijisho-data-DATE.zip` into `sdmc:/switch/`, so that the files are in `sdmc:/switch/kaijisho/data/`:
+2. Unzip `kaijisho-data2-DATE.zip` into `sdmc:/switch/`, so that the files are in `sdmc:/switch/kaijisho/data/`:
    `kd2-core-DATE.db` (the dictionary) and `kd2-examples-DATE.db` (the example sentences; it works without it).
 3. Open KaiJisho from hbmenu. Y opens the keyboard.
+
+From 0.1.0: replace the `.nro` and unzip the new data, which 0.2.0 needs. The old `kd-*.db` files can then be deleted.
 
 The `data` folder is always next to `config`, in the app's own folder: with the `.nro` in `sdmc:/brewstore/apps/kaijisho/`
 it's `sdmc:/brewstore/apps/kaijisho/data/`. Settings > Data says which one, and what's in it. Don't take the microSD card
