@@ -151,6 +151,13 @@ def write_sources(folder: Path) -> None:
     put("tatoeba_spa/spa_sentences_detailed.tsv.bz2", "21\tspa\tComí una manzana.\tdea\t\\N\t\\N\n", bz2.open)
     put("tatoeba_jpn_eng/jpn-eng_links.tsv.bz2", "1\t11\n1\t12\n", bz2.open)
     put("tatoeba_jpn_spa/jpn-spa_links.tsv.bz2", "1\t21\n", bz2.open)
+    # German: two, the oldest with an author is taken; French: only one without an author; the rest: none.
+    sentences = {"deu": "31\tdeu\tIch aß einen Apfel.\tema\t\\N\t\\N\n32\tdeu\tIch habe einen Apfel gegessen.\tfin\t\\N\t\\N\n",
+                 "fra": "41\tfra\tJ'ai mangé une pomme.\t\\N\t\\N\t\\N\n"}
+    links = {"deu": "1\t32\n1\t31\n", "fra": "1\t41\n"}
+    for code in ("deu", "fra", "ita", "por", "kor", "cmn"):
+        put(f"tatoeba_{code}/{code}_sentences_detailed.tsv.bz2", sentences.get(code, ""), bz2.open)
+        put(f"tatoeba_jpn_{code}/jpn-{code}_links.tsv.bz2", links.get(code, ""), bz2.open)
 
 
 def main() -> None:

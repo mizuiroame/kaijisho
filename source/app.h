@@ -194,7 +194,6 @@ void appStartSearch(App *app, const char *query, KdAsk ask);
 void appTypeSearch(App *app);
 void appSetAsk(App *app, KdAsk ask);
 void appTakeResults(App *app);
-bool appHasSpanish(const App *app);
 
 // app_page.c: a word's and a kanji's pages.
 void appOpenWord(App *app, int entry);
@@ -207,6 +206,8 @@ void appOpenLink(App *app, int link);
 void appStep(App *app, int by);  // The next or previous word of the list it was opened from.
 void appPageFavorite(App *app);
 void appReplayStrokes(App *app);
+// Asks again for the word shown (its examples are in the language in use).
+void appPageReload(App *app);
 
 // app_kanji.c: the Kanji tab.
 void appKanjiEnter(App *app);

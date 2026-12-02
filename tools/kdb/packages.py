@@ -41,6 +41,7 @@ EXAMPLES_SCHEMA = (
     "CREATE TABLE example(id INTEGER PRIMARY KEY, body BLOB)",
     "CREATE TABLE example_entry(entry INTEGER, sense INTEGER, example INTEGER, word TEXT, "
     "PRIMARY KEY(entry, sense, example)) WITHOUT ROWID",
+    "CREATE TABLE translation(example INTEGER, lang TEXT, body BLOB, PRIMARY KEY(example, lang)) WITHOUT ROWID",
 )
 SPANISH_SCHEMA = (
     "CREATE TABLE entry(id INTEGER PRIMARY KEY, rank INTEGER, body BLOB)",
@@ -177,15 +178,19 @@ def build_examples(sources: Path, out: Path, meta: dict, log: Log) -> None:
     links = [(e["id"], s, x) for e in words.entries() for s, sense in enumerate(e["senses"]) for x in sense["examples"]]
     corpus = examples.read_corpus(sources, {x["id"] for _, _, x in links})
     stats: Counter = Counter()
-    used, rows = {}, {}
+    used, rows, others = {}, {}, {}
     for entry, sense, example in links:
         resolved = examples.resolve(example, corpus, stats)
         if resolved:
+            if example["id"] not in used:
+                others[example["id"]] = examples.translations(resolved[0], corpus, stats)
             used[example["id"]] = resolved
             rows[entry, sense, example["id"]] = example["word"]
     meta = {**meta, "package": "examples", "jmdict_date": words.date, "examples": len(used)}
     db = Database(out, EXAMPLES_SCHEMA)
     _bodies("example", db, [(i, _pack_example(used[i])) for i in sorted(used)], meta, "example")
+    _bodies("translation", db, [(i, lang, _pack_example((s,))) for i in sorted(others)
+                                for lang, s in sorted(others[i].items())], meta, "translation")
     db.rows("example_entry", sorted((*key, word) for key, word in rows.items()))
     db.finish(meta)
     log("examples in JMdict", len(links))

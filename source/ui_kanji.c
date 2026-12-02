@@ -136,11 +136,6 @@ static void drawAboutKanji(App *app)
     joinTexts(&page->kanji.meanings, ", ", text, sizeof(text));
     uiFlowText(&f, FONT_BOLD, 25, text, COLOR_TEXT);
     uiFlowNewLine(&f);
-    if (app->prefs.show_spanish && page->spanish.sense_count) {
-        kdEntrySummary(&page->spanish, text, sizeof(text));
-        uiFlowText(&f, FONT_REGULAR, 20, text, COLOR_DIM);
-        uiFlowNewLine(&f);
-    }
     drawFacts(&page->kanji, app->prefs.show_jlpt, &f);
     joinTexts(&page->kanji.on, "\xE3\x80\x81", text, sizeof(text));
     drawLine(&f, T("On'yomi"), text, 22, COLOR_ACCENT);

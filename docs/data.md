@@ -11,8 +11,8 @@ official sources. Each download goes to a folder of its own, `data/dl/<folder>/`
 | `kanjidic2` | `kanjidic2.xml.gz` | the same |
 | `kradzip` | `kradzip.zip` | the same |
 | `kanjivg` | `kanjivg.xml.gz` | a release of https://github.com/KanjiVG/kanjivg |
-| `tatoeba_jpn`, `tatoeba_eng`, `tatoeba_spa` | `*_sentences_detailed.tsv.bz2` | https://downloads.tatoeba.org/exports/per_language/ |
-| `tatoeba_jpn_eng`, `tatoeba_jpn_spa` | `jpn-*_links.tsv.bz2` | the same |
+| `tatoeba_jpn`, `tatoeba_eng`, `tatoeba_spa`, `tatoeba_deu`, `tatoeba_fra`, `tatoeba_ita`, `tatoeba_por`, `tatoeba_kor`, `tatoeba_cmn` | `*_sentences_detailed.tsv.bz2` | https://downloads.tatoeba.org/exports/per_language/ (`<lang>/<lang>_sentences_detailed.tsv.bz2`) |
+| `tatoeba_jpn_eng`, `tatoeba_jpn_spa`, `tatoeba_jpn_deu`, `tatoeba_jpn_fra`, `tatoeba_jpn_ita`, `tatoeba_jpn_por`, `tatoeba_jpn_kor`, `tatoeba_jpn_cmn` | `jpn-*_links.tsv.bz2` | the same (`jpn/jpn-<lang>_links.tsv.bz2`) |
 | `jlpt_words` | `n1.csv` to `n5.csv` | `original_data/` of https://github.com/stephenmk/yomitan-jlpt-vocab (commit b062d4e) |
 | `waller_kanji` | `kanji-eng-n1.json` to `kanji-eng-n5.json` | `sources/waller/` of https://github.com/evanclan/OpenJLPT (commit 0d1d341) |
 | `licenses` | `CC-BY-SA-4.0.txt`, `CC-BY-SA-3.0.txt`, `CC-BY-2.0-FR.html` (only for a release) | https://creativecommons.org/licenses/ (`by-sa/4.0/legalcode.txt`, `by-sa/3.0/legalcode.txt`, `by/2.0/fr/legalcode.fr`) |
@@ -50,8 +50,17 @@ dictionaries.
   come from the best to the worst and reading nothing else.
 - `kanji`, `kanji_reading`, `kanji_word`, `component`, `strokes` (KanjiVG's curves, in hundredths of its unit).
 
-`kd2-examples-DATE.db`: `example` (Japanese, English and Spanish, each with its Tatoeba number and author) and
-`example_entry` (which word and sense). A sentence without a known author is left out.
+`kd2-examples-DATE.db`: `example` (Japanese, English and Spanish, each with its Tatoeba number and author),
+`example_entry` (which word and sense) and `translation` (the same sentence in German, French, Italian, Portuguese,
+Korean and Chinese, by the app's language id, `de` to `zh`; packed with a dictionary of its own, `zdict_translation`).
+A sentence without a known author is left out; of several translations, the oldest on Tatoeba with an author is kept.
+The app shows the translation in its own language, or the English one when Tatoeba has none. KaiJisho 0.2.0 doesn't
+look at `translation`, so a file with it still works there, and 0.3.0 reads 0.2.0's file (English and Spanish only).
+Tatoeba's Chinese (`cmn`) is in simplified and traditional characters, as each author wrote it.
+
+With the sources of 2026-12-01 (Tatoeba's languages besides Japanese and English downloaded the same day): 9,233
+sentences in 11,702 examples; English for 7,718 of them, Spanish 1,317, German 1,990, French 1,841, Chinese 614, Italian
+220, Portuguese 218 and Korean 86. The file grew from 1,163,264 to 1,523,712 bytes.
 
 `kd2-spanish-DATE.db`: Spanish glosses of JMdict and meanings of KANJIDIC2. **Not for distribution** (docs/legal.md).
 

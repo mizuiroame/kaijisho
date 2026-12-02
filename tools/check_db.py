@@ -5,7 +5,7 @@
     python3 -I tools/check_db.py data/dl data/out/kd2-PACKAGE-DATE.db
 
 Core: every entry, form, gloss, kanji and stroke, and the English index for a sample of words.
-Spanish: every gloss. Examples: every sentence, author and link."""
+Spanish: every gloss. Examples: every sentence, author and link, and every translation's link."""
 import bz2
 import gzip
 import json
@@ -377,6 +377,20 @@ def check_examples(db: sqlite3.Connection, sources: Path, fails: Failures) -> No
             if sentence[0]:
                 stored[lang][sentence[0]] = sentence[1:]
         texts[number] = stored["jpn"][number][0]
+    others = Bodies(db, "translation")
+    codes = {"de": "deu", "fr": "fra", "it": "ita", "pt": "por", "ko": "kor", "zh": "cmn"}
+    stored.update({code: {} for code in codes.values()})
+    linked: dict[str, set[tuple[int, int]]] = defaultdict(set)
+    for number, lang, blob in db.execute("SELECT example, lang, body FROM translation"):
+        r = others.read(blob)
+        sentence = (r.num(), r.text(), r.text())
+        fails.check(number in texts and lang in codes and sentence[0] > 0, "translation", number, lang)
+        stored[codes[lang]][sentence[0]] = sentence[1:]
+        linked[codes[lang]].add((number, sentence[0]))
+    for code, pairs in linked.items():
+        with bz2.open(sources / f"tatoeba_jpn_{code}/jpn-{code}_links.tsv.bz2", "rt", encoding="utf-8") as f:
+            known = {tuple(map(int, line.split("\t"))) for line in f}
+        fails.check(pairs <= known, "translation links", code)
     for lang, wanted in stored.items():
         with bz2.open(sources / f"tatoeba_{lang}/{lang}_sentences_detailed.tsv.bz2", "rt", encoding="utf-8") as f:
             found = {int(x[0]): (x[2], x[3]) for x in (line.rstrip("\n").split("\t") for line in f)

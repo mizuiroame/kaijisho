@@ -94,13 +94,23 @@ static void testExamplesAndSpanish(void)
 {
     KdDb *examples = openDb(EXAMPLES, KD_PACKAGE_EXAMPLES), *spanish = openDb(SPANISH, KD_PACKAGE_SPANISH);
     KdExamples x;
-    CHECK(kdExamplesLoad(examples, 1000, &x) && x.count == 1);  // One has no author, another is gone.
+    CHECK(kdExamplesLoad(examples, 1000, "en", &x) && x.count == 1);  // One has no author, another is gone.
     CHECK(strcmp(x.items[0].word, "食べた") == 0 && x.items[0].sense == 0);
     CHECK(x.items[0].japanese.id == 1 && strcmp(x.items[0].japanese.author, "ann") == 0);
     CHECK(x.items[0].english.id == 12 && strcmp(x.items[0].english.author, "cid") == 0);
     CHECK(x.items[0].spanish.id == 21 && strcmp(x.items[0].spanish.text, "Comí una manzana.") == 0);
+    CHECK(x.items[0].local.id == 0 && x.items[0].local.text[0] == 0);  // English: no other one.
     kdExamplesFree(&x);
-    CHECK(kdExamplesLoad(examples, 1010, &x) && x.count == 0);
+    CHECK(kdExamplesLoad(examples, 1000, "es", &x) && x.items[0].local.id == 21);
+    kdExamplesFree(&x);
+    CHECK(kdExamplesLoad(examples, 1000, "de", &x) && x.items[0].local.id == 31);  // The oldest with an author.
+    CHECK(strcmp(x.items[0].local.text, "Ich aß einen Apfel.") == 0 && strcmp(x.items[0].local.author, "ema") == 0);
+    kdExamplesFree(&x);
+    CHECK(kdExamplesLoad(examples, 1000, "fr", &x) && x.items[0].local.id == 0);  // Its only one has no author.
+    kdExamplesFree(&x);
+    CHECK(kdExamplesLoad(examples, 1000, "it.txt", &x) && x.items[0].local.id == 0 && x.count == 1);
+    kdExamplesFree(&x);
+    CHECK(kdExamplesLoad(examples, 1010, "de", &x) && x.count == 0);
     kdExamplesFree(&x);
     KdEntry entry;
     CHECK(kdEntryLoadSpanish(spanish, 1000, &entry) && entry.sense_count == 1 && entry.senses[0].gloss_count == 2);
@@ -315,15 +325,16 @@ static void testWorkerRequests(KdWorker *w)
     r = waitResults(w);
     CHECK(r && r->count == 1 && strcmp(r->rows[0].head, "コーヒー") == 0 && strcmp(r->rows[0].reading, "珈琲") == 0);
     kdResultsFree(r);
-    ticket = kdWorkerDetail(w, 1000);
+    ticket = kdWorkerDetail(w, 1000, "de");
     KdDetail *d = NULL;
     for (int i = 0; i < 5000 && !(d = kdWorkerTakeDetail(w)); i++)
         pause1ms();
-    CHECK(d && d->ticket == ticket && d->found && d->spanish.sense_count == 1 && d->examples.count == 1);
+    CHECK(d && d->ticket == ticket && d->found && d->spanish.sense_count == 1 && d->examples.count == 1 &&
+          d->examples.items[0].local.id == 31);
     kdDetailFree(d);
     for (int i = 0; i < 500; i++) {  // Only the last one is answered.
         ticket = kdWorkerSearch(w, i % 3 ? KD_ASK_JAPANESE : KD_ASK_ENGLISH, i % 2 ? "は" : "hashi");
-        kdWorkerDetail(w, 1000 + i % 12 * 10);
+        kdWorkerDetail(w, 1000 + i % 12 * 10, "en");
         if (i % 5 == 0)
             pause1ms();
     }

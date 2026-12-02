@@ -27,11 +27,12 @@ struct KdDb {
     uint8_t *record;
     bool (*stop)(void *data);
     void *stop_data;
+    bool translations;
 };
 
 static const char *const PACKAGE_NAMES[KD_PACKAGES] = {"core", "examples", "spanish"};
 static const char *const RECORD_NAMES[KD_RECORDS] = {"zdict_entry", "zdict_kanji", "zdict_strokes", "zdict_example",
-                                                     "zdict_kanji_es"};
+                                                     "zdict_kanji_es", "zdict_translation"};
 static const char *const CACHE_PRAGMA[KD_PACKAGES] = {"PRAGMA cache_size=-8192", "PRAGMA cache_size=-512",
                                                       "PRAGMA cache_size=-1024"};
 
@@ -49,9 +50,10 @@ static const char *const SQL[KD_SQLS] = {
     [KD_SQL_COMPONENTS] = "SELECT part, shape, strokes, members FROM component ORDER BY id",
     [KD_SQL_STROKES] = "SELECT body FROM strokes WHERE cp=?1",
     [KD_SQL_STROKES_ALL] = "SELECT cp, body FROM strokes ORDER BY cp",
-    [KD_SQL_EXAMPLES] = "SELECT l.sense, l.word, e.body FROM example_entry l JOIN example e ON e.id=l.example "
+    [KD_SQL_EXAMPLES] = "SELECT l.sense, l.word, e.body, l.example FROM example_entry l JOIN example e ON e.id=l.example "
                         "WHERE l.entry=?1 ORDER BY l.sense, l.example LIMIT ?2",
     [KD_SQL_KANJI_ES] = "SELECT body FROM kanji_es WHERE cp=?1",
+    [KD_SQL_TRANSLATION] = "SELECT body FROM translation WHERE example=?1 AND lang=?2",
 };
 
 static const char *glossSql(KdPackage package)
@@ -168,6 +170,9 @@ static KdDbStatus check(KdDb *db)
     for (int i = 0; i < KD_RECORDS; i++)
         if ((RECORDS_OF[db->package] & 1u << i) && !withMeta(db, RECORD_NAMES[i], useDict, i))
             return KD_DB_DAMAGED;
+    // Only in the examples of KaiJisho 0.3.0 and later; without them, English and Spanish are still there.
+    db->translations = db->package == KD_PACKAGE_EXAMPLES &&
+                       withMeta(db, RECORD_NAMES[KD_RECORD_TRANSLATION], useDict, KD_RECORD_TRANSLATION);
     return db->package != KD_PACKAGE_CORE || loadTags(db) ? KD_DB_OK : KD_DB_DAMAGED;
 }
 
@@ -216,6 +221,11 @@ KdPackage kdDbPackage(const KdDb *db)
 const char *kdDbDate(const KdDb *db)
 {
     return db->date;
+}
+
+bool kdDbHasTranslations(const KdDb *db)
+{
+    return db->translations;
 }
 
 const KdTag *kdDbTag(const KdDb *db, uint32_t id)

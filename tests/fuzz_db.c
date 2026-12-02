@@ -83,7 +83,7 @@ static void use(KdDb *db, KdPackage package, KdSearch *s)
     if (package == KD_PACKAGE_CORE)
         useCore(db, s);
     KdExamples x;
-    if (package == KD_PACKAGE_EXAMPLES && kdExamplesLoad(db, 1000, &x))
+    if (package == KD_PACKAGE_EXAMPLES && kdExamplesLoad(db, 1000, "de", &x))
         kdExamplesFree(&x);
     KdEntry e;
     if (package == KD_PACKAGE_SPANISH && kdEntryLoadSpanish(db, 1000, &e))

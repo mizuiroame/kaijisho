@@ -199,7 +199,31 @@ static KdSentence readSentence(KdReader *r)
     return s;
 }
 
-static bool readExample(KdDb *db, sqlite3_stmt *stmt, KdArena *arena, KdExample *out)
+// The example's sentence in lang, from the translation table. Empty if there's none; false if it's damaged.
+static bool readLocal(KdDb *db, int example, const char *lang, KdArena *arena, KdSentence *out)
+{
+    *out = (KdSentence){0, "", ""};
+    sqlite3_stmt *stmt = kdDbHasTranslations(db) ? kdDbStatement(db, KD_SQL_TRANSLATION) : NULL;
+    if (!stmt)
+        return true;
+    sqlite3_bind_int(stmt, 1, example);
+    sqlite3_bind_text(stmt, 2, lang, -1, SQLITE_STATIC);
+    const uint8_t *bytes = NULL;
+    size_t size = 0;
+    bool good = true;
+    if (sqlite3_step(stmt) == SQLITE_ROW) {
+        good = kdDbUnpack(db, KD_RECORD_TRANSLATION, stmt, 0, &bytes, &size);
+        KdReader r = {.at = bytes, .end = bytes + size, .arena = arena, .bad = !good};
+        KdSentence s = readSentence(&r);
+        good = kdReadFinished(&r);
+        if (good)
+            *out = s;
+    }
+    sqlite3_reset(stmt);
+    return good;
+}
+
+static bool readExample(KdDb *db, sqlite3_stmt *stmt, const char *lang, KdArena *arena, KdExample *out)
 {
     const char *word = (const char *)sqlite3_column_text(stmt, 1);
     int word_size = sqlite3_column_bytes(stmt, 1);
@@ -215,10 +239,17 @@ static bool readExample(KdDb *db, sqlite3_stmt *stmt, KdArena *arena, KdExample 
     out->japanese = readSentence(&r);
     out->english = readSentence(&r);
     out->spanish = readSentence(&r);
-    return kdReadFinished(&r);
+    out->local = (KdSentence){0, "", ""};
+    if (!kdReadFinished(&r))
+        return false;
+    if (!strcmp(lang, "es"))
+        out->local = out->spanish;  // Kept in the example's own record, as 0.2.0 reads it.
+    else if (lang[0] && strcmp(lang, "en") != 0)
+        return readLocal(db, sqlite3_column_int(stmt, 3), lang, arena, &out->local);
+    return true;
 }
 
-bool kdExamplesLoad(KdDb *examples, int entry, KdExamples *out)
+bool kdExamplesLoad(KdDb *examples, int entry, const char *lang, KdExamples *out)
 {
     memset(out, 0, sizeof(*out));
     sqlite3_stmt *stmt = kdDbStatement(examples, KD_SQL_EXAMPLES);
@@ -233,7 +264,7 @@ bool kdExamplesLoad(KdDb *examples, int entry, KdExamples *out)
     int step;
     bool good = true;
     while (good && (step = sqlite3_step(stmt)) == SQLITE_ROW && out->count < KD_EXAMPLES_MAX)
-        good = readExample(examples, stmt, out->arena, &items[out->count++]);
+        good = readExample(examples, stmt, lang ? lang : "", out->arena, &items[out->count++]);
     sqlite3_reset(stmt);
     out->items = items;
     if (good && step == SQLITE_DONE)

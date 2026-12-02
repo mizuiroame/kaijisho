@@ -19,12 +19,19 @@ class Sentence(NamedTuple):
     author: str  # "" when the sentence has no owner on Tatoeba.
 
 
+# The other translations, by the app's language id and Tatoeba's code. Spanish goes in the example's own record
+# (KaiJisho 0.2.0 reads it there); the rest in a table of their own, which older versions don't look at.
+TRANSLATIONS = {"de": "deu", "fr": "fra", "it": "ita", "pt": "por", "ko": "kor", "zh": "cmn"}
+
+
 class Corpus(NamedTuple):
     japanese: dict[int, Sentence]
     english: dict[int, Sentence]
     spanish: dict[int, Sentence]
     to_english: dict[int, list[int]]
     to_spanish: dict[int, list[int]]
+    others: dict[str, dict[int, Sentence]] = {}  # By TRANSLATIONS' key.
+    to_others: dict[str, dict[int, list[int]]] = {}
 
 
 def read_sentences(path: Path, wanted: set[int]) -> dict[int, Sentence]:
@@ -53,11 +60,16 @@ def read_links(path: Path, wanted: set[int]) -> dict[int, list[int]]:
 def read_corpus(folder: Path, wanted: set[int]) -> Corpus:
     to_english = read_links(folder / "tatoeba_jpn_eng/jpn-eng_links.tsv.bz2", wanted)
     to_spanish = read_links(folder / "tatoeba_jpn_spa/jpn-spa_links.tsv.bz2", wanted)
+    others, to_others = {}, {}
+    for lang, code in TRANSLATIONS.items():
+        to_others[lang] = read_links(folder / f"tatoeba_jpn_{code}/jpn-{code}_links.tsv.bz2", wanted)
+        others[lang] = read_sentences(folder / f"tatoeba_{code}/{code}_sentences_detailed.tsv.bz2",
+                                      set().union(*to_others[lang].values()))
     return Corpus(
         read_sentences(folder / "tatoeba_jpn/jpn_sentences_detailed.tsv.bz2", wanted),
         read_sentences(folder / "tatoeba_eng/eng_sentences_detailed.tsv.bz2", set().union(*to_english.values())),
         read_sentences(folder / "tatoeba_spa/spa_sentences_detailed.tsv.bz2", set().union(*to_spanish.values())),
-        to_english, to_spanish)
+        to_english, to_spanish, others, to_others)
 
 
 def _with_author(ids: Iterable[int], sentences: dict[int, Sentence]) -> list[Sentence]:
@@ -88,3 +100,14 @@ def resolve(example: dict, corpus: Corpus, stats: Counter) -> tuple[Sentence, Se
           "another English translation" if english else "no English with author"] += 1
     stats["with Spanish"] += spanish is not None
     return japanese, english, spanish
+
+
+def translations(japanese: Sentence, corpus: Corpus, stats: Counter) -> dict[str, Sentence]:
+    """The sentence in the other languages that have it, each with its author (the oldest on Tatoeba)."""
+    out = {}
+    for lang in TRANSLATIONS:
+        found = _pick(_with_author(corpus.to_others.get(lang, {}).get(japanese.id, []), corpus.others.get(lang, {})), "")
+        if found:
+            out[lang] = found
+            stats[f"with {TRANSLATIONS[lang]}"] += 1
+    return out

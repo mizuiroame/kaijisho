@@ -41,7 +41,8 @@ The databases are separate files, under **CC BY-SA 4.0**:
   'BY'" (http://www.tanos.co.uk/jlpt/sharing/, read in the Internet Archive). Words: matched with JMdict by
   yomitan-jlpt-vocab, CC BY-SA 4.0, https://github.com/stephenmk/yomitan-jlpt-vocab. Kanji: Waller's lists as they're
   kept, unchanged, by OpenJLPT, https://github.com/evanclan/OpenJLPT.
-- **Tatoeba**: example sentences, CC BY 2.0 FR, https://tatoeba.org, each with its author and number, which the app
+- **Tatoeba**: example sentences and their translations (English, Spanish, German, French, Italian, Portuguese,
+  Korean, Chinese), CC BY 2.0 FR, https://tatoeba.org, each with its author and number, which the app
   must show with it. Which word each belongs to comes from JMdict's example file.
 
 Each database says this in its `meta` table (`license`), the app in Settings > About > Sources, and the zip of a
@@ -49,8 +50,11 @@ release has the full texts (`tools/make_release.py`): CC BY-SA 4.0, CC BY-SA 3.0
 
 EDRDG's licence asks for a procedure to update the data: see "The data, and keeping it up to date" in the README.
 
-## Spanish
+## Meanings in other languages
 
-JMdict's Spanish glosses come from other compilers (EDRDG: "covered by separate copyright held by the compilers"). No
-permission for an app is written anywhere we know, so they are in a package of their own that is **not published**
-until it is clear. The same goes for KANJIDIC2's Spanish meanings. The Spanish sentences of the examples are Tatoeba's.
+The meanings are in English only. JMdict's glosses in other languages (of KaiJisho's languages: German, French and
+Spanish) and KANJIDIC2's meanings in French, Spanish and Portuguese come from other compilers (EDRDG: "covered by
+separate copyright held by the compilers"). No permission for an app is written anywhere we know, so none is published
+or shown. `tools/build_db.py` can still make a Spanish package for a local test (`kd2-spanish-DATE.db`, marked "NOT
+FOR DISTRIBUTION"); the app doesn't open it. The example sentences in other languages are Tatoeba's, under its own
+license (above).

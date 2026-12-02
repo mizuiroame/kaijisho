@@ -72,6 +72,7 @@ typedef struct {
     int sense;
     const char *word;  // As it is in the sentence.
     KdSentence japanese, english, spanish;
+    KdSentence local;  // In the language asked for (Spanish too), if Tatoeba has it with an author; else empty.
 } KdExample;
 
 typedef struct {
@@ -86,7 +87,8 @@ bool kdEntryLoad(KdDb *core, int id, KdEntry *entry);
 bool kdEntryLoadSpanish(KdDb *spanish, int id, KdEntry *entry);
 void kdEntryFree(KdEntry *entry);
 
-bool kdExamplesLoad(KdDb *examples, int entry, KdExamples *out);
+// lang: the app's language ("de", "es", "zh"...), for each example's local sentence; "" or "en" for none.
+bool kdExamplesLoad(KdDb *examples, int entry, const char *lang, KdExamples *out);
 void kdExamplesFree(KdExamples *examples);
 
 // Whether the word is best written in kana, and what to show first: its first kanji form that isn't

@@ -33,12 +33,18 @@ static void show(App *app)
     if (place->view == VIEW_WORD) {
         kdDetailFree(app->detail);
         app->detail = NULL;
-        app->detail_ticket = app->worker ? kdWorkerDetail(app->worker, place->id) : 0;
+        app->detail_ticket = app->worker ? kdWorkerDetail(app->worker, place->id, app->prefs.language) : 0;
     } else {
         kdKanjiPageFree(app->kanji);
         app->kanji = NULL;
         app->kanji_ticket = app->worker ? kdWorkerKanji(app->worker, (uint32_t)place->id) : 0;
     }
+}
+
+void appPageReload(App *app)
+{
+    if (app->view == VIEW_WORD)
+        show(app);
 }
 
 static void push(App *app, View view, int id)

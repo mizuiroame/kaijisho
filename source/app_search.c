@@ -8,11 +8,6 @@
 #include "kd_text.h"
 #include "lang.h"
 
-bool appHasSpanish(const App *app)
-{
-    return app->opened && app->status[KD_PACKAGE_SPANISH] == KD_DB_OK && app->prefs.show_spanish;
-}
-
 static bool hasJapanese(const char *text)
 {
     size_t size = strlen(text);
@@ -61,7 +56,7 @@ void appTypeSearch(App *app)
 
 void appSetAsk(App *app, KdAsk way)
 {
-    if (way == app->ask || (way == KD_ASK_SPANISH && !appHasSpanish(app)))
+    if (way == app->ask || (way != KD_ASK_JAPANESE && way != KD_ASK_ENGLISH))
         return;
     app->ask = way;
     app->search_is_first = false;

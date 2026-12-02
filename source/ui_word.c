@@ -183,12 +183,18 @@ static void drawSentence(Page *p, const KdSentence *s, int px, Color color)
     uiFlowNewLine(&p->flow);
 }
 
-// CC BY: who wrote each sentence, and its number on Tatoeba.
+// The translation shown: in the app's language when Tatoeba has it, else English.
+static const KdSentence *translationOf(const KdExample *x)
+{
+    return x->local.text[0] ? &x->local : &x->english;
+}
+
+// CC BY: who wrote each sentence shown, and its number on Tatoeba.
 static void drawAuthors(Page *p, const KdExample *x)
 {
-    const KdSentence *all[] = {&x->japanese, &x->english, &x->spanish};
+    const KdSentence *all[] = {&x->japanese, translationOf(x)};
     char text[400] = "Tatoeba ";
-    for (size_t i = 0; i < 3; i++)
+    for (size_t i = 0; i < 2; i++)
         if (all[i]->text[0] && strlen(text) < 280)
             snprintf(text + strlen(text), sizeof(text) - strlen(text), "%s#%d %s", i ? ", " : "", all[i]->id,
                      all[i]->author);
@@ -207,8 +213,7 @@ static void drawExamples(Page *p, int sense)
         p->flow.left += 16;
         p->flow.x = p->flow.left;
         drawSentence(p, &all->items[i].japanese, p->px, COLOR_TEXT);
-        drawSentence(p, &all->items[i].english, p->px - 3, COLOR_DIM);
-        drawSentence(p, &all->items[i].spanish, p->px - 3, COLOR_DIM);
+        drawSentence(p, translationOf(&all->items[i]), p->px - 3, COLOR_DIM);
         drawAuthors(p, &all->items[i]);
         p->flow.y -= p->flow.line_h;  // The next piece begins a line of its own.
         p->flow.left -= 16;
@@ -245,20 +250,6 @@ static void drawSense(Page *p, int index)
     p->flow.y += 14;
 }
 
-static void drawSpanish(Page *p)
-{
-    const KdEntry *spanish = &p->app->detail->spanish;
-    if (!p->app->prefs.show_spanish || spanish->sense_count == 0)
-        return;
-    uiFlowTag(&p->flow, T("Spanish"), COLOR_SURFACE_HI, COLOR_TEXT);
-    uiFlowNewLine(&p->flow);
-    for (int i = 0; i < spanish->sense_count; i++) {
-        uiFlowText(&p->flow, FONT_REGULAR, p->px, "\xE2\x80\xA2 ", COLOR_ACCENT);
-        drawGlosses(p, &spanish->senses[i]);
-        uiFlowNewLine(&p->flow);
-    }
-}
-
 static void drawRight(Page *p)
 {
     int top = PAGE_TOP, bottom = appListBottom();
@@ -269,7 +260,6 @@ static void drawRight(Page *p)
     uiHitClip(top, bottom);
     for (int i = 0; i < p->entry->sense_count; i++)
         drawSense(p, i);
-    drawSpanish(p);
     uiHitClip(-100000, 100000);
     p->app->page_height = p->flow.y + scroll - top + 20;
     uiDrawScrollBar(gfxLayoutWidth() - 16, top, bottom, scroll, p->app->page_height);

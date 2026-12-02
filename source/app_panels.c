@@ -18,7 +18,6 @@ enum {
     S_HISTORY,
     S_EXAMPLES,
     S_JLPT,
-    S_SPANISH,
     S_LANGUAGE,
     S_ACCENT,
     S_TEXT,
@@ -167,9 +166,6 @@ static int searchRows(const App *app, PanelRow *rows)
     setName(add(rows, &n, S_JLPT, ROW_STEP, N_("JLPT levels"),
                 N_("Estimates: there are no official lists. See About, Sources.")),
             onOff(p->show_jlpt));
-    if (app->status[KD_PACKAGE_SPANISH] == KD_DB_OK && app->opened)
-        setName(add(rows, &n, S_SPANISH, ROW_STEP, N_("Spanish meanings"), N_("Shown after the English ones.")),
-                onOff(p->show_spanish));
     return n;
 }
 
@@ -190,9 +186,9 @@ static int displayRows(const App *app, PanelRow *rows)
 
 static int dataRows(const App *app, PanelRow *rows)
 {
-    static const char *const LABELS[KD_PACKAGES] = {N_("Dictionary"), N_("Example sentences"), N_("Spanish meanings")};
+    static const char *const LABELS[] = {N_("Dictionary"), N_("Example sentences")};  // The Spanish package isn't used.
     int n = 0;
-    for (int i = 0; i < KD_PACKAGES; i++) {
+    for (int i = KD_PACKAGE_CORE; i <= KD_PACKAGE_EXAMPLES; i++) {
         PanelRow *r = add(rows, &n, S_INFO, ROW_INFO, LABELS[i],
                           N_("The file's date is that of the JMdict it was made from."));
         const KdDb *db = app->opened && app->worker ? kdWorkerDb(app->worker, (KdPackage)i) : NULL;
@@ -265,11 +261,6 @@ static void change(App *app, int id, int dir)
         case S_HISTORY: p->keep_history = !p->keep_history; break;
         case S_EXAMPLES: p->show_examples = !p->show_examples; break;
         case S_JLPT: p->show_jlpt = !p->show_jlpt; break;
-        case S_SPANISH:
-            p->show_spanish = !p->show_spanish;
-            if (!p->show_spanish && app->ask == KD_ASK_SPANISH)
-                appSetAsk(app, KD_ASK_ENGLISH);
-            break;
         case S_ACCENT:
             p->accent = wrap(p->accent, dir, THEME_ACCENT_COUNT);
             themeApply(p->accent);
@@ -312,6 +303,7 @@ void appPickChoose(App *app, int index)
     if (!languageUse(app->prefs.language))
         appNotice(app, NOTICE_ERROR, T("That language couldn't be read."));
     appSaveSettings(app);
+    appPageReload(app);
 }
 
 // --- Buttons ---

@@ -83,7 +83,8 @@ const KdDb *kdWorkerDb(KdWorker *worker, KdPackage package);
 
 // Each gives a ticket, that the answer has; an earlier one of its kind not answered yet is dropped.
 uint32_t kdWorkerSearch(KdWorker *worker, KdAsk ask, const char *text);
-uint32_t kdWorkerDetail(KdWorker *worker, int entry);
+// lang: the app's language, for the examples' sentences in it (kdExamplesLoad).
+uint32_t kdWorkerDetail(KdWorker *worker, int entry, const char *lang);
 uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp);
 uint32_t kdWorkerIndex(KdWorker *worker);
 uint32_t kdWorkerReading(KdWorker *worker, const char *text);  // Kanji by a reading in kana or romaji.

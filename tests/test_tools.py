@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 import pytest
+import zstandard
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tests")]
@@ -154,6 +155,18 @@ def test_examples_need_an_author() -> None:
     assert examples.resolve({**wanted, "id": 2}, corpus, Counter()) is None
     assert examples.resolve({**wanted, "id": 3}, corpus, Counter()) is None
     assert examples.resolve({**wanted, "word": "水"}, corpus, Counter()) is None
+
+
+def test_translations_need_an_author_and_the_oldest_wins(sources: Path, tmp_path: Path) -> None:
+    build_db.build("examples", sources, tmp_path, "{}")
+    db = sqlite3.connect(tmp_path / "kd2-examples-20261201.db")
+    rows = db.execute("SELECT example, lang FROM translation").fetchall()
+    assert rows == [(1, "de")]  # French has no author; the others have none.
+    raw = db.execute("SELECT value FROM meta WHERE key='zdict_translation'").fetchone()[0]
+    body = db.execute("SELECT body FROM translation").fetchone()[0]
+    unpack = zstandard.ZstdDecompressor(dict_data=zstandard.ZstdCompressionDict(raw) if raw else None)
+    assert "Ich aß einen Apfel." in unpack.decompress(body).decode("utf-8")
+    db.close()
 
 
 def test_bad_sentence_file(tmp_path: Path) -> None:

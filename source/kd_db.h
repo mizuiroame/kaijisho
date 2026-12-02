@@ -48,6 +48,7 @@ typedef enum {
     KD_RECORD_STROKES,
     KD_RECORD_EXAMPLE,
     KD_RECORD_KANJI_ES,
+    KD_RECORD_TRANSLATION,  // Optional: an examples file of 0.2.0 has none.
     KD_RECORDS,
 } KdRecord;
 
@@ -67,6 +68,7 @@ typedef enum {
     KD_SQL_STROKES_ALL,
     KD_SQL_EXAMPLES,
     KD_SQL_KANJI_ES,
+    KD_SQL_TRANSLATION,
     KD_SQLS,
 } KdSql;
 
@@ -82,6 +84,8 @@ KdDb *kdDbOpen(const char *path, KdPackage package, KdDbStatus *status);
 void kdDbClose(KdDb *db);
 KdPackage kdDbPackage(const KdDb *db);
 const char *kdDbDate(const KdDb *db);
+// Whether an examples database has its sentences in other languages than English and Spanish.
+bool kdDbHasTranslations(const KdDb *db);
 // The tag of an entry's number ("v1", "Ichidan verb"); NULL if there's none.
 const KdTag *kdDbTag(const KdDb *db, uint32_t id);
 

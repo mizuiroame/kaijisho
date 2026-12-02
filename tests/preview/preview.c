@@ -768,7 +768,7 @@ static void readmePictures(const char *data)
     app.sys = (SysInfo){true, 21, 47, true, 80, false};
     settle(&app);
     g_prefix = "readme-";
-    expect(app.status[2] == KD_DB_MISSING && !appHasSpanish(&app), "no Spanish in the pictures");
+    expect(app.status[2] == KD_DB_MISSING, "no Spanish in the pictures");
     type(&app, "食べさせられた");
     press(&app, HidNpadButton_Y);
     shot(&app, "search");

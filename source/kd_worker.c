@@ -235,7 +235,7 @@ static KdDetail *doDetail(KdWorker *w, const Request *q)
     if (d->found && w->dbs[KD_PACKAGE_SPANISH])
         kdEntryLoadSpanish(w->dbs[KD_PACKAGE_SPANISH], q->number, &d->spanish);
     if (d->found && w->dbs[KD_PACKAGE_EXAMPLES])
-        kdExamplesLoad(w->dbs[KD_PACKAGE_EXAMPLES], q->number, &d->examples);
+        kdExamplesLoad(w->dbs[KD_PACKAGE_EXAMPLES], q->number, q->text, &d->examples);
     return d;
 }
 
@@ -480,9 +480,9 @@ uint32_t kdWorkerSearch(KdWorker *worker, KdAsk ask, const char *text)
     return request(worker, JOB_SEARCH, ask, 0, text, NULL);
 }
 
-uint32_t kdWorkerDetail(KdWorker *worker, int entry)
+uint32_t kdWorkerDetail(KdWorker *worker, int entry, const char *lang)
 {
-    return request(worker, JOB_DETAIL, KD_ASK_JAPANESE, entry, "", NULL);
+    return request(worker, JOB_DETAIL, KD_ASK_JAPANESE, entry, lang ? lang : "", NULL);
 }
 
 uint32_t kdWorkerKanji(KdWorker *worker, uint32_t cp)

@@ -50,6 +50,9 @@ void appOpenData(App *app)
     app->ink.count = app->found_count = 0;
     const char *files[KD_PACKAGES];
     kdFilesFind(app->data_folder, app->files);
+    // Meanings are English only: other languages' glosses have owners of their own (docs/legal.md). A Spanish
+    // package made locally by tools/build_db.py is never opened by the app.
+    app->files[KD_PACKAGE_SPANISH][0] = 0;
     for (int i = 0; i < KD_PACKAGES; i++)
         files[i] = app->files[i];
     app->worker = kdWorkerNew(app->data_folder, files);
@@ -121,12 +124,9 @@ static void scrollBy(App *app, int by, const HitRegion *from)
 // The other packages are optional: one of another version is only told.
 static void tellOtherVersions(App *app)
 {
-    static const char *const TEXTS[KD_PACKAGES] = {
-        NULL, N_("The example sentences' file is from another version of KaiJisho: they won't be shown."),
-        N_("The Spanish file is from another version of KaiJisho: it won't be used.")};
-    for (int i = 1; i < KD_PACKAGES; i++)
-        if (app->status[i] == KD_DB_OLDER || app->status[i] == KD_DB_NEWER)
-            appNotice(app, NOTICE_ERROR, T(TEXTS[i]));
+    KdDbStatus s = app->status[KD_PACKAGE_EXAMPLES];
+    if (s == KD_DB_OLDER || s == KD_DB_NEWER)
+        appNotice(app, NOTICE_ERROR, T("The example sentences' file is from another version of KaiJisho: they won't be shown."));
 }
 
 void appUpdate(App *app, uint64_t now_ns)
@@ -181,9 +181,8 @@ static void removeHistoryRow(App *app)
 
 static void nextAsk(App *app, int by)
 {
-    int ways = appHasSpanish(app) ? 3 : 2;  // KD_ASK_JAPANESE, KD_ASK_ENGLISH, KD_ASK_SPANISH.
     int way = (int)app->ask + by;
-    if (way >= 0 && way < ways)
+    if (way == KD_ASK_JAPANESE || way == KD_ASK_ENGLISH)
         appSetAsk(app, (KdAsk)way);
 }
 

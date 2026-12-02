@@ -157,8 +157,8 @@ void uiDrawNoData(App *app, bool button)
 
 static int drawAsk(App *app, int right)
 {
-    static const char *const NAMES[] = {N_("Japanese"), N_("English"), N_("Spanish")};
-    int ways = appHasSpanish(app) ? 3 : 2, x = right;
+    static const char *const NAMES[] = {N_("Japanese"), N_("English")};  // KD_ASK_JAPANESE, KD_ASK_ENGLISH.
+    int ways = 2, x = right;
     for (int i = ways - 1; i >= 0; i--) {
         int w = uiPillWidth(NULL, T(NAMES[i]));
         x -= w;
