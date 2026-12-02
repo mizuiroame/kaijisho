@@ -753,10 +753,15 @@ static void settingsScreens(App *app)
     press(app, HidNpadButton_Right);
     expect(app->prefs.accent != accent, "right changes the color");
     press(app, HidNpadButton_Left);
-    tap(app, HIT_ROW, 0);
-    expect(app->panel == PANEL_PICK, "a tap opens the languages");
+    char language[sizeof(app->prefs.language)];
+    snprintf(language, sizeof(language), "%s", app->prefs.language);
+    app->settings_cursor = 0;
+    press(app, HidNpadButton_Right);
+    expect(strcmp(app->prefs.language, language) != 0 && app->panel == PANEL_SETTINGS,
+           "right goes to the next language, as in the other Kai apps");
     shot(app, "47-language");
-    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_Left);
+    expect(strcmp(app->prefs.language, language) == 0, "left goes back to it");
     press(app, HidNpadButton_B);
     press(app, HidNpadButton_B);
     expect(app->panel == PANEL_NONE, "B closes Settings");

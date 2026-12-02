@@ -178,7 +178,7 @@ static int displayRows(const App *app, PanelRow *rows)
     static const char *const SIZES[PREFS_TEXT_SIZES] = {N_("Small"), N_("Medium"), N_("Large")};
     int n = 0;
     const Prefs *p = &app->prefs;
-    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_PICK, N_("Language"),
+    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_STEP, N_("Language"),
                       N_("KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba "
                          "has them."));
     snprintf(r->value, sizeof(r->value), "%s", languageName(languageIndex(p->language)));
@@ -285,6 +285,9 @@ static void change(App *app, int id, int dir)
         case S_TEXT: p->text_size = wrap(p->text_size, dir, PREFS_TEXT_SIZES); break;
         case S_CLOCK: p->clock_24h = !p->clock_24h; break;
         case S_UPDATE_AUTO: p->update_check = !p->update_check; break;
+        case S_LANGUAGE:  // Left and right go through the languages, as in the other Kai apps.
+            appPickChoose(app, wrap(languageIndex(p->language), dir, languagesCount()));  // It saves.
+            return;
         default: return;
     }
     appSaveSettings(app);
@@ -305,10 +308,6 @@ void appSettingsActivate(App *app, int index, int dir)
         case S_CREDITS: openPage(app, SET_CREDITS); break;
         case S_RETRY: appOpenData(app); break;
         case S_UPDATE_NOW: appUpdatesActivate(app); break;
-        case S_LANGUAGE:
-            app->panel = PANEL_PICK;
-            app->pick_cursor = languageIndex(app->prefs.language);
-            break;
         default: change(app, rows[index].id, dir ? dir : 1); break;
     }
 }
