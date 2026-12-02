@@ -39,6 +39,9 @@ Saiu a %s: A procura de novo
 24-hour
 24 horas
 
+Meanings in English
+Significados em inglês
+
 [<>] Change  [A] Choose  [B] Back
 [<>] Mudar  [A] Escolher  [B] Voltar
 
@@ -840,8 +843,8 @@ objeto
 obsolete
 obsoleto
 
-Of a word's page.
-Da página de uma palavra.
+Of the lists, the pages and the menus.
+Das listas, das páginas e dos menus.
 
 Off
 Não

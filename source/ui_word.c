@@ -27,10 +27,9 @@ typedef struct {
     int chosen;    // The link that A opens.
 } Page;
 
-static int bodyPx(const App *app)
+static int bodyPx(void)
 {
-    static const int SIZES[PREFS_TEXT_SIZES] = {19, 22, 27};
-    return SIZES[app->prefs.text_size];
+    return uiPx(22);
 }
 
 // The biggest size that fits the width.
@@ -79,7 +78,7 @@ static void drawForms(Page *p, const KdWordForm *forms, int count, const char *s
     for (int i = 0; i < count && drawn < FORMS_SHOWN; i++) {
         if (isSearchOnly(p, &forms[i]) || (shown && strcmp(forms[i].text, shown) == 0))
             continue;
-        uiFlowText(&p->flow, FONT_REGULAR, 23, forms[i].text, COLOR_TEXT);
+        uiFlowText(&p->flow, FONT_REGULAR, uiPx(23), forms[i].text, COLOR_TEXT);
         p->flow.x += 12;
         flowTags(p, forms[i].info, COLOR_SURFACE_HI, COLOR_DIM);
         uiFlowNewLine(&p->flow);
@@ -92,11 +91,11 @@ static void drawKanjiLinks(Page *p)
     const App *app = p->app;
     if (app->link_count == 0 || app->links[0].kind != LINK_KANJI)
         return;
-    fontDraw(FONT_REGULAR, 16, p->flow.left, p->flow.y, T("Kanji"), COLOR_FAINT);
-    p->flow.y += 26;
-    p->flow.line_h = 56;
+    fontDraw(FONT_REGULAR, uiPx(16), p->flow.left, p->flow.y, T("Kanji"), COLOR_FAINT);
+    p->flow.y += uiPx(26);
+    p->flow.line_h = uiPx(56);
     for (; p->link < app->link_count && app->links[p->link].kind == LINK_KANJI; p->link++)
-        uiFlowLink(&p->flow, 34, app->links[p->link].text, p->link == p->chosen, p->link);
+        uiFlowLink(&p->flow, uiPx(34), app->links[p->link].text, p->link == p->chosen, p->link);
 }
 
 static void drawLeft(Page *p)
@@ -105,14 +104,14 @@ static void drawLeft(Page *p)
     const char *head = kdEntryHead(p->core, e), *reading = kdEntryReading(p->core, e);
     bool kana = !head || kdEntryUsuallyKana(p->core, e);
     const char *big = kana ? reading : head, *small = kana ? (head ? head : "") : reading;
-    int w = LEFT_W - 2 * PAD, x = MARGIN + PAD;
+    int w = LEFT_W - 2 * PAD, x = MARGIN + PAD, grow = uiPx(24) - 24;  // The small form's, which pushes the rest down.
     gfxFillRoundRect(MARGIN, PAGE_TOP, LEFT_W, appListBottom() - PAGE_TOP - 8, 18, COLOR_SURFACE);
-    gfxFillRect(MARGIN, PAGE_TOP + 26, 4, 124, COLOR_ACCENT);
-    fontDrawClipped(FONT_REGULAR, 24, x, PAGE_TOP + 20, w, small, COLOR_ACCENT);
-    gfxSetClip(x, PAGE_TOP + 50, w, 108);
-    fontDrawMiddle(FONT_BOLD, fittingPx(big, w), x, (float)PAGE_TOP + 104.0f, big, COLOR_TEXT);
+    gfxFillRect(MARGIN, PAGE_TOP + 26, 4, 124 + grow, COLOR_ACCENT);
+    fontDrawClipped(FONT_REGULAR, uiPx(24), x, PAGE_TOP + 20, w, small, COLOR_ACCENT);
+    gfxSetClip(x, PAGE_TOP + 50 + grow, w, 108);
+    fontDrawMiddle(FONT_BOLD, fittingPx(big, w), x, (float)(PAGE_TOP + 104 + grow), big, COLOR_TEXT);
     gfxResetClip();
-    p->flow = uiFlow(x, PAGE_TOP + 166, w, 34, PAGE_TOP, appListBottom() - 8);
+    p->flow = uiFlow(x, PAGE_TOP + 166 + grow, w, uiPx(34), PAGE_TOP, appListBottom() - 8);
     if (isCommon(e))
         uiFlowTag(&p->flow, T("common"), COLOR_COMMON, COLOR_BG);
     if (e->jlpt && p->app->prefs.show_jlpt) {
@@ -198,7 +197,7 @@ static void drawAuthors(Page *p, const KdExample *x)
         if (all[i]->text[0] && strlen(text) < 280)
             snprintf(text + strlen(text), sizeof(text) - strlen(text), "%s#%d %s", i ? ", " : "", all[i]->id,
                      all[i]->author);
-    uiFlowText(&p->flow, FONT_REGULAR, 14, text, COLOR_FAINT);
+    uiFlowText(&p->flow, FONT_REGULAR, uiPx(14), text, COLOR_FAINT);
     uiFlowNewLine(&p->flow);
 }
 
@@ -228,7 +227,7 @@ static void drawSense(Page *p, int index)
     snprintf(number, sizeof(number), "%d", index + 1);
     int left = p->flow.left;
     if (p->entry->sense_count > 1 && p->flow.y + p->flow.line_h > p->flow.top && p->flow.y < p->flow.bottom)
-        fontDrawMiddle(FONT_BOLD, p->px, left - 34, (float)p->flow.y + (float)p->flow.line_h / 2.0f, number, COLOR_ACCENT);
+        fontDrawMiddle(FONT_BOLD, p->px, left - uiPx(34), (float)p->flow.y + (float)p->flow.line_h / 2.0f, number, COLOR_ACCENT);
     flowTags(p, s->pos, COLOR_SURFACE_HI, COLOR_DIM);
     flowTags(p, s->field, COLOR_SURFACE, COLOR_COMMON);
     flowTags(p, s->misc, COLOR_SURFACE, COLOR_ACCENT);
@@ -254,10 +253,14 @@ static void drawRight(Page *p)
 {
     int top = PAGE_TOP, bottom = appListBottom();
     int scroll = p->app->nav[p->app->nav_count - 1].scroll;
-    int x = RIGHT_X + (p->entry->sense_count > 1 ? 34 : 0), w = gfxLayoutWidth() - MARGIN - 14 - x;
+    int x = RIGHT_X + (p->entry->sense_count > 1 ? uiPx(34) : 0), w = gfxLayoutWidth() - MARGIN - 14 - x;
     p->flow = uiFlow(x, top + 10 - scroll, w, p->px + 14, top, bottom);
     uiHitAdd(RIGHT_X - 30, top, gfxLayoutWidth() - RIGHT_X + 30, bottom - top, HIT_LIST, 0);
     uiHitClip(top, bottom);
+    if (strcmp(p->app->prefs.language, "en") != 0) {  // JMdict's meanings are English only: said where they are.
+        uiFlowText(&p->flow, FONT_REGULAR, uiPx(16), T("Meanings in English"), COLOR_FAINT);
+        uiFlowNewLine(&p->flow);
+    }
     for (int i = 0; i < p->entry->sense_count; i++)
         drawSense(p, i);
     uiHitClip(-100000, 100000);
@@ -300,7 +303,7 @@ void uiDrawWordPage(App *app, uint64_t now_ns)
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
         uiDrawNoData(app, false);
     } else if (app->detail && app->detail->found && core) {
-        Page p = {.app = app, .core = core, .entry = &app->detail->entry, .px = bodyPx(app),
+        Page p = {.app = app, .core = core, .entry = &app->detail->entry, .px = bodyPx(),
                   .chosen = app->nav[app->nav_count - 1].link};
         for (p.link = 0; p.link < app->link_count && app->links[p.link].kind == LINK_KANJI;)
             p.link++;  // The kanji are drawn after, over what scrolled.

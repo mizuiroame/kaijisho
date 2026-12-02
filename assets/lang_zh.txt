@@ -39,6 +39,9 @@ language = 简体中文
 24-hour
 24小时制
 
+Meanings in English
+释义为英文
+
 [<>] Change  [A] Choose  [B] Back
 [<>] 更改  [A] 选择  [B] 返回
 
@@ -840,8 +843,8 @@ object
 obsolete
 废弃
 
-Of a word's page.
-单词页面的。
+Of the lists, the pages and the menus.
+列表、页面和菜单的文字。
 
 Off
 关

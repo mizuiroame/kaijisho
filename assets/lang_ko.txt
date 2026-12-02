@@ -39,6 +39,9 @@ language = 한국어
 24-hour
 24시간제
 
+Meanings in English
+뜻은 영어
+
 [<>] Change  [A] Choose  [B] Back
 [<>] 변경  [A] 선택  [B] 뒤로
 
@@ -840,8 +843,8 @@ object
 obsolete
 폐어
 
-Of a word's page.
-단어 페이지의.
+Of the lists, the pages and the menus.
+목록, 페이지, 메뉴의 글자.
 
 Off
 끔

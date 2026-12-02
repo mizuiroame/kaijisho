@@ -62,6 +62,7 @@ static void drawHome(App *app, uint64_t now_ns)
 void uiDraw(App *app, uint64_t now_ns)
 {
     uiHitReset();
+    uiSetTextScale(prefsTextScale(&app->prefs));
     gfxClear(COLOR_BG);
     if (app->view == VIEW_HOME)
         drawHome(app, now_ns);

@@ -103,11 +103,11 @@ static void makeRoom(Flow *f, int w)
 
 void uiFlowTag(Flow *f, const char *text, Color back, Color front)
 {
-    int w = fontTextWidth(FONT_REGULAR, TAG_PX, text) + 2 * TAG_PAD;
+    int px = uiPx(TAG_PX), pad = uiPx(TAG_PAD), h = uiPx(TAG_H), w = fontTextWidth(FONT_REGULAR, px, text) + 2 * pad;
     makeRoom(f, w);
     if (visible(f)) {
-        gfxFillRoundRect(f->x, f->y + (f->line_h - TAG_H) / 2, w, TAG_H, 7, back);
-        fontDrawMiddle(FONT_REGULAR, TAG_PX, f->x + TAG_PAD, (float)f->y + (float)f->line_h / 2.0f, text, front);
+        gfxFillRoundRect(f->x, f->y + (f->line_h - h) / 2, w, h, 7, back);
+        fontDrawMiddle(FONT_REGULAR, px, f->x + pad, (float)f->y + (float)f->line_h / 2.0f, text, front);
     }
     f->x += w + GAP;
 }
@@ -131,9 +131,9 @@ int uiDrawJlpt(int right, float cy, int level)
     if (level < 1 || level > 5)
         return 0;
     char text[4] = {'N', (char)('0' + level), 0};
-    int w = fontTextWidth(FONT_BOLD, 14, text) + 14;
-    gfxFillRoundRect(right - w, (int)cy - 11, w, 22, 7, COLOR_SURFACE_HI);
-    fontDrawMiddle(FONT_BOLD, 14, right - w + 7, cy, text, COLOR_COMMON);
+    int px = uiPx(14), h = uiPx(22), w = fontTextWidth(FONT_BOLD, px, text) + px;
+    gfxFillRoundRect(right - w, (int)cy - h / 2, w, h, 7, COLOR_SURFACE_HI);
+    fontDrawMiddle(FONT_BOLD, px, right - w + px / 2, cy, text, COLOR_COMMON);
     return w;
 }
 

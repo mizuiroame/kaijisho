@@ -12,20 +12,22 @@
 
 #define PANEL_RADIUS 22
 #define MENU_W 520
-#define MENU_ROW_H 54
+#define MENU_ROW_H uiPanelPx(54)
 #define PANEL_W 760
-#define ROW_STEP_H 50
+#define ROW_STEP_H uiPanelPx(50)
 #define HEAD_H 84
 #define ABOUT_ICON 84
 #define BRAND_H 64
 #define PICK_ROWS 9
-#define TEXT_PX 17
-#define TEXT_LINE 25
+#define TEXT_PX uiPanelPx(17)
+#define TEXT_LINE uiPanelPx(25)
 
 static void panelBox(int w, int h, int *x, int *y)
 {
     *x = (gfxLayoutWidth() - w) / 2;
     *y = (gfxLayoutHeight() - h) / 2;
+    if (*y < FOOTER_H)  // It would cover the help line: too tall for the text size (the preview fails).
+        uiNoteCut();
     gfxFillRoundRect(*x, *y, w, h, PANEL_RADIUS, COLOR_SURFACE);
 }
 
@@ -60,7 +62,7 @@ static void drawMenu(App *app)
             uiRowHighlight(x + 12, ry, w - 24, MENU_ROW_H - 6);
         if (rows[i] == MENU_SETTINGS)  // A thin line before the app's own rows.
             gfxFillRect(x + 28, ry - 4, w - 56, 1, COLOR_SURFACE_HI);
-        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, 21, x + 28, (float)ry + (MENU_ROW_H - 6) / 2.0f, menuLabel(app, rows[i]),
+        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, uiPanelPx(21), x + 28, (float)ry + (MENU_ROW_H - 6) / 2.0f, menuLabel(app, rows[i]),
                        COLOR_TEXT);
         uiHitAdd(x + 12, ry, w - 24, MENU_ROW_H - 6, HIT_MENU_ITEM, i);
     }
@@ -71,18 +73,18 @@ static void drawTwoChoices(int cursor, const char *title, const char *first, con
 {
     char lines[3][160];
     const char *answers[2] = {first, second};
-    int w = MENU_W + 120, count = uiWrapLines(FONT_BOLD, 22, title, w - 56, lines, 3), x, y;
-    int h = 40 + count * 32 + 2 * MENU_ROW_H + 30;
+    int w = MENU_W + 120, count = uiWrapLines(FONT_BOLD, uiPanelPx(22), title, w - 56, lines, 3), x, y;
+    int line = uiPanelPx(32), h = 40 + count * line + 2 * MENU_ROW_H + 30;
     panelBox(w, h, &x, &y);
     uiHitAdd(x, y, w, h, HIT_MENU_ITEM, -1);
     for (int i = 0; i < count; i++)
-        fontDraw(FONT_BOLD, 22, x + 28, y + 22 + i * 32, lines[i], COLOR_TEXT);
+        fontDraw(FONT_BOLD, uiPanelPx(22), x + 28, y + 22 + i * line, lines[i], COLOR_TEXT);
     for (int i = 0; i < 2; i++) {
-        int ry = y + 40 + count * 32 + i * MENU_ROW_H;
+        int ry = y + 40 + count * line + i * MENU_ROW_H;
         bool on = i == cursor;
         if (on)
             uiRowHighlight(x + 12, ry, w - 24, MENU_ROW_H - 4);
-        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, 21, x + 28, (float)ry + (MENU_ROW_H - 4) / 2.0f, answers[i], COLOR_TEXT);
+        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, uiPanelPx(21), x + 28, (float)ry + (MENU_ROW_H - 4) / 2.0f, answers[i], COLOR_TEXT);
         uiHitAdd(x + 12, ry, w - 24, MENU_ROW_H - 4, kind, i);
     }
 }
@@ -157,16 +159,16 @@ static void drawValue(const PanelRow *r, bool on, int x, int ry, int w, int i)
     int right = x + w - 34, most = w / 2 - 20;
     const char *shown = r->value_is_name ? T(r->value) : r->value;
     FontFace face = r->kind == ROW_INFO ? FONT_REGULAR : FONT_BOLD;
-    int px = r->kind == ROW_STEP ? 20 : 18, vw = fontTextWidth(face, px, shown);
+    int px = uiPanelPx(r->kind == ROW_STEP ? 20 : 18), vw = fontTextWidth(face, px, shown);
     vw = vw > most ? most : vw;
     if (r->kind == ROW_ACTION) {  // What A does now, in the accent color; no page behind it.
-        fontDrawClipped(face, px, right - vw, ry + 11, vw + 1, shown, COLOR_ACCENT);
+        fontDrawClipped(face, px, right - vw, (int)mid - px * 2 / 3, vw + 1, shown, COLOR_ACCENT);
         uiHitAdd(x + 14, ry, w - 28, ROW_STEP_H - 4, HIT_ROW, i);
         return;
     }
     if (r->kind == ROW_STEP) {
         gfxFillTriangleRight(right - 10, (int)mid - 8, 10, 16, COLOR_DIM);
-        fontDrawMiddle(FONT_BOLD, 20, right - 22 - vw, mid, shown, COLOR_ACCENT);
+        fontDrawMiddle(FONT_BOLD, px, right - 22 - vw, mid, shown, COLOR_ACCENT);
         gfxFillTriangleLeft(right - 42 - vw, (int)mid - 8, 10, 16, COLOR_DIM);
         int half = right - 22 - vw / 2 - (x + 14);  // The middle of the value: an arrow at each side.
         uiHitAdd(x + 14, ry, half, ROW_STEP_H - 4, HIT_ROW_STEP, i * 2);
@@ -175,7 +177,7 @@ static void drawValue(const PanelRow *r, bool on, int x, int ry, int w, int i)
     }
     int arrow = r->kind == ROW_INFO ? 0 : 22;
     if (shown[0])
-        fontDrawClipped(face, px, right - arrow - vw, ry + 11, vw + 1, shown, r->kind == ROW_INFO ? COLOR_DIM : COLOR_TEXT);
+        fontDrawClipped(face, px, right - arrow - vw, (int)mid - px * 2 / 3, vw + 1, shown, r->kind == ROW_INFO ? COLOR_DIM : COLOR_TEXT);
     if (arrow)
         gfxFillTriangleRight(right - 10, (int)mid - 8, 10, 16, on ? COLOR_TEXT : COLOR_DIM);
     uiHitAdd(x + 14, ry, w - 28, ROW_STEP_H - 4, HIT_ROW, i);
@@ -186,7 +188,8 @@ static void drawSettings(App *app)
     PanelRow rows[PANEL_ROWS_MAX];
     int n = appSettingsRows(app, rows), x, y, w = PANEL_W;
     bool top = app->settings_page == SET_MAIN;
-    int h = HEAD_H + n * ROW_STEP_H + 70 + (top ? 30 : 0);
+    int help_px = uiPanelPx(16), help_line = uiPanelPx(22);
+    int h = HEAD_H + n * ROW_STEP_H + 26 + 2 * help_line + (top ? 30 : 0);
     panelBox(w, h, &x, &y);
     uiHitAdd(x, y, w, h, HIT_ROW, -1);
     int tx = x + 28 + (top ? 0 : uiDrawPanelBack(x, y));
@@ -196,14 +199,14 @@ static void drawSettings(App *app)
         bool on = i == app->settings_cursor;
         if (on)
             uiRowHighlight(x + 14, ry, w - 28, ROW_STEP_H - 4);
-        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, 21, x + 32, (float)ry + (ROW_STEP_H - 4) / 2.0f, T(rows[i].label), COLOR_TEXT);
+        fontDrawMiddle(on ? FONT_BOLD : FONT_REGULAR, uiPanelPx(21), x + 32, (float)ry + (ROW_STEP_H - 4) / 2.0f, T(rows[i].label), COLOR_TEXT);
         drawValue(&rows[i], on, x, ry, w, i);
     }
     if (app->settings_cursor < n) {
         char lines[2][160];
-        int count = uiWrapLines(FONT_REGULAR, 16, T(rows[app->settings_cursor].help), w - 64, lines, 2);
+        int count = uiWrapLines(FONT_REGULAR, help_px, T(rows[app->settings_cursor].help), w - 64, lines, 2);
         for (int i = 0; i < count; i++)
-            fontDraw(FONT_REGULAR, 16, x + 32, y + HEAD_H + n * ROW_STEP_H + 10 + i * 22, lines[i], COLOR_DIM);
+            fontDraw(FONT_REGULAR, help_px, x + 32, y + HEAD_H + n * ROW_STEP_H + 10 + i * help_line, lines[i], COLOR_DIM);
     }
     if (top)
         fontDrawClipped(FONT_REGULAR, 16, x + 32, y + h - 40, w - 64, T("Open source (AGPL 3.0)  \xC2\xB7  by Mizuiro"), COLOR_FAINT);
@@ -212,18 +215,19 @@ static void drawSettings(App *app)
 
 static void drawPick(App *app)
 {
-    int count = languagesCount(), rows = count < PICK_ROWS ? count : PICK_ROWS, x, y, w = 640, h = 80 + rows * 50 + 24;
+    int count = languagesCount(), rows = count < PICK_ROWS ? count : PICK_ROWS, x, y, w = 640, row_h = uiPanelPx(50);
+    int h = 80 + rows * row_h + 24;
     panelBox(w, h, &x, &y);
     uiHitAdd(x, y, w, h, HIT_PICK, -1);
     fontDraw(FONT_BOLD, 22, x + 28, y + 24, T("Language"), COLOR_TEXT);
     int first = app->pick_cursor >= rows ? app->pick_cursor - rows + 1 : 0;
     for (int r = 0; r < rows && first + r < count; r++) {
-        int i = first + r, ry = y + 76 + r * 50;
+        int i = first + r, ry = y + 76 + r * row_h;
         bool on = i == app->pick_cursor;
         if (on)
-            uiRowHighlight(x + 12, ry, w - 24, 46);
-        fontDrawClipped(on ? FONT_BOLD : FONT_REGULAR, 20, x + 28, ry + 9, w - 56, languageName(i), COLOR_TEXT);
-        uiHitAdd(x + 12, ry, w - 24, 46, HIT_PICK, i);
+            uiRowHighlight(x + 12, ry, w - 24, row_h - 4);
+        fontDrawClipped(on ? FONT_BOLD : FONT_REGULAR, uiPanelPx(20), x + 28, ry + (row_h - 4) / 2 - uiPanelPx(20) * 2 / 3, w - 56, languageName(i), COLOR_TEXT);
+        uiHitAdd(x + 12, ry, w - 24, row_h - 4, HIT_PICK, i);
     }
     uiDrawFooter(T("[A] Choose  [B] Back"));
 }

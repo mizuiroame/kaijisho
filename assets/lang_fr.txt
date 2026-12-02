@@ -39,6 +39,9 @@ La %s est sortie : A cherche à nouveau
 24-hour
 24 heures
 
+Meanings in English
+Sens en anglais
+
 [<>] Change  [A] Choose  [B] Back
 [<>] Changer  [A] Choisir  [B] Retour
 
@@ -840,8 +843,8 @@ objet
 obsolete
 obsolète
 
-Of a word's page.
-De la page d'un mot.
+Of the lists, the pages and the menus.
+Des listes, des pages et des menus.
 
 Off
 Non

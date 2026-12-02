@@ -121,6 +121,7 @@ typedef struct App {
     uint32_t detail_ticket, kanji_ticket;
     KdDetail *detail;
     int page_height;     // Of the page's text, when it was last drawn.
+    int kanji_words_top; // Of the kanji's page, when it was last drawn (0: KANJI_WORDS_TOP).
     Link links[LINKS_MAX];
     int link_count;
     KdKanjiPage *kanji;
@@ -185,6 +186,9 @@ bool appListWord(const App *app, HomeTab tab, int index, ListWord *out);
 List *appList(App *app, HomeTab tab);
 int appListTop(HomeTab tab);
 int appListVisible(HomeTab tab);  // Pixels.
+int appRowH(const App *app);       // A word of a list: ROW_H at the text size of Settings.
+// Where the words of a kanji's page begin: under what is said of the kanji, as tall as the text size makes it.
+int appKanjiWordsTop(const App *app);
 void appListMove(App *app, HomeTab tab, int by);
 void appListScroll(App *app, HomeTab tab, int by);
 void appOpenRow(App *app, HomeTab tab, int index);

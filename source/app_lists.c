@@ -59,6 +59,16 @@ int appListVisible(HomeTab tab)
     return appListBottom() - appListTop(tab);
 }
 
+int appRowH(const App *app)
+{
+    return (ROW_H * prefsTextScale(&app->prefs) + 50) / 100;
+}
+
+int appKanjiWordsTop(const App *app)
+{
+    return app->kanji_words_top > KANJI_WORDS_TOP ? app->kanji_words_top : KANJI_WORDS_TOP;
+}
+
 static int clampInt(int v, int low, int high)
 {
     return v > high ? (high < low ? low : high) : v < low ? low : v;
@@ -67,7 +77,7 @@ static int clampInt(int v, int low, int high)
 void appListScroll(App *app, HomeTab tab, int by)
 {
     List *list = appList(app, tab);
-    list->scroll = clampInt(list->scroll + by, 0, appListCount(app, tab) * ROW_H - appListVisible(tab));
+    list->scroll = clampInt(list->scroll + by, 0, appListCount(app, tab) * appRowH(app) - appListVisible(tab));
 }
 
 void appListMove(App *app, HomeTab tab, int by)
@@ -75,11 +85,11 @@ void appListMove(App *app, HomeTab tab, int by)
     List *list = appList(app, tab);
     int count = appListCount(app, tab), visible = appListVisible(tab);
     list->cursor = clampInt(list->cursor + by, 0, count - 1);
-    int top = list->cursor * ROW_H;
+    int row = appRowH(app), top = list->cursor * row;
     if (top < list->scroll)
         list->scroll = top;
-    if (top + ROW_H > list->scroll + visible)
-        list->scroll = top + ROW_H - visible;
+    if (top + row > list->scroll + visible)
+        list->scroll = top + row - visible;
     appListScroll(app, tab, 0);
 }
 

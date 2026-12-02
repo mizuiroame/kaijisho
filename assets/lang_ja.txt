@@ -39,6 +39,9 @@ language = 日本語
 24-hour
 24時間制
 
+Meanings in English
+意味は英語
+
 [<>] Change  [A] Choose  [B] Back
 [<>] 変更  [A] 決定  [B] 戻る
 
@@ -840,8 +843,8 @@ object
 obsolete
 廃語
 
-Of a word's page.
-単語ページの。
+Of the lists, the pages and the menus.
+リスト、ページ、メニューの文字。
 
 Off
 オフ

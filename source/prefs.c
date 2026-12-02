@@ -12,6 +12,12 @@
 #define PATH_SIZE 600
 #define COUNT(a) (sizeof(a) / sizeof((a)[0]))
 
+int prefsTextScale(const Prefs *p)
+{
+    static const int SCALES[PREFS_TEXT_SIZES] = {100, 120, 140};
+    return p->text_size >= 0 && p->text_size < PREFS_TEXT_SIZES ? SCALES[p->text_size] : SCALES[1];
+}
+
 void prefsDefaults(Prefs *p)
 {
     memset(p, 0, sizeof(*p));

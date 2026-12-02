@@ -27,6 +27,12 @@
 #define MARGIN 32
 #define HEADER_H 64
 
+// The text size chosen in Settings (prefsTextScale), set by uiDraw for each frame. uiPx scales a size or a length
+// of the lists and the pages; uiPanelPx those of the menus and Settings, up to 120 %, so that the longest still fit.
+void uiSetTextScale(int percent);
+int uiPx(int px);
+int uiPanelPx(int px);
+
 // The clock and the battery, right-aligned to right at y (the header's line).
 // Where they begin, at the left.
 int uiDrawStatus(const SysInfo *sys, bool clock_24h, int right, int y, Color text, Color dim);

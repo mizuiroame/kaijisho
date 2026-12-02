@@ -92,10 +92,10 @@ static void drawLine(Flow *f, const char *label, const char *text, int px, Color
 {
     if (!text[0])
         return;
-    uiFlowText(f, FONT_REGULAR, 16, label, COLOR_FAINT);
-    f->x = f->left + 120;
-    int left = f->left;
-    f->left += 120;
+    int column = uiPx(120), left = f->left;
+    uiFlowText(f, FONT_REGULAR, uiPx(16), label, COLOR_FAINT);
+    f->x = f->left + column;
+    f->left += column;
     uiFlowText(f, FONT_REGULAR, px, text, color);
     f->left = left;
     uiFlowNewLine(f);
@@ -127,33 +127,37 @@ static void drawFacts(const KdKanji *k, bool jlpt, Flow *f)
     uiFlowNewLine(f);
 }
 
-static void drawAboutKanji(App *app)
+// What is said of the kanji, at the right of its drawing; where it ends. Only measures without draw.
+static int drawAboutKanji(const App *app, bool draw)
 {
     const KdKanjiPage *page = app->kanji;
     char text[500];
-    int x = MARGIN + DRAW_SIZE + 30;
-    Flow f = uiFlow(x, PAGE_TOP + 4, gfxLayoutWidth() - MARGIN - x, 33, PAGE_TOP, KANJI_WORDS_TOP - 8);
+    int x = MARGIN + DRAW_SIZE + 30, hidden = 1 << 29;  // A flow from hidden to hidden draws nothing.
+    Flow f = uiFlow(x, PAGE_TOP + 4, gfxLayoutWidth() - MARGIN - x, uiPx(33), draw ? PAGE_TOP : hidden,
+                    draw ? appKanjiWordsTop(app) - 8 : hidden);
     joinTexts(&page->kanji.meanings, ", ", text, sizeof(text));
-    uiFlowText(&f, FONT_BOLD, 25, text, COLOR_TEXT);
+    uiFlowText(&f, FONT_BOLD, uiPx(25), text, COLOR_TEXT);
     uiFlowNewLine(&f);
     drawFacts(&page->kanji, app->prefs.show_jlpt, &f);
     joinTexts(&page->kanji.on, "\xE3\x80\x81", text, sizeof(text));
-    drawLine(&f, T("On'yomi"), text, 22, COLOR_ACCENT);
+    drawLine(&f, T("On'yomi"), text, uiPx(22), COLOR_ACCENT);
     joinTexts(&page->kanji.kun, "\xE3\x80\x81", text, sizeof(text));
-    drawLine(&f, T("Kun'yomi"), text, 22, COLOR_ACCENT);
+    drawLine(&f, T("Kun'yomi"), text, uiPx(22), COLOR_ACCENT);
     joinTexts(&page->kanji.names, "\xE3\x80\x81", text, sizeof(text));
-    drawLine(&f, T("In names"), text, 18, COLOR_DIM);
-    drawLine(&f, T("Components"), page->kanji.parts, 20, COLOR_DIM);
+    drawLine(&f, T("In names"), text, uiPx(18), COLOR_DIM);
+    drawLine(&f, T("Components"), page->kanji.parts, uiPx(20), COLOR_DIM);
+    return f.y;
 }
 
 static void drawKanjiWords(App *app)
 {
-    int top = KANJI_WORDS_TOP, bottom = appListBottom(), x = MARGIN - 12, w = gfxLayoutWidth() - 2 * x;
+    int top = appKanjiWordsTop(app), bottom = appListBottom(), x = MARGIN - 12, w = gfxLayoutWidth() - 2 * x;
+    int row_h = appRowH(app);
     const Place *place = &app->nav[app->nav_count - 1];
     uiHitAdd(0, top, gfxLayoutWidth(), bottom - top, HIT_LIST, 0);
     uiHitClip(top, bottom);
-    for (int i = place->scroll / ROW_H; i < app->kanji->word_count; i++) {
-        int y = top + i * ROW_H - place->scroll;
+    for (int i = place->scroll / row_h; i < app->kanji->word_count; i++) {
+        int y = top + i * row_h - place->scroll;
         if (y >= bottom)
             break;
         const KdRow *row = &app->kanji->words[i];
@@ -163,7 +167,7 @@ static void drawKanjiWords(App *app)
                       NULL, i);
     }
     uiHitClip(-100000, 100000);
-    uiDrawScrollBar(gfxLayoutWidth() - 12, top, bottom, place->scroll, app->kanji->word_count * ROW_H);
+    uiDrawScrollBar(gfxLayoutWidth() - 12, top, bottom, place->scroll, app->kanji->word_count * row_h);
 }
 
 void uiDrawKanjiPage(App *app, uint64_t now_ns)
@@ -171,11 +175,14 @@ void uiDrawKanjiPage(App *app, uint64_t now_ns)
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
         uiDrawNoData(app, false);
     } else if (app->kanji && app->kanji->found) {
+        // The words begin under the drawing, or under the text when the text size makes it longer, keeping two rows.
+        int most = appListBottom() - 2 * appRowH(app), end = drawAboutKanji(app, false) + 8;
+        app->kanji_words_top = end < most ? end : most;
         drawKanjiWords(app);
-        gfxFillRect(0, 0, gfxLayoutWidth(), KANJI_WORDS_TOP, COLOR_BG);
+        gfxFillRect(0, 0, gfxLayoutWidth(), appKanjiWordsTop(app), COLOR_BG);
         gfxFillRect(0, appListBottom(), gfxLayoutWidth(), FOOTER_H, COLOR_BG);
         drawDrawing(app, MARGIN, PAGE_TOP, now_ns);
-        drawAboutKanji(app);
+        drawAboutKanji(app, true);
     } else if (app->kanji) {
         fontDrawCentered(FONT_BOLD, 26, (float)gfxLayoutWidth() / 2.0f, 320.0f, T("This kanji isn't in the dictionary."),
                          COLOR_TEXT);

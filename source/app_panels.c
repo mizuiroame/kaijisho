@@ -184,7 +184,7 @@ static int displayRows(const App *app, PanelRow *rows)
     snprintf(r->value, sizeof(r->value), "%s", languageName(languageIndex(p->language)));
     setName(add(rows, &n, S_ACCENT, ROW_STEP, N_("Accent color"), N_("The color of the chosen row and the marks.")),
             themeAccentName(p->accent));
-    setName(add(rows, &n, S_TEXT, ROW_STEP, N_("Text size"), N_("Of a word's page.")), SIZES[p->text_size]);
+    setName(add(rows, &n, S_TEXT, ROW_STEP, N_("Text size"), N_("Of the lists, the pages and the menus.")), SIZES[p->text_size]);
     setName(add(rows, &n, S_CLOCK, ROW_STEP, N_("Clock"), N_("The time at the top right.")),
             p->clock_24h ? N_("24-hour") : N_("12-hour"));
     return n;

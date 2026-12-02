@@ -39,6 +39,9 @@ language = Deutsch
 24-hour
 24 Stunden
 
+Meanings in English
+Bedeutungen auf Englisch
+
 [<>] Change  [A] Choose  [B] Back
 [<>] Ändern  [A] Wählen  [B] Zurück
 
@@ -840,8 +843,8 @@ Gegenstand
 obsolete
 veraltet
 
-Of a word's page.
-Der Seite eines Wortes.
+Of the lists, the pages and the menus.
+Für Listen, Seiten und Menüs.
 
 Off
 Aus

@@ -39,6 +39,9 @@ language = Italiano
 24-hour
 24 ore
 
+Meanings in English
+Significati in inglese
+
 [<>] Change  [A] Choose  [B] Back
 [<>] Cambia  [A] Scegli  [B] Indietro
 
@@ -840,8 +843,8 @@ oggetto
 obsolete
 obsoleto
 
-Of a word's page.
-Della pagina di una parola.
+Of the lists, the pages and the menus.
+Di elenchi, pagine e menu.
 
 Off
 No

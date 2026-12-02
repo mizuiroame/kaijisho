@@ -35,7 +35,7 @@ static void chainText(const KdHit *hit, char *out, size_t size)
 void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favorite, WordRow kind, const char *right,
                    int index)
 {
-    int h = ROW_H - 4, tx = x + 18, end = x + w - 18;
+    int h = uiPx(ROW_H) - 4, tx = x + 18, end = x + w - 18, small = uiPx(16);
     if (on)
         uiRowHighlight(x, y, w, h);
     uiHitAdd(x, y, w, h, HIT_ROW_WORD, index);
@@ -47,7 +47,7 @@ void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favo
         end -= STAR_W;
     }
     if (kind != ROW_PLAIN || favorite) {
-        uiDrawStar((float)end - 12.0f, mid, 11.0f, favorite, favorite ? COLOR_ACCENT : COLOR_FAINT);
+        uiDrawStar((float)end - 12.0f, mid, (float)uiPx(11), favorite, favorite ? COLOR_ACCENT : COLOR_FAINT);
         if (kind != ROW_PLAIN)
             uiHitAdd(end - STAR_W + 8, y, STAR_W, h, HIT_ROW_STAR, index);
         end -= STAR_W;
@@ -55,30 +55,31 @@ void uiDrawWordRow(int x, int y, int w, const ListWord *word, bool on, bool favo
     int level = uiDrawJlpt(end, mid, word->jlpt);
     end -= level ? level + 14 : 0;
     if (right && right[0]) {
-        end -= fontTextWidth(FONT_REGULAR, 16, right);
-        fontDrawMiddle(FONT_REGULAR, 16, end, (float)y + 22.0f, right, COLOR_FAINT);
+        end -= fontTextWidth(FONT_REGULAR, small, right);
+        fontDrawMiddle(FONT_REGULAR, small, end, (float)(y + uiPx(22)), right, COLOR_FAINT);
         end -= 16;
     }
     gfxSetClip(tx, y, end - tx, h);
-    tx += fontDrawMiddle(FONT_BOLD, HEAD_PX, tx, (float)y + 23.0f, word->head, COLOR_TEXT) + 14;
-    tx += fontDrawMiddle(FONT_REGULAR, READING_PX, tx, (float)y + 24.0f, word->reading, COLOR_ACCENT) + 14;
+    tx += fontDrawMiddle(FONT_BOLD, uiPx(HEAD_PX), tx, (float)(y + uiPx(23)), word->head, COLOR_TEXT) + 14;
+    tx += fontDrawMiddle(FONT_REGULAR, uiPx(READING_PX), tx, (float)(y + uiPx(24)), word->reading, COLOR_ACCENT) + 14;
     if (word->hit && word->hit->match == KD_MATCH_INFLECTED) {
         char chain[256];
         chainText(word->hit, chain, sizeof(chain));
-        fontDrawMiddle(FONT_REGULAR, 16, tx, (float)y + 24.0f, chain, COLOR_DIM);
+        fontDrawMiddle(FONT_REGULAR, small, tx, (float)(y + uiPx(24)), chain, COLOR_DIM);
     }
     gfxResetClip();
-    fontDrawClipped(FONT_REGULAR, GLOSS_PX, x + 18, y + 41, end - x - 18, word->gloss, COLOR_DIM);
+    fontDrawClipped(FONT_REGULAR, uiPx(GLOSS_PX), x + 18, y + uiPx(41), end - x - 18, word->gloss, COLOR_DIM);
 }
 
 static void drawRows(App *app, HomeTab tab)
 {
     int top = appListTop(tab), bottom = appListBottom(), x = MARGIN - 12, w = gfxLayoutWidth() - 2 * x;
     const List *list = appList(app, tab);
+    int row = appRowH(app);
     uiHitAdd(0, top, gfxLayoutWidth(), bottom - top, HIT_LIST, 0);
     uiHitClip(top, bottom);
-    for (int i = list->scroll / ROW_H; i < appListCount(app, tab); i++) {
-        int y = top + i * ROW_H - list->scroll;
+    for (int i = list->scroll / row; i < appListCount(app, tab); i++) {
+        int y = top + i * row - list->scroll;
         if (y >= bottom)
             break;
         ListWord word;
@@ -97,7 +98,7 @@ static void drawRows(App *app, HomeTab tab)
                       i);
     }
     uiHitClip(-100000, 100000);
-    uiDrawScrollBar(gfxLayoutWidth() - 12, top, bottom, list->scroll, appListCount(app, tab) * ROW_H);
+    uiDrawScrollBar(gfxLayoutWidth() - 12, top, bottom, list->scroll, appListCount(app, tab) * row);
 }
 
 // The rows that go over the help line are covered by it.
@@ -116,9 +117,9 @@ static void centered(float y, int px, FontFace face, const char *text, Color col
 static void paragraph(int y, const char *text)
 {
     char lines[4][160];
-    int count = uiWrapLines(FONT_REGULAR, 20, text, 820, lines, 4);
+    int px = uiPx(20), count = uiWrapLines(FONT_REGULAR, px, text, 900, lines, 4);
     for (int i = 0; i < count; i++)
-        centered((float)(y + i * 30), 20, FONT_REGULAR, lines[i], COLOR_DIM);
+        centered((float)(y + i * uiPx(30)), px, FONT_REGULAR, lines[i], COLOR_DIM);
 }
 
 // Why the dictionary isn't open, for uiDrawNoData: its title, and what to do in text.
@@ -178,9 +179,9 @@ static void drawBox(App *app)
     int tx = x + 54, key_x = right - 20 - uiButtonWidth("Y");
     gfxSetClip(tx, BOX_Y, key_x - tx - 10, BOX_H);
     if (app->query[0])
-        fontDrawMiddle(FONT_REGULAR, 24, tx, cy, app->query, COLOR_TEXT);
+        fontDrawMiddle(FONT_REGULAR, uiPx(24), tx, cy, app->query, COLOR_TEXT);
     else
-        fontDrawMiddle(FONT_REGULAR, 21, tx, cy, T("Japanese, romaji or a meaning"), COLOR_FAINT);
+        fontDrawMiddle(FONT_REGULAR, uiPanelPx(21), tx, cy, T("Japanese, romaji or a meaning"), COLOR_FAINT);
     gfxResetClip();
     uiDrawButton(key_x, cy, "Y", COLOR_SURFACE_HI, COLOR_TEXT);
     uiHitAdd(x, BOX_Y, w, BOX_H, HIT_SEARCH, 0);
@@ -205,8 +206,8 @@ void uiDrawSearch(App *app, uint64_t now_ns)
     } else if (app->results && app->results->count) {
         drawRows(app, TAB_SEARCH);
     } else if (app->query[0]) {
-        centered(320.0f, 26, FONT_BOLD, T("No words found."), COLOR_TEXT);
-        paragraph(366, T("Try another spelling, or the other language."));
+        centered(320.0f, uiPx(26), FONT_BOLD, T("No words found."), COLOR_TEXT);
+        paragraph(320 + uiPx(46), T("Try another spelling, or the other language."));
     } else {
         drawWelcome();
     }
@@ -223,8 +224,8 @@ void uiDrawWords(App *app)
         drawRows(app, app->tab);
         gfxFillRect(0, HEADER_H, gfxLayoutWidth(), LIST_TOP - HEADER_H, COLOR_BG);
     } else {
-        centered(300.0f, 26, FONT_BOLD, history ? T("No words yet.") : T("No favorites yet."), COLOR_TEXT);
-        paragraph(346, history ? T("The words you open are kept here.") : T("X on a word, or holding a finger on it, keeps it here."));
+        centered(300.0f, uiPx(26), FONT_BOLD, history ? T("No words yet.") : T("No favorites yet."), COLOR_TEXT);
+        paragraph(300 + uiPx(46), history ? T("The words you open are kept here.") : T("X on a word, or holding a finger on it, keeps it here."));
     }
     coverEnd();
     uiDrawFooter(history ? T("[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu")

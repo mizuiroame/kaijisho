@@ -179,8 +179,8 @@ void appPageScroll(App *app, int by)
     Place *place = current(app);
     if (!place)
         return;
-    int visible = appListBottom() - (place->view == VIEW_WORD ? PAGE_TOP : KANJI_WORDS_TOP);
-    int content = place->view == VIEW_WORD ? app->page_height : app->kanji ? app->kanji->word_count * ROW_H : 0;
+    int visible = appListBottom() - (place->view == VIEW_WORD ? PAGE_TOP : appKanjiWordsTop(app));
+    int content = place->view == VIEW_WORD ? app->page_height : app->kanji ? app->kanji->word_count * appRowH(app) : 0;
     int most = content > visible ? content - visible : 0;
     place->scroll += by;
     place->scroll = place->scroll > most ? most : place->scroll;
@@ -258,11 +258,11 @@ static void kanjiButtons(App *app, uint64_t pressed)
         place->link += pressed & BUTTONS_UP ? -1 : 1;
         place->link = place->link >= count ? count - 1 : place->link;
         place->link = place->link < 0 ? 0 : place->link;
-        int top = place->link * ROW_H, visible = appListBottom() - KANJI_WORDS_TOP;
+        int row = appRowH(app), top = place->link * row, visible = appListBottom() - appKanjiWordsTop(app);
         if (top < place->scroll)
             appPageScroll(app, top - place->scroll);
-        else if (top + ROW_H > place->scroll + visible)
-            appPageScroll(app, top + ROW_H - visible - place->scroll);
+        else if (top + row > place->scroll + visible)
+            appPageScroll(app, top + row - visible - place->scroll);
     }
 }
 

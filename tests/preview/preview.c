@@ -776,12 +776,43 @@ static void settingsScreens(App *app)
 
 static void textSizes(App *app)
 {
-    for (int size = 0; size < PREFS_TEXT_SIZES; size += 2) {
+    // The whole app at each size: the lists, a word's and a kanji's pages, the menu, Settings and its texts.
+    static const char *const NAMES[PREFS_TEXT_SIZES] = {"small", "medium", "large"};
+    for (int size = 0; size < PREFS_TEXT_SIZES; size++) {
+        char name[64];
         app->prefs.text_size = size;
+        type(app, "食べさせられた");
+        snprintf(name, sizeof(name), "50-text-%s-list", NAMES[size]);
+        shot(app, name);
         type(app, "掛ける");
         press(app, HidNpadButton_A);
-        shot(app, size ? "51-text-large" : "50-text-small");
+        snprintf(name, sizeof(name), "51-text-%s-word", NAMES[size]);
+        shot(app, name);
+        expect(app->link_count > 0, "the word's page has its kanji");
+        tap(app, HIT_LINK, 0);
+        g_now += 5200000000ull;
+        snprintf(name, sizeof(name), "52-text-%s-kanji", NAMES[size]);
+        shot(app, name);
+        expect(appKanjiWordsTop(app) < appListBottom() - appRowH(app), "a kanji's words still show");
         press(app, HidNpadButton_B);
+        press(app, HidNpadButton_B);
+        press(app, HidNpadButton_Plus);
+        snprintf(name, sizeof(name), "53-text-%s-menu", NAMES[size]);
+        shot(app, name);
+        appMenuChoose(app, MENU_SETTINGS);
+        app->settings_cursor = 1;  // Display: the most rows.
+        press(app, HidNpadButton_A);
+        snprintf(name, sizeof(name), "54-text-%s-display", NAMES[size]);
+        shot(app, name);
+        press(app, HidNpadButton_B);
+        tap(app, HIT_ROW, 3);
+        tap(app, HIT_ROW, 0);
+        snprintf(name, sizeof(name), "55-text-%s-sources", NAMES[size]);
+        shot(app, name);
+        tap(app, HIT_PANEL_BACK, -2);
+        press(app, HidNpadButton_B);
+        press(app, HidNpadButton_B);
+        expect(app->panel == PANEL_NONE, "B closes Settings");
     }
     app->prefs.text_size = 1;
 }
@@ -825,6 +856,13 @@ static void run(App *app, const char *language)
     app->tab = TAB_SEARCH;
     app->grid = app->found_list = (List){0, 0};
     app->prefs.favorites_by_reading = false;
+    if (app->favorites.count) {  // Each language from none: the one before may have left some (holding a word).
+        app->tab = TAB_FAVORITES;
+        appMenuChoose(app, MENU_CLEAR_FAVORITES);
+        tap(app, HIT_CONFIRM_ITEM, 0);
+        expect(app->favorites.count == 0, "the favorites are removed");
+        app->tab = TAB_SEARCH;
+    }
     searchScreens(app);
     wordScreens(app);
     longWordScreens(app);

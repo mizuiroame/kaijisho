@@ -62,6 +62,26 @@ int uiDrawHeader(const char *title)
     return MARGIN + 34 + title_w;
 }
 
+#define PANEL_SCALE_MAX 120
+
+static int g_scale = 100;
+
+void uiSetTextScale(int percent)
+{
+    g_scale = percent < 50 ? 50 : percent > 200 ? 200 : percent;
+}
+
+int uiPx(int px)
+{
+    return (px * g_scale + 50) / 100;
+}
+
+int uiPanelPx(int px)
+{
+    int scale = g_scale < PANEL_SCALE_MAX ? g_scale : PANEL_SCALE_MAX;
+    return (px * scale + 50) / 100;
+}
+
 static int g_cut;  // Texts left unfinished since the last uiTextsCut.
 
 void uiNoteCut(void)

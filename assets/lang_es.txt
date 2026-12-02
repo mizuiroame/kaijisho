@@ -727,6 +727,9 @@ artes marciales
 mathematics
 matemáticas
 
+Meanings in English
+Significados en inglés
+
 mechanical engineering
 ingeniería mecánica
 
@@ -838,8 +841,8 @@ objeto
 obsolete
 obsoleto
 
-Of a word's page.
-De la página de una palabra.
+Of the lists, the pages and the menus.
+De las listas, las páginas y los menús.
 
 Off
 No
