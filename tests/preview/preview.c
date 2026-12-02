@@ -1,5 +1,5 @@
 // Renders KaiJisho's screens with the real databases, driven by the same button and touch code as on the
-// console, in English and Spanish, and checks that every touch target answers. Problems make it fail.
+// console, in the nine languages, and checks that every touch target answers. Problems make it fail.
 //   preview SHOTS DATA        from tests/preview/build
 #include <stdio.h>
 #include <stdlib.h>
@@ -15,13 +15,18 @@
 #include "lang.h"
 #include "languages.h"
 #include "ui.h"
+#include "ui_common.h"
 #include "ui_hit.h"
+
+#include "updatefetch.h"
 
 #define HOME_FOLDER "home/kaijisho"
 #define CONFIG HOME_FOLDER "/config"
 #define WAIT_TURNS 4000
 
 extern const char *g_preview_typed;
+extern UpdateStatus g_preview_update;
+extern bool g_preview_install_asked;
 
 static uint32_t g_pixels[GFX_FB_WIDTH * GFX_FB_HEIGHT];
 static int g_problems, g_targets, g_checks, g_arrows;
@@ -161,7 +166,10 @@ static void shot(App *app, const char *name)
 {
     char path[512];
     app->notices = (Notices){0};
+    uiTextsCut();
     draw(app);
+    if (uiTextsCut())
+        problem("a text is cut: it doesn't fit", name);
     checkTouch(app, name);
     checkArrows(app, name);
     snprintf(path, sizeof(path), "%s/%s%s.ppm", g_dir, g_prefix, name);
@@ -269,12 +277,10 @@ static void searchScreens(App *app)
     shot(app, "03-english");
     press(app, HidNpadButton_L);
     expect(app->ask == KD_ASK_JAPANESE, "L goes back to Japanese");
-    tap(app, HIT_ASK, KD_ASK_SPANISH);
-    expect(app->ask == KD_ASK_SPANISH, "a tap looks in Spanish");
-    g_preview_typed = "comer";
-    tap(app, HIT_SEARCH, -2);
-    tap(app, HIT_ASK, KD_ASK_SPANISH);
-    shot(app, "04-spanish");
+    tap(app, HIT_ASK, KD_ASK_ENGLISH);
+    expect(app->ask == KD_ASK_ENGLISH, "a tap looks for a meaning");
+    press(app, HidNpadButton_R);
+    expect(app->ask == KD_ASK_ENGLISH, "and there's nothing past English: meanings are English only");
     type(app, "zzzqqq");
     shot(app, "05-nothing");
     type(app, "か");
@@ -541,6 +547,99 @@ static void listScreens(App *app)
     shot(app, "34-history-empty");
 }
 
+// Settings > About, on its update rows: what the check found, by where KaiJisho runs from, and what A does.
+static void updateScreens(App *app)
+{
+    expect(app->settings_page == SET_ABOUT, "About is open");
+    app->settings_cursor = 2;
+    bool on = app->prefs.update_check;
+    press(app, HidNpadButton_Right);
+    expect(app->prefs.update_check != on, "right turns the daily look off or on");
+    tap(app, HIT_ROW_STEP, 2 * 2);
+    expect(app->prefs.update_check == on, "a tap on its left arrow turns it back");
+    g_preview_update = (UpdateStatus){.state = UPDATE_FOUND, .place = UPDATE_PLACE_LOOSE, .tag = "v9.9.9", .serial = 7};
+    app->settings_cursor = 3;
+    turn(app);
+    shot(app, "44-about-found");
+    expect(!strcmp(app->prefs.update_tag, "v9.9.9"), "a newer version found is remembered");
+    g_preview_install_asked = false;
+    tap(app, HIT_ROW, 3);
+    expect(g_preview_install_asked, "A, or a tap, on New version installs it from sdmc:/switch");
+    g_preview_update = (UpdateStatus){.state = UPDATE_FOUND, .place = UPDATE_PLACE_LOOSE, .tag = "v9.9.9", .serial = 8,
+                                      .new_data = true, .data_zip = "kaijisho-data3-20270301.zip"};
+    g_preview_install_asked = false;
+    shot(app, "44-about-new-data");
+    press(app, HidNpadButton_A);
+    expect(!g_preview_install_asked && app->notices.count > 0, "one that needs new data isn't installed, and says why");
+    g_preview_update = (UpdateStatus){.state = UPDATE_DOWNLOADING, .place = UPDATE_PLACE_LOOSE, .tag = "v9.9.9",
+                                      .serial = 9, .progress = 0.42f};
+    shot(app, "44-about-downloading");
+    g_preview_update = (UpdateStatus){.state = UPDATE_FOUND, .place = UPDATE_PLACE_BREWSTORE, .tag = "v9.9.9",
+                                      .serial = 10, .new_data = true};
+    shot(app, "44-about-brewstore");
+    g_preview_update = (UpdateStatus){.state = UPDATE_IDLE, .serial = 11};
+    app->prefs.update_tag[0] = 0;
+    turn(app);
+}
+
+// Every notice the app can show, with its longest arguments, in the language in use: none may be cut.
+static void noticeTexts(App *app)
+{
+    static const char *const PLAIN[] = {
+        N_("The dictionary couldn't be started."), N_("A list of words couldn't be read from the SD card."),
+        N_("The example sentences' file is from another version of KaiJisho: they won't be shown."),
+        N_("No kanji is read so."), N_("The keyboard couldn't be opened."), N_("The list couldn't be saved on the SD card."),
+        N_("The file for Anki couldn't be written on the SD card."), N_("Removed from favorites."),
+        N_("The favorites are full."), N_("Added to favorites."), N_("The settings couldn't be saved on the SD card."),
+        N_("That language couldn't be read."), N_("The dictionary couldn't be read."), N_("KaiJisho is up to date."),
+        N_("Already on it."), N_("Update it in Brewstore."), N_("Close KaiJisho and open it again to use the new version."),
+        N_("GitHub couldn't be reached."), N_("GitHub's answer about the latest version couldn't be used."),
+        N_("The network can't be used."), N_("The new version couldn't be downloaded."),
+        N_("The download didn't match GitHub's checksum: nothing was changed."),
+        N_("The new version couldn't be written to the card: nothing was changed."),
+    };
+    static const char *const VERSIONED[] = {
+        N_("KaiJisho %s is out, with new dictionary files: update it in Brewstore."),
+        N_("KaiJisho %s is out: update it in Brewstore."), N_("KaiJisho %s is out: Settings > About installs it."),
+        N_("KaiJisho %s is out, on its GitHub page."), N_("KaiJisho %s is installed: it runs from the next start."),
+    };
+    char line[NOTICE_TEXT_MAX];
+    for (size_t i = 0; i < sizeof(PLAIN) / sizeof(PLAIN[0]) + sizeof(VERSIONED) / sizeof(VERSIONED[0]) + 2; i++) {
+        size_t v = i - sizeof(PLAIN) / sizeof(PLAIN[0]);
+        if (i < sizeof(PLAIN) / sizeof(PLAIN[0]))
+            snprintf(line, sizeof(line), "%s", T(PLAIN[i]));
+        else if (v < sizeof(VERSIONED) / sizeof(VERSIONED[0]))
+            snprintf(line, sizeof(line), T(VERSIONED[v]), "10.10.10");
+        else if (v == sizeof(VERSIONED) / sizeof(VERSIONED[0]))
+            snprintf(line, sizeof(line),
+                     T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page "
+                       "(github.com/mizuiroame/kaijisho). This version keeps working until then."),
+                     "10.10.10", "kaijisho-data10-20271231.zip");
+        else
+            snprintf(line, sizeof(line), T("%d favorites saved for Anki in %s. On a PC: Anki, File, Import."), 5000,
+                     "sdmc:/brewstore/apps/kaijisho/favorites-anki.txt");
+        app->notices = (Notices){0};
+        appNotice(app, NOTICE_INFO, line);
+        uiTextsCut();
+        draw(app);
+        if (uiTextsCut())
+            problem("a notice is cut", line);
+    }
+    snprintf(line, sizeof(line),
+             T("KaiJisho %s is out and needs new dictionary files: get KaiJisho.nro and %s from its GitHub page "
+               "(github.com/mizuiroame/kaijisho). This version keeps working until then."),
+             "10.10.10", "kaijisho-data10-20271231.zip");
+    app->notices = (Notices){0};
+    appNotice(app, NOTICE_INFO, line);
+    g_now += 2000000000ull;  // In place.
+    appUpdate(app, g_now);
+    draw(app);
+    char path[512];
+    snprintf(path, sizeof(path), "%s/%s45-notice-new-data.ppm", g_dir, g_prefix);
+    writePpm(path);
+    app->notices = (Notices){0};
+}
+
 static void settingsScreens(App *app)
 {
     static const char *const NAMES[] = {"41-settings-search", "42-settings-display", "43-settings-data", "44-settings-about"};
@@ -566,9 +665,10 @@ static void settingsScreens(App *app)
         tap(app, HIT_PANEL_BACK, -2);
         expect(app->settings_page == SET_ABOUT && app->settings_cursor == i, "Back by touch");
     }
+    updateScreens(app);
     press(app, HidNpadButton_B);
     tap(app, HIT_ROW, 2);
-    tap(app, HIT_ROW, 4);
+    tap(app, HIT_ROW, 3);  // Dictionary, Example sentences, Folder, Look again.
     expect(app->opened && app->status[0] == KD_DB_OK, "Look again opens the databases again");
     tap(app, HIT_PANEL_BACK, -2);
     tap(app, HIT_ROW, 0);
@@ -658,6 +758,7 @@ static void run(App *app, const char *language)
     drawScreens(app);
     listScreens(app);
     settingsScreens(app);
+    noticeTexts(app);
     textSizes(app);
 }
 
@@ -790,6 +891,7 @@ int main(int argc, char **argv)
     if (argc < 3)
         return 2;
     g_dir = argv[1];
+    setvbuf(stdout, NULL, _IOLBF, 0);  // Each problem as it's found, even if the run is cut short.
     mkdir("home", 0777);
     mkdir(HOME_FOLDER, 0777);
     mkdir(CONFIG, 0777);
@@ -805,7 +907,8 @@ int main(int argc, char **argv)
     appInit(&app, CONFIG);
     app.sys = (SysInfo){true, 21, 47, true, 80, false};
     settle(&app);
-    expect(app.status[0] == KD_DB_OK && app.status[1] == KD_DB_OK && app.status[2] == KD_DB_OK, "the databases open");
+    expect(app.status[0] == KD_DB_OK && app.status[1] == KD_DB_OK, "the databases open");
+    expect(app.status[2] == KD_DB_MISSING, "a Spanish meanings file there isn't opened: meanings are English only");
     if (getenv("PREVIEW_ONLY")) {  // Only Settings: quick.
         settingsScreens(&app);
         appFree(&app);
@@ -813,9 +916,22 @@ int main(int argc, char **argv)
         printf("%d checks, %d arrows, %d problems\n", g_checks, g_arrows, g_problems);
         return g_problems ? 1 : 0;
     }
-    run(&app, "en");
-    g_prefix = "es-";
-    run(&app, "es");
+    static const char *const LANGUAGES[] = {"en", "es", "de", "fr", "it", "pt", "ja", "ko", "zh"};
+    for (size_t i = 0; i < sizeof(LANGUAGES) / sizeof(LANGUAGES[0]); i++) {
+        static char prefix[8];
+        snprintf(prefix, sizeof(prefix), "%s-", LANGUAGES[i]);
+        g_prefix = i ? prefix : "";
+        if (!getenv("PREVIEW_LANG") || !strcmp(getenv("PREVIEW_LANG"), LANGUAGES[i]))
+            run(&app, LANGUAGES[i]);
+    }
+    g_prefix = "";
+    const char *only = getenv("PREVIEW_LANG");
+    if (only && strcmp(only, "en") != 0) {  // One other language: its screens only (the rest is English).
+        appFree(&app);
+        fontExit();
+        printf("%d checks, %d targets, %d arrows, %d problems\n", g_checks, g_targets, g_arrows, g_problems);
+        return g_problems ? 1 : 0;
+    }
     monkey(&app, 4000);
     appFree(&app);
     withoutData();

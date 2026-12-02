@@ -17,10 +17,10 @@ SQLITE_FLAGS := -DSQLITE_OS_OTHER=1 -DSQLITE_THREADSAFE=0 -DSQLITE_TEMP_STORE=3 
 INC     := -I$(SRC) -I$(TP) -I$(TP)/sqlite
 WARN    := -std=gnu11 -Wall -Wextra -Wshadow -pthread -fwrapv
 CFLAGS  := $(WARN) -g -O1 $(INC)
-LIBS    := -lzstd -pthread -lm
-CORE    := $(addprefix $(SRC)/,kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
+LIBS    := -lzstd -ljansson -pthread -lm
+CORE    := $(addprefix $(SRC)/,update.c updaterelease.c kd_text.c kd_kana.c kd_deinflect.c kd_vfs.c kd_db.c kd_reader.c kd_entry.c kd_kanji.c \
                                kd_search.c kd_gloss.c kd_hand.c kd_worker.c kd_files.c wordlist.c prefs.c applog.c)
-TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c test_hand.c
+TESTS   := test_main.c test_words.c test_data.c test_vfs.c test_app.c test_hand.c test_update.c
 WRAP    := -Wl,--wrap=read,--wrap=write,--wrap=lseek,--wrap=fsync,--wrap=ftruncate,--wrap=fstat
 HEADERS := $(wildcard $(SRC)/*.h) check.h
 NOASLR  := setarch $$(uname -m) -R

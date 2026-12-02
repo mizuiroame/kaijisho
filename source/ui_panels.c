@@ -37,6 +37,7 @@ static const char *menuLabel(const App *app, MenuItem item)
         case MENU_CLEAR_HISTORY: return T("Clear the history");
         case MENU_CLEAR_FAVORITES: return T("Remove all the favorites");
         case MENU_SORT_FAVORITES: return app->prefs.favorites_by_reading ? T("Order: newest first") : T("Order: by reading");
+        case MENU_EXPORT_FAVORITES: return T("Save them for Anki");
         case MENU_SETTINGS: return T("Settings");
         case MENU_EXIT: return T("Exit KaiJisho");
         case MENU_COUNT: break;
@@ -121,8 +122,8 @@ static int drawCredits(int x, int y, int w, bool draw)
 {
     const char *texts[] = {
         T("A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later."),
-        T("SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), Noto Sans (SIL OFL 1.1) "
-          "and the console's fonts. Also libnx, libounce and Mesa."),
+        T("SQLite (public domain), Zstandard (BSD), stb_image and stb_truetype (public domain or MIT), curl, Jansson (MIT), "
+          "zlib, Noto Sans (SIL OFL 1.1) and the console's fonts. Also libnx, libounce and Mesa."),
         T("Not affiliated with any of them, nor with Nintendo."),
     };
     return paragraphs(texts, sizeof(texts) / sizeof(texts[0]), x, y, w, draw);
@@ -158,6 +159,11 @@ static void drawValue(const PanelRow *r, bool on, int x, int ry, int w, int i)
     FontFace face = r->kind == ROW_INFO ? FONT_REGULAR : FONT_BOLD;
     int px = r->kind == ROW_STEP ? 20 : 18, vw = fontTextWidth(face, px, shown);
     vw = vw > most ? most : vw;
+    if (r->kind == ROW_ACTION) {  // What A does now, in the accent color; no page behind it.
+        fontDrawClipped(face, px, right - vw, ry + 11, vw + 1, shown, COLOR_ACCENT);
+        uiHitAdd(x + 14, ry, w - 28, ROW_STEP_H - 4, HIT_ROW, i);
+        return;
+    }
     if (r->kind == ROW_STEP) {
         gfxFillTriangleRight(right - 10, (int)mid - 8, 10, 16, COLOR_DIM);
         fontDrawMiddle(FONT_BOLD, 20, right - 22 - vw, mid, shown, COLOR_ACCENT);

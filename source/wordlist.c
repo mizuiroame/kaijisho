@@ -167,3 +167,32 @@ void wordListClear(WordList *list)
 {
     list->count = 0;
 }
+
+// Anki's header lines (Anki 2.1.55 and later); older ones take the lines that follow as they are.
+static const char ANKI_HEADER[] = "#separator:tab\n#html:false\n#tags:kaijisho\n#columns:Word\tReading\tMeaning\n";
+
+bool wordListExportAnki(const WordList *list, const int *order, int count, const char *path)
+{
+    char fresh[WORD_PATH_MAX + sizeof(NEW_SUFFIX)];
+    snprintf(fresh, sizeof(fresh), "%s" NEW_SUFFIX, path);
+    FILE *f = fopen(fresh, "w");
+    if (!f)
+        return false;
+    fputs(ANKI_HEADER, f);
+    for (int i = 0; i < count; i++) {
+        int at = order ? order[i] : i;
+        if (at < 0 || at >= list->count)
+            continue;
+        const Word *w = &list->items[at];  // Its fields have no tabs nor line breaks: the list's file has none.
+        fprintf(f, "%s\t%s\t%s\n", w->head, strcmp(w->reading, w->head) ? w->reading : "", w->gloss);
+    }
+    bool good = !ferror(f);
+    good = fclose(f) == 0 && good;
+    if (good) {
+        remove(path);
+        good = rename(fresh, path) == 0;
+    }
+    if (!good)
+        remove(fresh);
+    return good;
+}

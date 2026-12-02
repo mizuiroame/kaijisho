@@ -28,4 +28,5 @@ void testEntry(void);
 void testKanji(void);
 void testSearch(void);
 void testHand(void);
+void testUpdate(void);
 void testWorker(void);

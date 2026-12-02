@@ -47,6 +47,7 @@ typedef enum {
     MENU_CLEAR_HISTORY,
     MENU_CLEAR_FAVORITES,
     MENU_SORT_FAVORITES,
+    MENU_EXPORT_FAVORITES,
     MENU_SETTINGS,
     MENU_EXIT,
     MENU_COUNT,
@@ -77,7 +78,7 @@ typedef struct {
 
 typedef enum { PANE_COMPONENTS, PANE_FOUND } Pane;
 
-typedef enum { ROW_OPEN, ROW_STEP, ROW_PICK, ROW_INFO } RowKind;
+typedef enum { ROW_OPEN, ROW_STEP, ROW_PICK, ROW_INFO, ROW_ACTION } RowKind;  // ACTION: A does it, no page.
 
 typedef struct {
     int id;
@@ -153,6 +154,8 @@ typedef struct App {
     SettingsPage settings_page;
     int settings_cursor;
     int pick_cursor;
+    unsigned update_seen;  // The update status last said.
+    bool update_manual;    // Asked from Settings: "up to date" and failures are said.
 } App;
 
 // app.c
@@ -188,6 +191,8 @@ void appToggleFavorite(App *app, const ListWord *word);
 void appAddHistory(App *app, const ListWord *word);
 void appSortFavorites(App *app);
 void appSaveList(App *app, const WordList *list);
+// Writes the favorites, in their order on screen, as a file for Anki next to the config folder, and says where.
+void appExportFavorites(App *app);
 
 // app_search.c
 void appStartSearch(App *app, const char *query, KdAsk ask);
@@ -246,3 +251,10 @@ void appPickChoose(App *app, int index);
 void appPanelButtons(App *app, uint64_t pressed);
 void appSaveSettings(App *app);
 const char *appStatusText(const App *app, KdPackage package);
+
+// app_update.c: the daily look for a new version (updatefetch.h), and what it found said.
+void appStartUpdates(App *app, const char *nro_path);
+void appStopUpdates(void);
+void appUpdatesTick(App *app);
+void appUpdatesActivate(App *app);
+void appUpdatesValue(const App *app, char *out, size_t size);

@@ -27,6 +27,8 @@ enum {
     S_RETRY,
     S_SOURCES,
     S_CREDITS,
+    S_UPDATE_AUTO,
+    S_UPDATE_NOW,
 };
 
 // --- The + menu ---
@@ -39,6 +41,7 @@ int appMenuRows(const App *app, MenuItem *out)
         out[n++] = MENU_RETRY;
     if (app->view == VIEW_HOME && app->tab == TAB_FAVORITES && app->favorites.count) {
         out[n++] = MENU_SORT_FAVORITES;
+        out[n++] = MENU_EXPORT_FAVORITES;
         out[n++] = MENU_CLEAR_FAVORITES;
     }
     if (app->view == VIEW_HOME && app->tab == TAB_HISTORY && app->history.count)
@@ -72,6 +75,7 @@ void appMenuChoose(App *app, MenuItem item)
             appSortFavorites(app);
             appSaveSettings(app);
             break;
+        case MENU_EXPORT_FAVORITES: appExportFavorites(app); break;
         case MENU_CLEAR_FAVORITES: confirm(app, CONFIRM_FAVORITES); break;
         case MENU_CLEAR_HISTORY: confirm(app, CONFIRM_HISTORY); break;
         case MENU_SETTINGS:
@@ -174,7 +178,9 @@ static int displayRows(const App *app, PanelRow *rows)
     static const char *const SIZES[PREFS_TEXT_SIZES] = {N_("Small"), N_("Medium"), N_("Large")};
     int n = 0;
     const Prefs *p = &app->prefs;
-    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_PICK, N_("Language"), N_("KaiJisho's own. Meanings are in English."));
+    PanelRow *r = add(rows, &n, S_LANGUAGE, ROW_PICK, N_("Language"),
+                      N_("KaiJisho's language. Meanings stay in English; example sentences use it when Tatoeba "
+                         "has them."));
     snprintf(r->value, sizeof(r->value), "%s", languageName(languageIndex(p->language)));
     setName(add(rows, &n, S_ACCENT, ROW_STEP, N_("Accent color"), N_("The color of the chosen row and the marks.")),
             themeAccentName(p->accent));
@@ -203,18 +209,29 @@ static int dataRows(const App *app, PanelRow *rows)
     return n;
 }
 
-int appSettingsRows(App *app, PanelRow *rows)
+// As KaiCards' About: credits, then the update check. Sources first: the dictionary's own credits.
+static int aboutRows(const App *app, PanelRow *rows)
 {
     int n = 0;
+    add(rows, &n, S_SOURCES, ROW_OPEN, N_("Sources"), N_("Where the dictionary comes from."));
+    add(rows, &n, S_CREDITS, ROW_OPEN, N_("Credits and licenses"), N_("What KaiJisho is made with."));
+    setName(add(rows, &n, S_UPDATE_AUTO, ROW_STEP, N_("Look for new versions"),
+                N_("Asks GitHub once a day whether there's a newer KaiJisho, and says so. Nothing else is sent.")),
+            onOff(app->prefs.update_check));
+    PanelRow *now = add(rows, &n, S_UPDATE_NOW, ROW_ACTION, N_("New version"),
+                        N_("A looks for one now, or installs the one found (checked against GitHub's SHA-256)."));
+    appUpdatesValue(app, now->value, sizeof(now->value));
+    return n;
+}
+
+int appSettingsRows(App *app, PanelRow *rows)
+{
     switch (app->settings_page) {
         case SET_MAIN: return mainRows(rows);
         case SET_SEARCH: return searchRows(app, rows);
         case SET_DISPLAY: return displayRows(app, rows);
         case SET_DATA: return dataRows(app, rows);
-        case SET_ABOUT:
-            add(rows, &n, S_SOURCES, ROW_OPEN, N_("Sources"), N_("Where the dictionary comes from."));
-            add(rows, &n, S_CREDITS, ROW_OPEN, N_("Credits and licenses"), N_("What KaiJisho is made with."));
-            return n;
+        case SET_ABOUT: return aboutRows(app, rows);
         default: return 0;  // Drawn as text (ui_panels.c).
     }
 }
@@ -238,7 +255,7 @@ void appSettingsBack(App *app)
     SettingsPage page = app->settings_page;
     if (page == SET_MAIN) {
         app->panel = PANEL_NONE;
-    } else if (page == SET_SOURCES || page == SET_CREDITS) {
+    } else if (page == SET_SOURCES || page == SET_CREDITS) {  // Back on the row it was opened from.
         openPage(app, SET_ABOUT);
         app->settings_cursor = page - SET_SOURCES;
     } else {
@@ -267,6 +284,7 @@ static void change(App *app, int id, int dir)
             break;
         case S_TEXT: p->text_size = wrap(p->text_size, dir, PREFS_TEXT_SIZES); break;
         case S_CLOCK: p->clock_24h = !p->clock_24h; break;
+        case S_UPDATE_AUTO: p->update_check = !p->update_check; break;
         default: return;
     }
     appSaveSettings(app);
@@ -286,6 +304,7 @@ void appSettingsActivate(App *app, int index, int dir)
         case S_SOURCES: openPage(app, SET_SOURCES); break;
         case S_CREDITS: openPage(app, SET_CREDITS); break;
         case S_RETRY: appOpenData(app); break;
+        case S_UPDATE_NOW: appUpdatesActivate(app); break;
         case S_LANGUAGE:
             app->panel = PANEL_PICK;
             app->pick_cursor = languageIndex(app->prefs.language);

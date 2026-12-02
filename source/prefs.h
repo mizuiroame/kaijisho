@@ -14,8 +14,10 @@ typedef struct {
     bool keep_history;
     bool show_examples;
     bool show_jlpt;
-    bool show_spanish;       // With the Spanish package.
     bool favorites_by_reading;
+    bool update_check;       // Asks GitHub at most once a day for a newer KaiJisho.
+    long long update_checked;  // When it last did (seconds since 1970), 0 never.
+    char update_tag[32];     // The newer version it found then ("v0.4.0"), "" none.
 } Prefs;
 
 void prefsDefaults(Prefs *p);

@@ -16,6 +16,7 @@ int main(void)
     testKanji();
     testSearch();
     testHand();
+    testUpdate();
     testWorker();
     printf("%d checks, %d failures\n", g_checks, g_failures);
     return g_failures ? 1 : 0;

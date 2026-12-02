@@ -108,8 +108,10 @@ int main(int argc, char **argv)
     sysinfoInit();
     static App app;
     appInit(&app, g_folder);
+    appStartUpdates(&app, argc > 0 ? argv[0] : NULL);  // The network starts only if a check is due (netInit).
     runLoop(&app);
 
+    appStopUpdates();  // Its download cancelled, its thread joined.
     appFree(&app);
     sysinfoExit();
     fontExit();

@@ -126,7 +126,8 @@ static void tellOtherVersions(App *app)
 {
     KdDbStatus s = app->status[KD_PACKAGE_EXAMPLES];
     if (s == KD_DB_OLDER || s == KD_DB_NEWER)
-        appNotice(app, NOTICE_ERROR, T("The example sentences' file is from another version of KaiJisho: they won't be shown."));
+        appNotice(app, NOTICE_ERROR,
+                  T("The example sentences' file is from another version of KaiJisho: they won't be shown."));
 }
 
 void appUpdate(App *app, uint64_t now_ns)
@@ -138,6 +139,7 @@ void appUpdate(App *app, uint64_t now_ns)
     }
     if (app->opened && app->tab == TAB_KANJI)
         appKanjiEnter(app);
+    appUpdatesTick(app);
     appTakeResults(app);
     appTakePages(app);
     appKanjiTake(app);

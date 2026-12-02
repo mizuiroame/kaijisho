@@ -50,7 +50,8 @@ static const char *const SQL[KD_SQLS] = {
     [KD_SQL_COMPONENTS] = "SELECT part, shape, strokes, members FROM component ORDER BY id",
     [KD_SQL_STROKES] = "SELECT body FROM strokes WHERE cp=?1",
     [KD_SQL_STROKES_ALL] = "SELECT cp, body FROM strokes ORDER BY cp",
-    [KD_SQL_EXAMPLES] = "SELECT l.sense, l.word, e.body, l.example FROM example_entry l JOIN example e ON e.id=l.example "
+    [KD_SQL_EXAMPLES] = "SELECT l.sense, l.word, e.body, l.example FROM example_entry l "
+                        "JOIN example e ON e.id=l.example "
                         "WHERE l.entry=?1 ORDER BY l.sense, l.example LIMIT ?2",
     [KD_SQL_KANJI_ES] = "SELECT body FROM kanji_es WHERE cp=?1",
     [KD_SQL_TRANSLATION] = "SELECT body FROM translation WHERE example=?1 AND lang=?2",

@@ -60,6 +60,20 @@ static void testWordList(void)
     CHECK(wordListLoad(&b) && b.count == 2 && b.items[0].entry == 5 && b.items[1].entry == 6 && b.items[1].when == 0);
     wordListFree(&a);
     wordListFree(&b);
+    writeText(LIST, "1\t1\t食べる\tたべる\tto eat\n2\t1\tバス\tバス\tbus\n");
+    CHECK(wordListLoad(&b) && b.count == 2);
+    int order[] = {1, 0, 7};  // 7 isn't there: left out.
+    CHECK(wordListExportAnki(&b, order, 3, FOLDER "/anki.txt") && access(FOLDER "/anki.txt.new", F_OK) != 0);
+    FILE *f = fopen(FOLDER "/anki.txt", "r");
+    char text[512] = "";
+    size_t n = f ? fread(text, 1, sizeof(text) - 1, f) : 0;
+    if (f)
+        fclose(f);
+    text[n] = 0;
+    CHECK(strcmp(text, "#separator:tab\n#html:false\n#tags:kaijisho\n#columns:Word\tReading\tMeaning\n"
+                       "バス\t\tbus\n食べる\tたべる\tto eat\n") == 0);  // A reading the same as the word: none.
+    CHECK(!wordListExportAnki(&b, NULL, b.count, FOLDER "/no/such/anki.txt"));
+    wordListFree(&b);
     wordListInit(&a, FOLDER "/no/such/list.txt", 3);
     CHECK(!wordListSave(&a));
     wordListFree(&a);
@@ -80,6 +94,10 @@ static void testPrefs(void)
     p.start_english = true;
     p.keep_history = false;
     snprintf(p.language, sizeof(p.language), "es");
+    CHECK(p.update_check && p.update_checked == 0 && !p.update_tag[0]);  // On by default, as the other Kai apps.
+    p.update_check = false;
+    p.update_checked = 1796083200LL;
+    snprintf(p.update_tag, sizeof(p.update_tag), "v0.4.0");
     CHECK(prefsSave(&p, SETTINGS));
     prefsDefaults(&q);
     CHECK(prefsLoad(&q, SETTINGS) && memcmp(&p, &q, sizeof(p)) == 0);

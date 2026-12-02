@@ -18,7 +18,7 @@ void prefsDefaults(Prefs *p)
     snprintf(p->language, sizeof(p->language), "en");
     p->clock_24h = true;
     p->text_size = 1;
-    p->keep_history = p->show_examples = p->show_jlpt = p->show_spanish = true;
+    p->keep_history = p->show_examples = p->show_jlpt = p->update_check = true;
 }
 
 static char *trim(char *s)
@@ -48,8 +48,8 @@ static void setValue(Prefs *p, const char *key, const char *value)
     } flags[] = {
         {"clock_24h", &p->clock_24h},         {"start_english", &p->start_english},
         {"keep_history", &p->keep_history},   {"show_examples", &p->show_examples},
-        {"show_spanish", &p->show_spanish},   {"show_jlpt", &p->show_jlpt},
-        {"favorites_by_reading", &p->favorites_by_reading},
+        {"show_jlpt", &p->show_jlpt},         {"favorites_by_reading", &p->favorites_by_reading},
+        {"update_check", &p->update_check},
     };
     int v;
     for (size_t i = 0; i < COUNT(flags); i++)
@@ -59,6 +59,10 @@ static void setValue(Prefs *p, const char *key, const char *value)
         p->accent = v;
     if (strcmp(key, "text_size") == 0 && number(value, PREFS_TEXT_SIZES - 1, &v))
         p->text_size = v;
+    if (strcmp(key, "update_checked") == 0)
+        p->update_checked = strtoll(value, NULL, 10);
+    if (strcmp(key, "update_tag") == 0 && strlen(value) < sizeof(p->update_tag) && !strpbrk(value, "/\\"))
+        snprintf(p->update_tag, sizeof(p->update_tag), "%s", value);
     if (strcmp(key, "language") == 0 && strlen(value) < sizeof(p->language) && !strpbrk(value, "/\\"))
         snprintf(p->language, sizeof(p->language), "%s", value);
 }
@@ -92,9 +96,11 @@ bool prefsSave(const Prefs *p, const char *file)
     fprintf(f, "# KaiJisho's settings\n");
     fprintf(f, "language = %s\naccent = %d\nclock_24h = %d\ntext_size = %d\n", p->language, p->accent, p->clock_24h,
             p->text_size);
-    fprintf(f, "start_english = %d\nkeep_history = %d\nshow_examples = %d\nshow_spanish = %d\n", p->start_english,
-            p->keep_history, p->show_examples, p->show_spanish);
+    fprintf(f, "start_english = %d\nkeep_history = %d\nshow_examples = %d\n", p->start_english, p->keep_history,
+            p->show_examples);
     fprintf(f, "favorites_by_reading = %d\nshow_jlpt = %d\n", p->favorites_by_reading, p->show_jlpt);
+    fprintf(f, "update_check = %d\nupdate_checked = %lld\nupdate_tag = %s\n", p->update_check, p->update_checked,
+            p->update_tag);
     bool good = !ferror(f);
     good = fclose(f) == 0 && good;
     if (!good)

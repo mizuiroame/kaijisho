@@ -17,3 +17,34 @@ SystemKeyboardResult systemKeyboardInput(const char *title, const char *initial,
     g_preview_typed = NULL;
     return SYSTEM_KEYBOARD_OK;
 }
+
+// The update check, without a network: preview.c sets what it "found".
+#include "updatefetch.h"
+
+UpdateStatus g_preview_update;
+bool g_preview_install_asked;
+
+void updateFetchInit(const char *nro_path)
+{
+    (void)nro_path;
+}
+
+bool updateFetchCheck(void)
+{
+    return false;
+}
+
+bool updateFetchInstall(void)
+{
+    g_preview_install_asked = true;
+    return true;
+}
+
+void updateFetchStatus(UpdateStatus *out)
+{
+    *out = g_preview_update;
+}
+
+void updateFetchExit(void)
+{
+}

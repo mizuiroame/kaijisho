@@ -11,3 +11,5 @@ RUN cd /usr/local/src/sqlite && gcc -O2 -shared -fPIC -DSQLITE_ENABLE_FTS5 -DSQL
       -Wl,-soname,libsqlite3.so.0 sqlite3.c -o /usr/local/lib/libsqlite3.so.0 -lm -lpthread -ldl && ldconfig
 ENV LD_LIBRARY_PATH=/usr/local/lib
 WORKDIR /src
+# jansson, for the update check's reading of GitHub's answer (source/updaterelease.c), as KaiCards' image has it.
+RUN apt-get update && apt-get install -y --no-install-recommends libjansson-dev && rm -rf /var/lib/apt/lists/*

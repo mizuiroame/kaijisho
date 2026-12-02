@@ -45,7 +45,7 @@ DATA		:=	assets
 INCLUDES	:=	include third_party third_party/sqlite
 APP_TITLE	?=	KaiJisho
 APP_AUTHOR	:=	Mizuiro
-APP_VERSION	:=	0.2.0
+APP_VERSION	?=	0.3.0
 #ROMFS	:=	romfs
 
 #---------------------------------------------------------------------------------
@@ -72,7 +72,7 @@ CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 ASFLAGS	:=	-g $(ARCH)
 LDFLAGS	=	-specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS	:= -lzstd -lnx -lm
+LIBS	:= -ljansson -lcurl -lz -lzstd -lnx -lm
 ifeq ($(GPU),1)
 LIBS	:= -lEGL $(LIBS)
 endif

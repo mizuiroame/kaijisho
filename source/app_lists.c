@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The lists of words: a search's results, the favorites and the history.
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
@@ -103,6 +104,23 @@ void appSaveList(App *app, const WordList *list)
 {
     if (!wordListSave(list))
         appNotice(app, NOTICE_ERROR, T("The list couldn't be saved on the SD card."));
+}
+
+#define ANKI_FILE "favorites-anki.txt"
+
+void appExportFavorites(App *app)
+{
+    char path[APP_FOLDER_MAX + 32], line[NOTICE_TEXT_MAX];
+    snprintf(path, sizeof(path), "%s", app->folder);
+    char *slash = strrchr(path, '/');  // Next to config, in the app's own folder.
+    snprintf(slash ? slash + 1 : path, sizeof(path) - (size_t)(slash ? slash + 1 - path : 0), "%s", ANKI_FILE);
+    if (!wordListExportAnki(&app->favorites, app->order, app->order_count, path)) {
+        appNotice(app, NOTICE_ERROR, T("The file for Anki couldn't be written on the SD card."));
+        return;
+    }
+    snprintf(line, sizeof(line), T("%d favorites saved for Anki in %s. On a PC: Anki, File, Import."), app->order_count,
+             path);
+    appNotice(app, NOTICE_DONE, line);
 }
 
 static const Word *g_sorted;  // qsort has no place for it; only the main thread sorts.

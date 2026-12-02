@@ -14,13 +14,16 @@ Tatoeba, KanjiVG, Yomitan, or Nintendo. "Nintendo Switch" is Nintendo's trademar
 | Component | Use | License |
 |---|---|---|
 | Yomitan 26.11.25.0 | `source/kd_rules_table.h` is its deinflection rules converted, and `source/kd_deinflect.c` follows its engine; `tests/yomitan_cases.tsv` is its tests | GPL-3.0-or-later (`third_party/Yomitan-GPL-3.0.txt`) |
-| KaiCards (Mizuiro) | `source/kd_vfs.c`, `source/applog.c` and the shared screens, text, touch and drawing | AGPL-3.0-or-later |
+| KaiCards (Mizuiro) | `source/kd_vfs.c`, `source/applog.c`, the update check (`source/update*.c`, `net.c`, `app_update.c`) and the shared screens, text, touch and drawing | AGPL-3.0-or-later |
 | Noto Sans | The text of the app | SIL OFL 1.1 (`NotoSans-OFL.txt`) |
 | stb_image, stb_truetype | Pictures, fonts | Public domain / MIT (in the files) |
 | libnx, libounce | The console | ISC (`libnx-ISC.txt`, `libounce-ISC.txt`) |
 | Mesa | GPU drawing | MIT (`Mesa-MIT.txt`, `Mesa-license.rst`) |
 | SQLite 3.54.1 | The databases | Public domain (`SQLite-public-domain.txt`) |
 | Zstandard | The records | BSD (`zstd-BSD.txt`) |
+| curl | The update check | curl (`curl-LICENSE.txt`) |
+| Jansson | GitHub's answer about the latest version | MIT (`Jansson-MIT.txt`) |
+| zlib | Used by curl | zlib (`zlib-LICENSE.txt`) |
 | Unicode 14 data | `source/kd_nfkc_table.h` is made from it | Unicode License V3 (`Unicode-V3.txt`) |
 
 The app's icon (`icon.jpg`, `docs/icons/`) is drawn by `tools/make_icon.py`; its kanji is Yuji Mai's (Kinuta Font

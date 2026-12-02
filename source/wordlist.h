@@ -32,3 +32,7 @@ int wordListFind(const WordList *list, int entry);
 bool wordListAdd(WordList *list, const Word *word);
 void wordListRemove(WordList *list, int index);
 void wordListClear(WordList *list);
+// Writes the words as a text file Anki imports (File > Import): a note for each, with the word, its reading
+// and its meaning, tagged "kaijisho". order: the indexes in the order wanted, or NULL for the list's own.
+// Written whole to another name first. False if it can't be written.
+bool wordListExportAnki(const WordList *list, const int *order, int count, const char *path);
