@@ -25,7 +25,8 @@ KaiPlayer, KaiRadio, KaiVideo, KaiReader and KaiCards. 辞書 (*jisho*) is Japan
   Display > Language; English by default). **The meanings are in English in every language**: JMdict's glosses in
   other languages have owners of their own and no permission for an app ([docs/legal.md](docs/legal.md)). The example
   sentences come in your language when Tatoeba has them.
-- By buttons and by touch, 1080p and sharper on a 4K TV.
+- By buttons and by touch (the right stick does what the d-pad does, or pages a list and scrolls a page), 1080p and
+  sharper on a 4K TV.
 
 It's an app of its own: **nothing you look up leaves the console**. The only thing it sends is a question to GitHub, at
 most once a day, whether there's a newer KaiJisho (Settings > About > Look for new versions turns it off).

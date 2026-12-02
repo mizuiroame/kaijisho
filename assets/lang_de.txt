@@ -45,8 +45,8 @@ language = Deutsch
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] Blättern  [<>] Link  [A] Link öffnen  [X] Favorit  [L][R] Wort  [Y] Suchen  [B] Zurück  [+] Menü
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] Wort  [A] Öffnen  [X] Striche erneut  [Y] Suchen  [B] Zurück  [+] Menü
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] Wort  [RS] Blättern  [A] Öffnen  [X] Striche erneut  [Y] Suchen  [B] Zurück  [+] Menü
 
 [A] Choose  [B] Back
 [A] Wählen  [B] Zurück
@@ -69,17 +69,17 @@ language = Deutsch
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] Öffnen  [L] Komponenten  [X] Leeren  [Y] Nach Lesung  [-] Schreiben  [ZL][ZR] Tabs  [+] Menü
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Öffnen  [X] Entfernen  [-] Reihenfolge  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [RS] Seite  [X] Entfernen  [-] Reihenfolge  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Öffnen  [X] Entfernen  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [RS] Seite  [X] Entfernen  [Y] Suchen  [ZL][ZR] Tabs  [+] Menü
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] Öffnen  [X] Wörter damit  [L] Papier  [Y] Leeren  [-] Komponenten  [ZL][ZR] Tabs
 
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] Öffnen  [Y] Suchen  [X] Favorit  [L][R] Sprache  [ZL][ZR] Tabs  [+] Menü
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Öffnen  [RS] Seite  [Y] Suchen  [X] Favorit  [L][R] Sprache  [ZL][ZR] Tabs  [+] Menü
 
 [B] Back
 [B] Zurück

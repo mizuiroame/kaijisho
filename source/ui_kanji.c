@@ -185,7 +185,7 @@ void uiDrawKanjiPage(App *app, uint64_t now_ns)
     uiDrawPageBar(app);
     int w = uiPillWidth("Y", T("Search"));
     uiDrawPill(MARGIN + 150, 14, w, 38, "Y", T("Search"), false, HIT_SEARCH, 0);
-    uiDrawFooter(T("[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu"));
+    uiDrawFooter(T("[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu"));
 }
 
 // --- The tab ---

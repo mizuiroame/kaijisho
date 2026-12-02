@@ -229,9 +229,25 @@ static void homeButtons(App *app, uint64_t pressed)
         listButtons(app, pressed);
 }
 
+// The right stick does what the d-pad does (as in KaiPlayer and KaiRadio), except up and down where they have a
+// job of their own, said in the help line: paging a list, scrolling a word's or a kanji's page.
+uint64_t appRightStickAsDpad(const App *app, uint64_t pressed)
+{
+    static const uint64_t MAP[4][2] = {{HidNpadButton_StickRLeft, HidNpadButton_Left},
+                                       {HidNpadButton_StickRRight, HidNpadButton_Right},
+                                       {HidNpadButton_StickRUp, HidNpadButton_Up},
+                                       {HidNpadButton_StickRDown, HidNpadButton_Down}};
+    bool own_vertical = app->panel == PANEL_NONE && (app->view != VIEW_HOME || app->tab != TAB_KANJI);
+    for (int i = 0; i < 4; i++)
+        if ((pressed & MAP[i][0]) && !(own_vertical && i >= 2))
+            pressed = (pressed & ~MAP[i][0]) | MAP[i][1];
+    return pressed;
+}
+
 void appHandleButtons(App *app, uint64_t pressed, uint64_t now_ns)
 {
     app->now_ns = now_ns;
+    pressed = appRightStickAsDpad(app, pressed);
     if (!pressed)
         return;
     if (pressed & ~(uint64_t)BUTTONS_STICKS)

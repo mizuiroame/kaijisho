@@ -194,7 +194,7 @@ static void drawWelcome(void)
 
 void uiDrawSearch(App *app, uint64_t now_ns)
 {
-    const char *help = T("[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
+    const char *help = T("[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu");
     if (app->opened && app->status[KD_PACKAGE_CORE] != KD_DB_OK) {
         uiDrawNoData(app, true);
         uiDrawFooter(T("[ZL][ZR] Tabs  [+] Menu"));
@@ -227,6 +227,6 @@ void uiDrawWords(App *app)
         paragraph(346, history ? T("The words you open are kept here.") : T("X on a word, or holding a finger on it, keeps it here."));
     }
     coverEnd();
-    uiDrawFooter(history ? T("[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu")
-                         : T("[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu"));
+    uiDrawFooter(history ? T("[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu")
+                         : T("[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu"));
 }

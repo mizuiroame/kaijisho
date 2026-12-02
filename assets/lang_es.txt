@@ -43,8 +43,8 @@ Salió la %s: A vuelve a buscar
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] Desplazar  [<>] Enlace  [A] Abrirlo  [X] Favorito  [L][R] Palabra  [Y] Buscar  [B] Atrás  [+] Menú
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] Palabra  [A] Abrir  [X] Repetir trazos  [Y] Buscar  [B] Atrás  [+] Menú
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] Palabra  [RS] Desplazar  [A] Abrir  [X] Repetir trazos  [Y] Buscar  [B] Atrás  [+] Menú
 
 [A] Choose  [B] Back
 [A] Elegir  [B] Atrás
@@ -67,17 +67,17 @@ Salió la %s: A vuelve a buscar
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] Abrir  [L] Componentes  [X] Limpiar  [Y] Por lectura  [-] Escribir  [ZL][ZR] Pestañas  [+] Menú
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Abrir  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Abrir  [RS] Página  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Abrir  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Abrir  [RS] Página  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú
+
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Abrir  [RS] Página  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] Abrir  [X] Palabras con él  [L] Papel  [Y] Limpiar  [-] Componentes  [ZL][ZR] Pestañas
-
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] Abrir  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú
 
 [B] Back
 [B] Atrás

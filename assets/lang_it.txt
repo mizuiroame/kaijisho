@@ -45,8 +45,8 @@ language = Italiano
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] Scorri  [<>] Link  [A] Apri il link  [X] Preferito  [L][R] Parola  [Y] Cerca  [B] Indietro  [+] Menu
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] Parola  [A] Apri  [X] Ripeti i tratti  [Y] Cerca  [B] Indietro  [+] Menu
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] Parola  [RS] Scorri  [A] Apri  [X] Ripeti i tratti  [Y] Cerca  [B] Indietro  [+] Menu
 
 [A] Choose  [B] Back
 [A] Scegli  [B] Indietro
@@ -69,17 +69,17 @@ language = Italiano
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] Apri  [L] Componenti  [X] Svuota  [Y] Per lettura  [-] Scrivi  [ZL][ZR] Schede  [+] Menu
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Apri  [X] Rimuovi  [-] Ordine  [Y] Cerca  [ZL][ZR] Schede  [+] Menu
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Apri  [RS] Pagina  [X] Rimuovi  [-] Ordine  [Y] Cerca  [ZL][ZR] Schede  [+] Menu
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] Apri  [X] Rimuovi  [Y] Cerca  [ZL][ZR] Schede  [+] Menu
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] Apri  [RS] Pagina  [X] Rimuovi  [Y] Cerca  [ZL][ZR] Schede  [+] Menu
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] Apri  [X] Parole con esso  [L] Foglio  [Y] Svuota  [-] Componenti  [ZL][ZR] Schede
 
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] Apri  [Y] Cerca  [X] Preferito  [L][R] Lingua  [ZL][ZR] Schede  [+] Menu
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] Apri  [RS] Pagina  [Y] Cerca  [X] Preferito  [L][R] Lingua  [ZL][ZR] Schede  [+] Menu
 
 [B] Back
 [B] Indietro

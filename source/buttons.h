@@ -44,4 +44,6 @@ enum {
 #define BUTTONS_STICKS (HidNpadButton_StickLLeft | HidNpadButton_StickLUp | HidNpadButton_StickLRight | \
                         HidNpadButton_StickLDown | HidNpadButton_StickRLeft | HidNpadButton_StickRUp | \
                         HidNpadButton_StickRRight | HidNpadButton_StickRDown)
-#define BUTTONS_REPEATING (BUTTONS_UP | BUTTONS_DOWN | BUTTONS_PAGE_UP | BUTTONS_PAGE_DOWN)
+// Held, they repeat; the right stick's left and right too (they're the d-pad's: app.c).
+#define BUTTONS_REPEATING (BUTTONS_UP | BUTTONS_DOWN | BUTTONS_PAGE_UP | BUTTONS_PAGE_DOWN | HidNpadButton_StickRLeft | \
+                           HidNpadButton_StickRRight)

@@ -45,8 +45,8 @@ language = 日本語
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] スクロール  [<>] リンク  [A] リンクを開く  [X] お気に入り  [L][R] 単語  [Y] 検索  [B] 戻る  [+] メニュー
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] 単語  [A] 開く  [X] 筆順を再生  [Y] 検索  [B] 戻る  [+] メニュー
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 単語  [RS] スクロール  [A] 開く  [X] 筆順を再生  [Y] 検索  [B] 戻る  [+] メニュー
 
 [A] Choose  [B] Back
 [A] 決定  [B] 戻る
@@ -69,17 +69,17 @@ language = 日本語
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 開く  [L] 部首  [X] クリア  [Y] 読みで  [-] 手書き  [ZL][ZR] タブ  [+] メニュー
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 開く  [X] 外す  [-] 並び順  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [RS] ページ  [X] 外す  [-] 並び順  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 開く  [X] 外す  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [RS] ページ  [X] 外す  [Y] 検索  [ZL][ZR] タブ  [+] メニュー
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] 開く  [X] この字の単語  [L] 用紙  [Y] クリア  [-] 部首  [ZL][ZR] タブ
 
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] 開く  [Y] 検索  [X] お気に入り  [L][R] 言語  [ZL][ZR] タブ  [+] メニュー
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 開く  [RS] ページ  [Y] 検索  [X] お気に入り  [L][R] 言語  [ZL][ZR] タブ  [+] メニュー
 
 [B] Back
 [B] 戻る

@@ -163,6 +163,8 @@ void appInit(App *app, const char *folder);
 void appFree(App *app);
 void appUpdate(App *app, uint64_t now_ns);
 void appHandleButtons(App *app, uint64_t pressed, uint64_t now_ns);
+// pressed with the right stick's directions as the d-pad's, where the screen gives them no job of its own.
+uint64_t appRightStickAsDpad(const App *app, uint64_t pressed);
 void appHandleTouch(App *app, bool touching, int x, int y, uint64_t now_ns);
 void appNotice(App *app, NoticeKind kind, const char *text);
 // Finds the databases again and opens them.

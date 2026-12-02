@@ -45,8 +45,8 @@ language = 简体中文
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] 滚动  [<>] 链接  [A] 打开链接  [X] 收藏  [L][R] 单词  [Y] 搜索  [B] 返回  [+] 菜单
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] 单词  [A] 打开  [X] 重放笔顺  [Y] 搜索  [B] 返回  [+] 菜单
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 单词  [RS] 滚动  [A] 打开  [X] 重放笔顺  [Y] 搜索  [B] 返回  [+] 菜单
 
 [A] Choose  [B] Back
 [A] 选择  [B] 返回
@@ -69,17 +69,17 @@ language = 简体中文
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 打开  [L] 部件  [X] 清空  [Y] 按读音  [-] 手写  [ZL][ZR] 标签  [+] 菜单
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 打开  [X] 移除  [-] 顺序  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [RS] 翻页  [X] 移除  [-] 顺序  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 打开  [X] 移除  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [RS] 翻页  [X] 移除  [Y] 搜索  [ZL][ZR] 标签  [+] 菜单
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] 打开  [X] 含此字的词  [L] 纸  [Y] 清空  [-] 部件  [ZL][ZR] 标签
 
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] 打开  [Y] 搜索  [X] 收藏  [L][R] 语言  [ZL][ZR] 标签  [+] 菜单
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 打开  [RS] 翻页  [Y] 搜索  [X] 收藏  [L][R] 语言  [ZL][ZR] 标签  [+] 菜单
 
 [B] Back
 [B] 返回

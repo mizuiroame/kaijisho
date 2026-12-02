@@ -45,8 +45,8 @@ language = 한국어
 [^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu
 [^v] 스크롤  [<>] 링크  [A] 링크 열기  [X] 즐겨찾기  [L][R] 단어  [Y] 검색  [B] 뒤로  [+] 메뉴
 
-[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
-[^v] 단어  [A] 열기  [X] 획순 다시  [Y] 검색  [B] 뒤로  [+] 메뉴
+[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu
+[^v] 단어  [RS] 스크롤  [A] 열기  [X] 획순 다시  [Y] 검색  [B] 뒤로  [+] 메뉴
 
 [A] Choose  [B] Back
 [A] 선택  [B] 뒤로
@@ -69,17 +69,17 @@ language = 한국어
 [A] Open  [L] Components  [X] Clear  [Y] By reading  [-] Write  [ZL][ZR] Tabs  [+] Menu
 [A] 열기  [L] 부수  [X] 지우기  [Y] 읽기로  [-] 손글씨  [ZL][ZR] 탭  [+] 메뉴
 
-[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 열기  [X] 제거  [-] 순서  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
+[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [RS] 페이지  [X] 제거  [-] 순서  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
 
-[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
-[A] 열기  [X] 제거  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
+[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [RS] 페이지  [X] 제거  [Y] 검색  [ZL][ZR] 탭  [+] 메뉴
 
 [A] Open  [X] Words with it  [L] Paper  [Y] Clear  [-] Components  [ZL][ZR] Tabs
 [A] 열기  [X] 이 한자의 단어  [L] 용지  [Y] 지우기  [-] 부수  [ZL][ZR] 탭
 
-[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
-[A] 열기  [Y] 검색  [X] 즐겨찾기  [L][R] 언어  [ZL][ZR] 탭  [+] 메뉴
+[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu
+[A] 열기  [RS] 페이지  [Y] 검색  [X] 즐겨찾기  [L][R] 언어  [ZL][ZR] 탭  [+] 메뉴
 
 [B] Back
 [B] 뒤로

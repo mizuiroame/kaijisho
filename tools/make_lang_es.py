@@ -37,17 +37,17 @@ PAIRS = {
     "[<>] Change  [A] Choose  [B] Back": "[<>] Cambiar  [A] Elegir  [B] Atrás",
     "[^v] Scroll  [<>] Link  [A] Open link  [X] Favorite  [L][R] Word  [Y] Search  [B] Back  [+] Menu":
         "[^v] Desplazar  [<>] Enlace  [A] Abrirlo  [X] Favorito  [L][R] Palabra  [Y] Buscar  [B] Atrás  [+] Menú",
-    "[^v] Word  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu":
-        "[^v] Palabra  [A] Abrir  [X] Repetir trazos  [Y] Buscar  [B] Atrás  [+] Menú",
+    "[^v] Word  [RS] Scroll  [A] Open  [X] Strokes again  [Y] Search  [B] Back  [+] Menu":
+        "[^v] Palabra  [RS] Desplazar  [A] Abrir  [X] Repetir trazos  [Y] Buscar  [B] Atrás  [+] Menú",
     "[A] Choose  [B] Back": "[A] Elegir  [B] Atrás",
     "[A] Choose  [B] Close": "[A] Elegir  [B] Cerrar",
     "[A] Choose  [B] Close  [+] Exit": "[A] Elegir  [B] Cerrar  [+] Salir",
     "[A] Open  [B] Close": "[A] Abrir  [B] Cerrar",
-    "[A] Open  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu":
-        "[A] Abrir  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
-    "[A] Open  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu": "[A] Abrir  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
-    "[A] Open  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu":
-        "[A] Abrir  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [RS] Page  [X] Remove  [-] Order  [Y] Search  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [RS] Página  [X] Quitar  [-] Orden  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [RS] Page  [X] Remove  [Y] Search  [ZL][ZR] Tabs  [+] Menu": "[A] Abrir  [RS] Página  [X] Quitar  [Y] Buscar  [ZL][ZR] Pestañas  [+] Menú",
+    "[A] Open  [RS] Page  [Y] Search  [X] Favorite  [L][R] Language  [ZL][ZR] Tabs  [+] Menu":
+        "[A] Abrir  [RS] Página  [Y] Buscar  [X] Favorito  [L][R] Idioma  [ZL][ZR] Pestañas  [+] Menú",
     "[B] Back": "[B] Atrás",
     "[ZL][ZR] Tabs  [+] Menu": "[ZL][ZR] Pestañas  [+] Menú",
     "A Japanese dictionary for Switch 2 homebrew, by Mizuiro. Free software under the GNU AGPL 3.0 or later.":

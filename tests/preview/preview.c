@@ -582,6 +582,75 @@ static void updateScreens(App *app)
     turn(app);
 }
 
+// The right stick, on every screen: the d-pad's job, or its own where the help line says so (a list's page, a
+// page's scroll).
+static void rightStick(App *app)
+{
+    // A list: left and right page as the d-pad does; up and down page too (its own job, "[RS] Page").
+    type(app, "か");
+    int start = app->search_list.cursor;
+    press(app, HidNpadButton_StickRRight);
+    int by_stick = app->search_list.cursor;
+    app->search_list.cursor = start;
+    press(app, HidNpadButton_Right);
+    expect(by_stick == app->search_list.cursor && by_stick > start + 1, "right stick right pages a list, as the d-pad");
+    press(app, HidNpadButton_StickRLeft);
+    expect(app->search_list.cursor == start, "right stick left pages back");
+    press(app, HidNpadButton_StickRDown);
+    expect(app->search_list.cursor == by_stick, "right stick down pages down (its own job)");
+    press(app, HidNpadButton_StickRUp);
+    // A word's page: left and right choose a link, as the d-pad; up and down scroll (as the d-pad, faster).
+    press(app, HidNpadButton_A);
+    expect(app->view == VIEW_WORD, "a word's page");
+    int link = app->nav[app->nav_count - 1].link;
+    press(app, HidNpadButton_StickRRight);
+    expect(app->link_count < 2 || app->nav[app->nav_count - 1].link == link + 1, "right stick right: the next link");
+    press(app, HidNpadButton_StickRLeft);
+    expect(app->nav[app->nav_count - 1].link == link, "right stick left: the link before");
+    // A kanji's page: up and down scroll the page ("[RS] Scroll"), the d-pad moves among its words.
+    press(app, HidNpadButton_A);
+    if (app->view == VIEW_KANJI) {
+        int scroll = app->nav[app->nav_count - 1].scroll;
+        press(app, HidNpadButton_StickRDown);
+        expect(app->nav[app->nav_count - 1].scroll > scroll && app->nav[app->nav_count - 1].link == 0,
+               "right stick down scrolls a kanji's page");
+    }
+    for (int i = 0; i < 8 && app->view != VIEW_HOME; i++)
+        press(app, HidNpadButton_B);
+    // The Kanji tab's grid: all four as the d-pad.
+    tap(app, HIT_TAB, TAB_KANJI);
+    app->grid.cursor = 0;
+    press(app, HidNpadButton_StickRRight);
+    expect(app->grid.cursor == 1, "right stick right moves in the grid");
+    press(app, HidNpadButton_StickRDown);
+    expect(app->grid.cursor == 1 + GRID_COLUMNS, "right stick down moves a row down in the grid");
+    press(app, HidNpadButton_StickRUp);
+    press(app, HidNpadButton_StickRLeft);
+    expect(app->grid.cursor == 0, "and back");
+    tap(app, HIT_TAB, TAB_SEARCH);
+    // The + menu and Settings: as the d-pad.
+    press(app, HidNpadButton_Plus);
+    press(app, HidNpadButton_StickRDown);
+    expect(app->menu_cursor == 1, "right stick down in the + menu");
+    press(app, HidNpadButton_StickRUp);
+    expect(app->menu_cursor == 0, "right stick up in the + menu");
+    press(app, HidNpadButton_B);
+    appMenuChoose(app, MENU_SETTINGS);
+    press(app, HidNpadButton_StickRDown);
+    expect(app->settings_cursor == 1, "right stick down in Settings");
+    press(app, HidNpadButton_A);
+    expect(app->settings_page == SET_DISPLAY, "Display");
+    app->settings_cursor = 1;
+    int accent = app->prefs.accent;
+    press(app, HidNpadButton_StickRRight);
+    expect(app->prefs.accent != accent, "right stick right changes a value");
+    press(app, HidNpadButton_StickRLeft);
+    expect(app->prefs.accent == accent, "right stick left changes it back");
+    press(app, HidNpadButton_B);
+    press(app, HidNpadButton_B);
+    expect(app->panel == PANEL_NONE, "Settings closed");
+}
+
 // Every notice the app can show, with its longest arguments, in the language in use: none may be cut.
 static void noticeTexts(App *app)
 {
@@ -759,6 +828,7 @@ static void run(App *app, const char *language)
     listScreens(app);
     settingsScreens(app);
     noticeTexts(app);
+    rightStick(app);
     textSizes(app);
     type(app, "学校");  // Its example has German, French and Chinese, besides English.
     press(app, HidNpadButton_A);
