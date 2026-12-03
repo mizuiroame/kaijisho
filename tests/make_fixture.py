@@ -123,6 +123,7 @@ NAMES_DTD = """<?xml version="1.0" encoding="UTF-8"?>
 <!-- <name_type> entities -->
 <!ENTITY fem "female given name or forename">
 <!ENTITY given "given name or forename, gender not specified">
+<!ENTITY person "full name of a particular person">
 <!ENTITY place "place name">
 <!ENTITY surname "family or surname">
 ]>
@@ -131,19 +132,32 @@ NAMES_DTD = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
-def name(number: int, kanji: list[str], kana: list[str], *trans: tuple[list[str], list[str]]) -> str:
+def name(number: int, kanji: list[str], kana: list[str], *trans: tuple[list[str], list[str]], marked: bool = False) -> str:
     k = "".join(f"<k_ele><keb>{t}</keb></k_ele>" for t in kanji)
-    r = "".join(f"<r_ele><reb>{t}</reb></r_ele>" for t in kana)
+    pri = "<re_pri>spec1</re_pri>" if marked else ""
+    r = "".join(f"<r_ele><reb>{t}</reb>{pri}</r_ele>" for t in kana)
     t = "".join("<trans>" + "".join(f"<name_type>&{c};</name_type>" for c in types)
                 + "".join(f"<trans_det>{d}</trans_det>" for d in details) + "</trans>" for types, details in trans)
     return f"<entry><ent_seq>{number}</ent_seq>{k}{r}{t}</entry>\n"
 
 
 def names() -> str:
-    return (name(5000001, ["田中"], ["たなか"], (["surname"], ["Tanaka"]))
+    """In the package, by how much they're used (tools/kdb/name_rank.py): 田中 たなか (5000001), 東京, 田中
+    (5000004), 角栄, 佐藤, 栄作 (each once: in 田中角栄, 佐藤栄作 or 東京駅), then 東京駅 (marked well known), 他中,
+    田中角栄, 里 and 佐藤栄作 (with kanji), then さくら and タナカ."""
+    return (name(5000000, ["他中"], ["たなか"], (["surname"], ["Tanaka"]))
+            + name(5000001, ["田中"], ["たなか"], (["surname"], ["Tanaka"]))
             + name(5000002, [], ["さくら", "サクラ"], (["fem", "given"], ["Sakura"]))
             + name(5000003, ["東京", "東亰"], ["とうきょう"], (["place"], ["Tokyo", "Tokyo (capital)"]))
-            + name(5000004, ["田中"], ["たなか", "でんちゅう"], (["place"], ["Tanaka"]), (["surname"], ["Denchuu"])))
+            + name(5000004, ["田中"], ["たなか", "でんちゅう"], (["place"], ["Tanaka"]), (["surname"], ["Denchuu"]))
+            + name(5000005, [], ["タナカ"], (["surname"], ["Tanaka"]))
+            + name(5000006, ["田中角栄"], ["たなかかくえい"], (["person"], ["Tanaka Kakuei"]))
+            + name(5000007, ["角栄"], ["かくえい"], (["given"], ["Kakuei"]))
+            + name(5000008, ["東京駅"], ["とうきょうえき"], (["place"], ["Tokyo Station"]), marked=True)
+            + name(5000009, ["佐藤"], ["さとう"], (["surname"], ["Satō"]))
+            + name(5000010, ["里"], ["さと"], (["given"], ["Sato"]))
+            + name(5000011, ["佐藤栄作"], ["さとうえいさく"], (["person"], ["Satō Eisaku"]))
+            + name(5000012, ["栄作"], ["えいさく"], (["given"], ["Eisaku"])))
 
 
 def write_sources(folder: Path) -> None:

@@ -47,7 +47,11 @@ def parse_entry(element: ET.Element) -> dict:
                   and d.text not in trans]
     if not kana:
         raise DataError(f"a name without a reading: {element.findtext('ent_seq')}")
-    return {"id": int(element.findtext("ent_seq")), "kanji": kanji, "kana": kana, "types": types, "trans": trans}
+    # JMnedict marks a few thousand well-known names (all "spec1") with a priority.
+    marked = any(part.find(tag) is not None for part, tag in [(k, "ke_pri") for k in element.findall("k_ele")]
+                 + [(r, "re_pri") for r in element.findall("r_ele")])
+    return {"id": int(element.findtext("ent_seq")), "kanji": kanji, "kana": kana, "types": types, "trans": trans,
+            "marked": marked}
 
 
 class Jmnedict:

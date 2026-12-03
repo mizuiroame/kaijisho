@@ -5,7 +5,7 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
-from . import codec, examples, gloss, jlpt, kanji, rank, strokes
+from . import codec, examples, gloss, jlpt, kanji, name_rank, rank, strokes
 from .database import GLOSS_FTS, Compressor, Database
 from .jmdict import Jmdict
 from .names import Jmnedict
@@ -54,6 +54,9 @@ NAMES_SCHEMA = (
     "CREATE TABLE name(id INTEGER PRIMARY KEY, head TEXT, reading TEXT, types INTEGER, trans TEXT)",
     "CREATE TABLE name_form(norm TEXT, name INTEGER, PRIMARY KEY(norm, name)) WITHOUT ROWID",
 )
+# Names are numbered from here (never a JMdict word's number), in name_rank's order, which meta's name_order names.
+NAME_FIRST = 5000000
+NAME_ORDER = "used"
 Log = Callable[[str, object], None]
 
 
@@ -231,20 +234,21 @@ def build_spanish(sources: Path, out: Path, meta: dict, log: Log) -> None:
 
 def build_names(sources: Path, out: Path, meta: dict, log: Log) -> None:
     """Each name as shown (head, its reading when the head isn't kana, its kinds as bits of name_type, its
-    translations), and every written form and reading as a search key."""
+    translations), and every written form and reading as a search key. Numbered from NAME_FIRST, the most used
+    first (name_rank.py): the app (1.0 too) lists the names of a key by their number."""
     source = Jmnedict(sources / "JMnedict/JMnedict.xml.gz")
     bit = {code: i for i, (code, _) in enumerate(source.types)}
     names, forms = [], set()
-    for entry in source.entries():
+    for number, entry in enumerate(name_rank.ranked(list(source.entries())), NAME_FIRST):
         kanji, kana = entry["kanji"], entry["kana"]
         types = sum(1 << bit[code] for code in entry["types"])
-        names.append((entry["id"], kanji[0] if kanji else kana[0], kana[0] if kanji else "", types,
+        names.append((number, kanji[0] if kanji else kana[0], kana[0] if kanji else "", types,
                       "; ".join(entry["trans"])))
-        forms.update((normalize(text), entry["id"]) for text in kanji + kana)
-    meta = {**meta, "package": "names", "jmdict_date": source.date, "names": len(names)}
+        forms.update((normalize(text), number) for text in kanji + kana)
+    meta = {**meta, "package": "names", "jmdict_date": source.date, "names": len(names), "name_order": NAME_ORDER}
     db = Database(out, NAMES_SCHEMA)
     db.rows("name_type", [(i, code, name) for i, (code, name) in enumerate(source.types)])
-    db.rows("name", sorted(names))
+    db.rows("name", names)
     db.rows("name_form", sorted(forms))
     db.finish(meta)
     log("names", len(names))

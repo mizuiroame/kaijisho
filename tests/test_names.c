@@ -1,6 +1,8 @@
 // Proper names (JMnedict), the optional package: finding them (kd_names.c), as rows after a search's words
 // (kd_worker.c), in a release and in the data folder (datarelease.c, kd_files.c). The fixture's names are
-// make_fixture.py's: 田中/たなか twice (a surname and a place), さくら, 東京.
+// make_fixture.py's, numbered the most used first: 田中/たなか (5000000, a surname), 東京 (5000001), 田中/たなか
+// (5000002, a place and a surname), 角栄, 佐藤 (5000004), 栄作, 東京駅, 他中 (5000007), 田中角栄, 里 (5000009),
+// 佐藤栄作, さくら (5000011), タナカ (5000012).
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,18 +28,20 @@ static void testFind(void)
     KdDb *db = kdDbOpen(NAMES_DB, KD_PACKAGE_NAMES, &status);
     CHECK(db && status == KD_DB_OK && strcmp(kdDbDate(db), "2026-12-01") == 0);
     KdName names[KD_NAMES_MAX];
-    CHECK(kdNamesFind(db, "たなか", names, KD_NAMES_MAX) == 2);
-    CHECK(names[0].id == 5000001 && !strcmp(names[0].head, "田中") && !strcmp(names[0].reading, "たなか"));
+    // The most used first: 田中 before 他中, as numbered by the converter.
+    CHECK(kdNamesFind(db, "たなか", names, KD_NAMES_MAX) == 4);
+    CHECK(names[0].id == 5000000 && !strcmp(names[0].head, "田中") && !strcmp(names[0].reading, "たなか"));
     CHECK(!strcmp(names[0].kinds, "surname") && !strcmp(names[0].trans, "Tanaka"));
-    CHECK(names[1].id == 5000004 && !strcmp(names[1].kinds, "place,surname") && !strcmp(names[1].trans, "Tanaka; Denchuu"));
-    CHECK(kdNamesFind(db, "たなか", names, 1) == 1 && names[0].id == 5000001);
+    CHECK(names[1].id == 5000002 && !strcmp(names[1].kinds, "place,surname") && !strcmp(names[1].trans, "Tanaka; Denchuu"));
+    CHECK(!strcmp(names[2].head, "他中") && !strcmp(names[3].head, "タナカ") && !names[3].reading[0]);
+    CHECK(kdNamesFind(db, "たなか", names, 1) == 1 && names[0].id == 5000000);
     CHECK(kdNamesFind(db, "さくら", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "さくら") && !names[0].reading[0]);
     CHECK(!strcmp(names[0].kinds, "fem,given"));
     CHECK(kdNamesFind(db, "東亰", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "東京"));
     CHECK(kdNamesFind(db, "たべる", names, KD_NAMES_MAX) == 0);
     // As typed: Japanese (katakana too) and romaji, each name once.
-    CHECK(kdNamesSearch(db, "サクラ", names, KD_NAMES_MAX) == 1 && names[0].id == 5000002);
-    CHECK(kdNamesSearch(db, "tanaka", names, KD_NAMES_MAX) == 2 && names[1].id == 5000004);
+    CHECK(kdNamesSearch(db, "サクラ", names, KD_NAMES_MAX) == 1 && names[0].id == 5000011);
+    CHECK(kdNamesSearch(db, "tanaka", names, KD_NAMES_MAX) == 4 && names[0].id == 5000000 && names[1].id == 5000002);
     CHECK(kdNamesSearch(db, "toukyou", names, KD_NAMES_MAX) == 1 && kdNamesSearch(db, "田中", names, 1) == 1);
     CHECK(kdNamesSearch(db, "house!", names, KD_NAMES_MAX) == 0 && kdNamesSearch(db, "", names, KD_NAMES_MAX) == 0);
     CHECK(kdNamesSearch(NULL, "tanaka", names, KD_NAMES_MAX) == -1);
@@ -74,8 +78,9 @@ static void testWorkerNames(void)
     if (!w)
         return;
     KdResults *r = search(w, KD_ASK_JAPANESE, "tanaka");
-    CHECK(r && !r->failed && nameRows(r) == 2 && r->rows[r->count - 1].hit.entry == 5000004);
-    CHECK(r && !strcmp(r->rows[r->count - 2].kinds, "surname") && !strcmp(r->rows[r->count - 2].gloss, "Tanaka"));
+    CHECK(r && !r->failed && nameRows(r) == 4 && r->rows[r->count - 1].hit.entry == 5000012);
+    CHECK(r && !strcmp(r->rows[r->count - 4].head, "田中") && !strcmp(r->rows[r->count - 4].kinds, "surname"));
+    CHECK(r && !strcmp(r->rows[r->count - 4].gloss, "Tanaka"));
     kdResultsFree(r);
     r = search(w, KD_ASK_JAPANESE, "たべる");  // Words first, then no names.
     CHECK(r && r->count > 0 && r->rows[0].hit.match != KD_MATCH_NAME && nameRows(r) == 0);

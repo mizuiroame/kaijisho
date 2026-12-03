@@ -21,7 +21,7 @@ import make_manifest  # noqa: E402
 import make_release  # noqa: E402
 import lang_check  # noqa: E402
 import make_rules  # noqa: E402
-from kdb import DataError, examples, gloss, jmdict, kanji, packages, rank, strokes  # noqa: E402
+from kdb import DataError, examples, gloss, jmdict, kanji, name_rank, packages, rank, strokes  # noqa: E402
 from kdb import names as jmnedict  # noqa: E402
 from kdb.codec import Packer  # noqa: E402
 from kdb.norm import normalize  # noqa: E402
@@ -294,14 +294,57 @@ def test_names_package(sources: Path, tmp_path: Path) -> None:
     assert meta["package"] == "names" and meta["jmdict_date"] == "2026-12-01" and "JMnedict" in meta["license"]
     bits = {code: 1 << i for i, code in db.execute("SELECT id, code FROM name_type")}
     rows = {r[0]: r[1:] for r in db.execute("SELECT id, head, reading, types, trans FROM name")}
-    assert rows[5000001] == ("田中", "たなか", bits["surname"], "Tanaka")
-    assert rows[5000002] == ("さくら", "", bits["fem"] | bits["given"], "Sakura")
-    assert rows[5000003] == ("東京", "とうきょう", bits["place"], "Tokyo; Tokyo (capital)")
-    assert rows[5000004] == ("田中", "たなか", bits["place"] | bits["surname"], "Tanaka; Denchuu")
-    forms = set(db.execute("SELECT norm, name FROM name_form"))
-    assert forms == {("田中", 5000001), ("たなか", 5000001), ("さくら", 5000002), ("東京", 5000003), ("東亰", 5000003),
-                     ("とうきょう", 5000003), ("田中", 5000004), ("たなか", 5000004), ("でんちゅう", 5000004)}
+    # Numbered from 5000000, the most used first (tools/kdb/name_rank.py; make_fixture.names says why).
+    assert [rows[i][0] for i in sorted(rows)] == ["田中", "東京", "田中", "角栄", "佐藤", "栄作", "東京駅", "他中",
+                                                  "田中角栄", "里", "佐藤栄作", "さくら", "タナカ"]
+    assert min(rows) == 5000000 and max(rows) == 5000012
+    assert rows[5000000] == ("田中", "たなか", bits["surname"], "Tanaka")
+    assert rows[5000011] == ("さくら", "", bits["fem"] | bits["given"], "Sakura")
+    assert rows[5000001] == ("東京", "とうきょう", bits["place"], "Tokyo; Tokyo (capital)")
+    assert rows[5000002] == ("田中", "たなか", bits["place"] | bits["surname"], "Tanaka; Denchuu")
+    forms = set(db.execute("SELECT norm, name FROM name_form WHERE name IN (5000000, 5000001, 5000002, 5000011)"))
+    assert forms == {("田中", 5000000), ("たなか", 5000000), ("さくら", 5000011), ("東京", 5000001), ("東亰", 5000001),
+                     ("とうきょう", 5000001), ("田中", 5000002), ("たなか", 5000002), ("でんちゅう", 5000002)}
+    # The app's query (source/kd_db.c, the same in 1.0) gives them in that order.
+    found = db.execute("SELECT n.head FROM name_form f JOIN name n ON n.id=f.name WHERE f.norm=? ORDER BY n.id",
+                       ("たなか",)).fetchall()
+    assert [h for h, in found] == ["田中", "田中", "他中", "タナカ"]
     db.close()
+
+
+def name_entry(number: int, kanji: list[str], kana: list[str], types: list[str], marked: bool = False) -> dict:
+    return {"id": number, "kanji": kanji, "kana": kana, "types": types, "trans": [], "marked": marked}
+
+
+def test_names_used_in_full_names_come_first() -> None:
+    entries = [name_entry(1, ["他中"], ["たなか"], ["surname"]), name_entry(2, ["田中"], ["たなか"], ["surname"]),
+               name_entry(3, ["田中"], ["たなた"], ["surname"]), name_entry(4, ["角栄"], ["かくえい"], ["given"]),
+               name_entry(5, ["田中角栄"], ["たなかかくえい"], ["person"]),
+               name_entry(6, ["田中真紀子"], ["たなかまきこ"], ["person"]),
+               name_entry(7, ["真紀子"], ["まきこ"], ["fem"])]
+    count = name_rank.uses(entries)
+    # A person's name counts only where both parts are names: 田中|角栄, not 田中角|栄.
+    assert count[("田中", "たなか")] == 2 and count[("角栄", "かくえい")] == 1 and count[("田中", "たなた")] == 0
+    assert count[("田中角", "たなかかく")] == 0 and count[("栄", "えい")] == 0
+    assert [e["id"] for e in name_rank.ranked(entries)] == [2, 4, 7, 1, 3, 5, 6]
+
+
+def test_names_other_names_start_with() -> None:
+    entries = [name_entry(1, ["東亰"], ["とうきょう"], ["place"]), name_entry(2, ["東京"], ["とうきょう"], ["place"]),
+               name_entry(3, ["東京駅"], ["とうきょうえき"], ["station"]), name_entry(4, [], ["とうきょう"], ["fem"]),
+               name_entry(5, ["東教"], ["とうきょう"], ["surname"], marked=True)]
+    # 東京 starts 東京駅; then the marked one, then kanji before kana, then JMnedict's order.
+    assert [e["id"] for e in name_rank.ranked(entries)] == [2, 5, 1, 3, 4]
+
+
+def test_names_marked_well_known(tmp_path: Path) -> None:
+    body = ("<entry><ent_seq>1</ent_seq><k_ele><keb>東京駅</keb></k_ele><r_ele><reb>とうきょうえき</reb>"
+            "<re_pri>spec1</re_pri></r_ele><trans><name_type>&place;</name_type></trans></entry>"
+            "<entry><ent_seq>2</ent_seq><r_ele><reb>さくら</reb></r_ele><trans><name_type>&fem;</name_type></trans></entry>")
+    path = tmp_path / "n.gz"
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        f.write(make_fixture.NAMES_DTD + body + "</JMnedict>\n")
+    assert [e["marked"] for e in jmnedict.Jmnedict(path).entries()] == [True, False]
 
 
 NAME = "<entry><ent_seq>1</ent_seq>{}</entry>"

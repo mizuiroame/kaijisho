@@ -72,7 +72,24 @@ sentences in 11,702 examples; English for 7,718 of them, Spanish 1,317, German 1
 bit), `name(id, head, reading, types, trans)` (the first written form, or the first reading when there's none; its
 reading only when the head has kanji; the types' bits; the translations, "; " between them) and `name_form(norm, name)`
 (each written form and reading by its key, as `form`). The app looks a Japanese or romaji search up in it too and shows
-up to 20 names after the words, marked as names; they have no page and can't be favorites. It isn't in the data zip:
+up to 20 names after the words, marked as names; they have no page and can't be favorites.
+
+The names are numbered from 5,000,000 (never a JMdict word's number) the most used first, and the app lists them by
+number (`meta` says `name_order` `used`; the files of 1.0.0 had JMnedict's numbers, and the same app reads both).
+JMnedict has no frequencies, and we found no source of them that can be shipped under CC BY-SA 4.0 (below), so
+`tools/kdb/name_rank.py` works the order out of JMnedict itself: a name comes as early as the times its writing and
+reading are a part of a person's full name, where both parts are names of their own (田中角栄 たなかかくえい is 田中
+たなか and 角栄 かくえい), or the start of another name with kanji (東京駅 starts with 東京 とうきょう). Ties go to
+the names JMnedict marks as well known (`re_pri` "spec1"), then to those with kanji, then to JMnedict's order. With the
+JMnedict of 2026-12-03: "tanaka" gives 田中 first (it was the 8th, after タナカ, 他中, 多中...), "satou" 佐藤,
+"akira" 明. It knows nothing of names that aren't in full
+names nor in other names: the newest given names (はると, 陽翔...) keep JMnedict's order.
+
+Sources of name frequencies that were looked at and left out (2026-12-03): the surname counts of 名字由来net
+(myoji-yurai.net, all rights reserved; also the source of the counts in the MIT-licensed `japanese-personal-name-dataset`
+package, whose license doesn't cover them), NINJAL's BCCWJ word lists (a research license; can't be redistributed),
+CJKI's name databases (sold), and baby-name rankings (Meiji Yasuda's, copyrighted). Wikidata is CC0 and could give
+how many people with an article have each name, which is what JMnedict's own full names already give. It isn't in the data zip:
 only the loose `kd2-names-DATE.db.zst`, which Settings > Data > Proper names downloads when asked, and the app then
 keeps up to date with the rest.
 
