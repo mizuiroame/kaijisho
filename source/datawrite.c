@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <zstd.h>
 
 #include "datarelease.h"
@@ -30,6 +31,17 @@ struct DataWriter {
     unsigned char out[OUT_SIZE];
 };
 
+// Makes the folder part goes in, if it isn't there; only that last folder (its parent must exist).
+static void makeFolderOf(const char *part)
+{
+    char folder[PATH_SIZE];
+    const char *slash = strrchr(part, '/');
+    if (!slash || slash == part || slash[-1] == ':' || (size_t)(slash - part) >= sizeof(folder))
+        return;
+    snprintf(folder, sizeof(folder), "%.*s", (int)(slash - part), part);
+    mkdir(folder, 0777);  // Fails harmlessly if it exists; fopen tells if it still can't be written.
+}
+
 DataWriter *dataWriterOpen(const char *part, const char *sha256, int64_t packed_size, int64_t room)
 {
     if (!part || !sha256 || strlen(part) >= PATH_SIZE || strlen(sha256) != KD_SHA256_HEX - 1 || packed_size <= 0)
@@ -37,6 +49,7 @@ DataWriter *dataWriterOpen(const char *part, const char *sha256, int64_t packed_
     DataWriter *w = calloc(1, sizeof(*w));
     if (!w)
         return NULL;
+    makeFolderOf(part);  // A new install has no data folder yet.
     remove(part);  // Left by a download that stopped.
     w->file = fopen(part, "wb");
     w->zstd = ZSTD_createDCtx();

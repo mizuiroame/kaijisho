@@ -284,6 +284,15 @@ static void testWriter(void)
     packed = pack(db, size, true, &packed_size);
     hexOf(packed, packed_size, sha);
     CHECK(send(packed, packed_size, sha, (int64_t)packed_size, -1, 4096, packed_size) == DATA_WRITE_UNUSABLE && !exists(PART));
+    // A new install has no data folder yet: the writer makes it (only that last folder).
+    remove(DL "/fresh/x.part");
+    rmdir(DL "/fresh");
+    DataWriter *fresh = dataWriterOpen(DL "/fresh/x.part", sha, 10, -1);
+    CHECK(fresh != NULL && exists(DL "/fresh/x.part"));
+    if (fresh)
+        dataWriterAbort(fresh);
+    CHECK(!exists(DL "/fresh/x.part"));
+    rmdir(DL "/fresh");
     CHECK(dataWriterOpen(DL "/no/such/folder/x.part", sha, 10, -1) == NULL);
     free(packed);
     free(loose);
