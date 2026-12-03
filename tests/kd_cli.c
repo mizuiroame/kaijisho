@@ -6,13 +6,14 @@
 
 #include "kd_kana.h"
 #include "kd_kanji.h"
+#include "kd_names.h"
 #include "kd_search.h"
 #include "kd_text.h"
 
 #define LINE_SIZE 4096
 
 typedef struct {
-    KdDb *core, *spanish, *examples;
+    KdDb *core, *spanish, *examples, *names;
     KdSearch *search;
 } Cli;
 
@@ -95,6 +96,16 @@ static void heads(Cli *c, const KdHits *hits)
     printf("\n");
 }
 
+// The proper names of a search (the names package, the third database): head[reading], the first 10.
+static void properNames(Cli *c, const char *text)
+{
+    static KdName found[KD_NAMES_MAX];
+    int count = c->names ? kdNamesSearch(c->names, text, found, KD_NAMES_MAX) : -1;
+    for (int i = 0; i < count && i < 10; i++)
+        printf("%s%s[%s]", i ? " " : "", found[i].head, found[i].reading[0] ? found[i].reading : found[i].head);
+    printf("%s\n", count < 0 ? "FAILED" : "");
+}
+
 static void run(Cli *c, const char *command, const char *text)
 {
     static KdHits hits;
@@ -112,6 +123,10 @@ static void run(Cli *c, const char *command, const char *text)
     }
     if (strcmp(command, "romaji") == 0) {
         romaji(text);
+        return;
+    }
+    if (strcmp(command, "nm") == 0) {
+        properNames(c, text);
         return;
     }
     if (strcmp(command, "entry") == 0) {
@@ -142,7 +157,8 @@ int main(int argc, char **argv)
         return 2;
     c.core = kdDbOpen(argv[1], KD_PACKAGE_CORE, &status);
     c.spanish = kdDbOpen(argv[2], KD_PACKAGE_SPANISH, &status);
-    if (!c.core || !c.spanish || !c.search)
+    c.names = argc > 3 ? kdDbOpen(argv[3], KD_PACKAGE_NAMES, &status) : NULL;
+    if (!c.core || !c.spanish || !c.search || (argc > 3 && !c.names))
         return 3;
     char line[LINE_SIZE];
     while (fgets(line, sizeof(line), stdin)) {
@@ -155,6 +171,7 @@ int main(int argc, char **argv)
     }
     kdDbClose(c.core);
     kdDbClose(c.spanish);
+    kdDbClose(c.names);
     kdSearchFree(c.search);
     return 0;
 }

@@ -4,6 +4,7 @@
 #   pytest    the converter's
 #   real      against the real databases of ../data/out
 #   perf      times and reads of the real databases
+#   names-perf  the same for proper-name searches (NAMES=the names database, the newest in ../data/out by default)
 #   fuzz      damaged databases
 #   hand      how well writing is recognized (KIND=synthetic or tomoe)
 #   apkg      the favorites' deck opened with Python (and with Anki where it's installed: the kaicards-host image)
@@ -29,7 +30,7 @@ NOASLR  := setarch $$(uname -m) -R
 DATE    ?= 20261201
 REAL    := ../data/out
 
-.PHONY: run tsan pytest real perf fuzz hand copycheck apkg
+.PHONY: run tsan pytest real perf names-perf fuzz hand copycheck apkg
 
 # COPY: the folder with what goes in sdmc:/switch; NRO: the .nro's path in it.
 copycheck: copycheck.c $(OBJDIR)/sqlite_fast.o
@@ -76,6 +77,12 @@ $(OBJDIR)/test_tsan: $(TESTS) $(CORE) $(HEADERS) $(OBJDIR)/sqlite_tsan.o
 
 $(OBJDIR)/kd_cli: kd_cli.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 kd_cli.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
+
+names-perf: $(OBJDIR)/names_perf
+	$(OBJDIR)/names_perf $(or $(NAMES),$(lastword $(sort $(wildcard $(REAL)/kd2-names-*.db))))
+
+$(OBJDIR)/names_perf: names_perf.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
+	$(CC) $(CFLAGS) -O2 names_perf.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)
 
 $(OBJDIR)/perf: perf.c ../sdtest/source/bench.c $(CORE) $(HEADERS) $(OBJDIR)/sqlite_fast.o
 	$(CC) $(CFLAGS) -O2 -I../sdtest/source perf.c ../sdtest/source/bench.c $(CORE) $(OBJDIR)/sqlite_fast.o -o $@ $(LIBS)

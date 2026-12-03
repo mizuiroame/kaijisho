@@ -18,5 +18,6 @@ typedef struct {
 // at most max.
 // -1 if the database failed or was stopped.
 int kdNamesFind(KdDb *names, const char *key, KdName *out, int max);
-// The names of a search's text: Japanese as typed, or romaji as each of its kana readings; each once. -1 as above.
+// The names of a search's text: Japanese as typed, or romaji as each of its kana readings, also with the long
+// vowels Hepburn leaves out ("sato" is さと and さとう); each once, the most used first, at most max. -1 as above.
 int kdNamesSearch(KdDb *names, const char *text, KdName *out, int max);

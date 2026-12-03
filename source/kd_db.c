@@ -56,7 +56,7 @@ static const char *const SQL[KD_SQLS] = {
     [KD_SQL_KANJI_ES] = "SELECT body FROM kanji_es WHERE cp=?1",
     [KD_SQL_TRANSLATION] = "SELECT body FROM translation WHERE example=?1 AND lang=?2",
     [KD_SQL_NAMES] = "SELECT n.id, n.head, n.reading, n.types, n.trans FROM name_form f JOIN name n ON n.id=f.name "
-                     "WHERE f.norm=?1 ORDER BY n.id LIMIT ?2",
+                     "WHERE f.norm=?1 ORDER BY f.name LIMIT ?2",  // f.name is n.id: the key's order, read no further.
     [KD_SQL_NAME_TYPES] = "SELECT id, code FROM name_type ORDER BY id",
 };
 

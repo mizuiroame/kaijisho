@@ -80,39 +80,95 @@ int kdNamesFind(KdDb *names, const char *key, KdName *out, int max)
     return count;
 }
 
-static bool hasName(const KdName *names, int count, int id)
+#define SPELLINGS_MAX 8  // Romaji spellings of a search, the typed one first.
+#define KEYS_MAX 24       // Their kana keys.
+
+static bool isVowel(char c)
 {
-    for (int i = 0; i < count; i++)
-        if (names[i].id == id)
-            return true;
-    return false;
+    return c && strchr("aiueo", c) != NULL;
 }
 
-// The keys of a search's text: Japanese as it is, romaji as each of its kana readings.
-static int searchKeys(const char *text, char keys[KD_ROMAJI_MAX][KD_WORD_MAX])
+// Where a romaji name may have left a long vowel out: an o or a u after a consonant, before a consonant or the end.
+static bool mayBeLong(const char *s, size_t at)
+{
+    bool after_consonant = at == 0 || !isVowel(s[at - 1]);
+    return (s[at] == 'o' || s[at] == 'u') && after_consonant && !isVowel(s[at + 1]) && s[at + 1] != 'h';
+}
+
+// Hepburn leaves the long vowels of names out: "Sato" is さとう, "Tokyo" とうきょう, "Ono" おの or おおの. The typed
+// text (in lower case), then the spellings with its o made ou or oo and its u made uu, the fewer added the earlier.
+static int spellings(const char *text, char out[SPELLINGS_MAX][KD_WORD_MAX])
+{
+    size_t from[SPELLINGS_MAX] = {0}, size = strlen(text);
+    if (size + 1 >= KD_WORD_MAX)
+        return 0;
+    for (size_t i = 0; i <= size; i++)
+        out[0][i] = (char)(text[i] >= 'A' && text[i] <= 'Z' ? text[i] + 32 : text[i]);
+    int count = 1;
+    for (int i = 0; i < count && count < SPELLINGS_MAX; i++) {
+        const char *s = out[i];
+        size_t length = strlen(s);
+        for (size_t at = from[i]; s[at] && length + 2 < KD_WORD_MAX && count < SPELLINGS_MAX; at++) {
+            if (!mayBeLong(s, at))
+                continue;
+            for (const char *added = s[at] == 'o' ? "uo" : "u"; *added && count < SPELLINGS_MAX; added++) {
+                memcpy(out[count], s, at + 1);
+                out[count][at + 1] = *added;
+                memcpy(out[count] + at + 2, s + at + 1, length - at);
+                from[count++] = at + 2;
+            }
+        }
+    }
+    return count;
+}
+
+// The keys of a search's text: Japanese as it is, romaji as the kana readings of each of its spellings.
+static int searchKeys(const char *text, char keys[KEYS_MAX][KD_WORD_MAX])
 {
     if (!kdLooksRomaji(text))
         return kdNormalize(text, strlen(text), keys[0]) > 0 ? 1 : 0;
-    char kana[KD_ROMAJI_MAX][KD_WORD_MAX];
-    int readings = kdRomajiToKana(text, kana), count = 0;
-    for (int i = 0; i < readings; i++)
-        if (kdNormalize(kana[i], strlen(kana[i]), keys[count]) > 0)
-            count++;
+    char spelled[SPELLINGS_MAX][KD_WORD_MAX], kana[KD_ROMAJI_MAX][KD_WORD_MAX], key[KD_WORD_MAX];
+    int count = 0, spelling_count = spellings(text, spelled);
+    for (int s = 0; s < spelling_count; s++) {
+        int readings = kdRomajiToKana(spelled[s], kana);
+        for (int i = 0; i < readings && count < KEYS_MAX; i++) {
+            bool known = kdNormalize(kana[i], strlen(kana[i]), key) <= 0;
+            for (int k = 0; k < count && !known; k++)
+                known = strcmp(keys[k], key) == 0;
+            if (!known)
+                memcpy(keys[count++], key, KD_WORD_MAX);
+        }
+    }
     return count;
+}
+
+// Puts a name among the found ones, kept by number (the most used first) and at most max; each once.
+static void keep(KdName *out, int *count, int max, const KdName *name)
+{
+    for (int i = 0; i < *count; i++)
+        if (out[i].id == name->id)
+            return;
+    if (*count == max && out[max - 1].id < name->id)
+        return;
+    int at = *count < max ? (*count)++ : max - 1;
+    for (; at > 0 && out[at - 1].id > name->id; at--)
+        out[at] = out[at - 1];
+    out[at] = *name;
 }
 
 int kdNamesSearch(KdDb *names, const char *text, KdName *out, int max)
 {
-    char keys[KD_ROMAJI_MAX][KD_WORD_MAX];
+    char keys[KEYS_MAX][KD_WORD_MAX];
     KdName found[KD_NAMES_MAX];
+    if (max > KD_NAMES_MAX)
+        max = KD_NAMES_MAX;
     int key_count = searchKeys(text, keys), count = 0;
-    for (int k = 0; k < key_count && count < max; k++) {
-        int got = kdNamesFind(names, keys[k], found, max < KD_NAMES_MAX ? max : KD_NAMES_MAX);
+    for (int k = 0; k < key_count && max > 0; k++) {
+        int got = kdNamesFind(names, keys[k], found, max);
         if (got < 0)
             return -1;
-        for (int i = 0; i < got && count < max; i++)
-            if (!hasName(out, count, found[i].id))
-                out[count++] = found[i];
+        for (int i = 0; i < got; i++)
+            keep(out, &count, max, &found[i]);
     }
     return count;
 }

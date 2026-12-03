@@ -43,10 +43,44 @@ static void testFind(void)
     CHECK(kdNamesSearch(db, "サクラ", names, KD_NAMES_MAX) == 1 && names[0].id == 5000011);
     CHECK(kdNamesSearch(db, "tanaka", names, KD_NAMES_MAX) == 4 && names[0].id == 5000000 && names[1].id == 5000002);
     CHECK(kdNamesSearch(db, "toukyou", names, KD_NAMES_MAX) == 1 && kdNamesSearch(db, "田中", names, 1) == 1);
+    // Romaji names without their long vowels ("Sato", "Tokyo"), and of all the readings, the most used first.
+    CHECK(kdNamesSearch(db, "tokyo", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "東京"));
+    CHECK(kdNamesSearch(db, "Tokyo", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "東京"));
+    CHECK(kdNamesSearch(db, "sato", names, KD_NAMES_MAX) == 2 && !strcmp(names[0].head, "佐藤") && !strcmp(names[1].head, "里"));
+    CHECK(kdNamesSearch(db, "sato", names, 1) == 1 && !strcmp(names[0].head, "佐藤"));
+    CHECK(kdNamesSearch(db, "satou", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "佐藤"));
+    CHECK(kdNamesSearch(db, "satō", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "佐藤"));
+    CHECK(kdNamesSearch(db, "kakuei", names, KD_NAMES_MAX) == 1 && !strcmp(names[0].head, "角栄"));
+    CHECK(kdNamesSearch(db, "oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo",
+                        names, KD_NAMES_MAX) == 0);
+    CHECK(kdNamesSearch(db, "tototototototototototototototototototototototototototototototototototototototototototototo",
+                        names, KD_NAMES_MAX) == 0);
     CHECK(kdNamesSearch(db, "house!", names, KD_NAMES_MAX) == 0 && kdNamesSearch(db, "", names, KD_NAMES_MAX) == 0);
     CHECK(kdNamesSearch(NULL, "tanaka", names, KD_NAMES_MAX) == -1);
     kdDbClose(db);
     CHECK(!kdDbOpen(FIXTURES "/kd2-core-20261201.db", KD_PACKAGE_NAMES, &status) && status == KD_DB_OTHER);
+}
+
+// The names of a key come in the index's order, numbered the most used first: SQLite reads only the first ones
+// instead of every name of a common reading (あきら has 262) to sort them.
+static void testFindReadsOnlyTheFirst(void)
+{
+    KdDbStatus status;
+    KdDb *db = kdDbOpen(NAMES_DB, KD_PACKAGE_NAMES, &status);
+    sqlite3_stmt *names = db ? kdDbStatement(db, KD_SQL_NAMES) : NULL, *plan = NULL;
+    char sql[512];
+    snprintf(sql, sizeof(sql), "EXPLAIN QUERY PLAN %s", names ? sqlite3_sql(names) : "");
+    CHECK(names && sqlite3_prepare_v2(sqlite3_db_handle(names), sql, -1, &plan, NULL) == SQLITE_OK);
+    int steps = 0;
+    bool sorted = false;
+    while (plan && sqlite3_step(plan) == SQLITE_ROW) {
+        const char *detail = (const char *)sqlite3_column_text(plan, 3);
+        sorted |= detail && strstr(detail, "TEMP B-TREE") != NULL;
+        steps++;
+    }
+    CHECK(steps > 0 && !sorted);
+    sqlite3_finalize(plan);
+    kdDbClose(db);
 }
 
 static KdResults *search(KdWorker *w, KdAsk ask, const char *text)
@@ -142,6 +176,7 @@ static void testFilesNames(void)
 void testProperNames(void)
 {
     testFind();
+    testFindReadsOnlyTheFirst();
     testWorkerNames();
     testReleaseNames();
     testFilesNames();

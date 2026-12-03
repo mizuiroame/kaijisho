@@ -144,6 +144,8 @@ static void fuzzFile(KdPackage package, KdSearch *s)
     kdDbClose(db);
 }
 
+static KdDb *g_names;  // The fixture's, undamaged: random texts are searched in it.
+
 static void fuzzText(void)
 {
     static KdForms forms;
@@ -156,6 +158,9 @@ static void fuzzText(void)
                            : (char)(rnd(5) ? "naiueokst"[rnd(9)] : (char)rnd(256));
     text[size] = 0;
     kdRomajiToKana(text, kana);
+    static KdName names[KD_NAMES_MAX];
+    if (g_names)
+        kdNamesSearch(g_names, text, names, 1 + (int)rnd(KD_NAMES_MAX));
     if (kdNormalize(text, strlen(text), key) > 0)
         kdDeinflect(key, &forms);
 }
@@ -235,6 +240,10 @@ int main(int argc, char **argv)
     printf("seed %llu\n", (unsigned long long)g_random);
     KdSearch *s = kdSearchNew();
     readDownloads();
+    KdDbStatus status;
+    g_names = kdDbOpen(FILES[KD_PACKAGE_NAMES], KD_PACKAGE_NAMES, &status);
+    if (!g_names)
+        return 2;
     for (time_t end = time(NULL) + seconds; time(NULL) < end; g_rounds++) {
         fuzzFile((KdPackage)(rnd(4) ? KD_PACKAGE_CORE : rnd(KD_PACKAGES)), s);
         for (int i = 0; i < 20; i++)
@@ -244,6 +253,7 @@ int main(int argc, char **argv)
         fuzzDownload();
     }
     kdSearchFree(s);
+    kdDbClose(g_names);
     remove(COPY);
     printf("%d damaged databases, %d opened, %d texts\n", g_rounds, g_opened, g_rounds * 20);
     printf("%d damaged releases, %d read; %d damaged downloads, %d kept\n", g_rounds * 20, g_releases, g_rounds,

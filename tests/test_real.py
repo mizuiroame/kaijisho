@@ -29,6 +29,9 @@ GOLDEN_TOP = 5
 class Checker:
     def __init__(self, cli: Path, out: Path, date: str) -> None:
         self.command = [str(cli), str(out / f"kd2-core-{date}.db"), str(out / f"kd2-spanish-{date}.db")]
+        names = sorted(out.glob("kd2-names-*.db"))
+        if names:  # The newest: golden.tsv's "nm" lines need it.
+            self.command.append(str(names[-1]))
         self.bad = 0
 
     def ask(self, name: str, texts: list[str]) -> list[str]:
